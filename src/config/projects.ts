@@ -4,6 +4,20 @@ import type { EducationItem, ProjectSpec, SkillGroup } from '@/types';
 // Both ProjectShowcase and Hero CodeCard ("Latest live app") read from this order automatically.
 export const PROJECTS: ProjectSpec[] = [
   {
+    id: 'artist-portfolio',
+    title: '2D Illustration & Artist Portfolio',
+    category: 'React UI',
+    tags: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Vercel'],
+    shortDesc:
+      'Interactive 2D illustration monograph and commercial artist portfolio with smooth gallery transitions and commission showcase.',
+    problemSolved:
+      'Gave a commercial 2D illustrator an editorial-grade gallery and commission showcase that loads fast and feels tactile across desktop and mobile.',
+    architecture:
+      'Next.js App Router with TypeScript, Tailwind CSS layout tokens, and hardware-accelerated Framer Motion transitions.',
+    githubUrl: 'https://github.com/FahimInit/Artist_Portfolio',
+    liveUrl: 'https://artist-portfolio-bice-gamma.vercel.app/',
+  },
+  {
     id: 'learnsphere-lms',
     title: 'LearnSphere LMS',
     category: 'Full-Stack Next.js',

@@ -8,6 +8,7 @@ import {
   ExternalLink,
   Github,
   Package,
+  Palette,
   Play,
   ShoppingBag,
   Sliders,
@@ -31,6 +32,11 @@ const DEMO_TABS: { id: DemoType; label: string; icon: typeof ShoppingBag }[] = [
 ];
 
 const PREVIEW: Record<string, { gradient: string; icon: typeof Users; iconColor: string }> = {
+  'artist-portfolio': {
+    gradient: 'from-rose-500/25 via-amber-500/10 to-transparent',
+    icon: Palette,
+    iconColor: 'text-rose-300',
+  },
   'learnsphere-lms': {
     gradient: 'from-emerald-500/25 via-teal-500/10 to-transparent',
     icon: BookOpen,
