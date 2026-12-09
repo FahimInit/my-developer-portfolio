@@ -63,7 +63,7 @@ function ProjectBoxMesh({
 
     if (stripRef.current) {
       const mat = stripRef.current.material as THREE.MeshBasicMaterial;
-      mat.color.set(active ? '#f59e0b' : isLatest ? '#d97706' : '#475569');
+      mat.color.set(active ? '#d97706' : isLatest ? '#b45309' : '#64748b');
     }
   });
 
@@ -96,22 +96,19 @@ function ProjectBoxMesh({
       onPointerOut={onPointerOut}
       onClick={onClick}
     >
-      {/* Large readable display carton */}
       <mesh>
         <boxGeometry args={[1.26, 0.8, 0.62]} />
-        <meshStandardMaterial color="#1f2531" roughness={0.55} metalness={0.25} />
+        <meshStandardMaterial color="#f1f5f9" roughness={0.45} metalness={0.08} />
       </mesh>
 
-      {/* High-contrast 768px product label facing south (+Z) */}
       <mesh position={[0, 0, 0.315]}>
         <planeGeometry args={[1.18, 0.74]} />
         <meshBasicMaterial map={boxTex} />
       </mesh>
 
-      {/* Shelf-edge highlight strip */}
       <mesh ref={stripRef} position={[0, -0.43, 0.28]}>
         <boxGeometry args={[1.2, 0.04, 0.08]} />
-        <meshBasicMaterial color={isLatest ? '#d97706' : '#475569'} />
+        <meshBasicMaterial color={isLatest ? '#b45309' : '#64748b'} />
       </mesh>
     </group>
   );
@@ -133,7 +130,7 @@ function TechBayCabinet({ station }: { station: InteractableStation }) {
     const { nearbyStationId, hoveredStationId } = useStore3D.getState();
     const active = hoveredStationId === station.id || nearbyStationId === station.id;
     const mat = frameRef.current.material as THREE.MeshBasicMaterial;
-    mat.color.set(active ? '#f59e0b' : '#475569');
+    mat.color.set(active ? '#d97706' : '#64748b');
   });
 
   if (!group || !panelTex) return null;
@@ -159,7 +156,7 @@ function TechBayCabinet({ station }: { station: InteractableStation }) {
     >
       <mesh>
         <boxGeometry args={[4.6, 2.7, 0.45]} />
-        <meshStandardMaterial color="#1a1f29" roughness={0.5} metalness={0.5} />
+        <meshStandardMaterial color="#dde3ea" roughness={0.45} metalness={0.3} />
       </mesh>
 
       <mesh position={[0, 0.05, 0.235]}>
@@ -169,7 +166,7 @@ function TechBayCabinet({ station }: { station: InteractableStation }) {
 
       <mesh ref={frameRef} position={[0, -1.26, 0.24]}>
         <boxGeometry args={[4.3, 0.05, 0.05]} />
-        <meshBasicMaterial color="#475569" />
+        <meshBasicMaterial color="#64748b" />
       </mesh>
     </group>
   );
@@ -180,18 +177,18 @@ export function ProductItems() {
   const setHoveredStation = useStore3D((s) => s.setHoveredStation);
 
   const aisle1Sign = useMemo(
-    () => getSignTexture('AISLE 01', 'SAAS & PLATFORMS', '#94a3b8'),
+    () => getSignTexture('AISLE 01', 'SAAS & PLATFORMS', '#334155'),
     []
   );
   const aisle2Sign = useMemo(
-    () => getSignTexture('AISLE 02', 'WEB & LMS APPS', '#d97706'),
+    () => getSignTexture('AISLE 02', 'WEB & LMS APPS', '#b45309'),
     []
   );
   const kioskTex = useMemo(() => getKioskScreenTexture(), []);
   const woodTex = useMemo(() => getWoodSlatTexture(), []);
   const posScreenTex = useMemo(() => getPosScreenTexture(), []);
   const cashLaneSignTex = useMemo(
-    () => getSignTexture('LANE 01', 'CASH COUNTER', '#d97706'),
+    () => getSignTexture('LANE 01', 'CASH COUNTER', '#b45309'),
     []
   );
   const aboutSignTex = useMemo(
@@ -254,7 +251,7 @@ export function ProductItems() {
       {/* Overhead Aisle Signs */}
       <mesh position={[-4.2, 2.78, -0.5]}>
         <boxGeometry args={[3.5, 0.9, 0.08]} />
-        <meshStandardMaterial color="#1f2530" roughness={0.5} />
+        <meshStandardMaterial color="#e2e8f0" roughness={0.4} metalness={0.2} />
       </mesh>
       <mesh position={[-4.2, 2.78, -0.45]}>
         <planeGeometry args={[3.35, 0.82]} />
@@ -263,7 +260,7 @@ export function ProductItems() {
 
       <mesh position={[4.2, 2.78, -0.5]}>
         <boxGeometry args={[3.5, 0.9, 0.08]} />
-        <meshStandardMaterial color="#1f2530" roughness={0.5} />
+        <meshStandardMaterial color="#e2e8f0" roughness={0.4} metalness={0.2} />
       </mesh>
       <mesh position={[4.2, 2.78, -0.45]}>
         <planeGeometry args={[3.35, 0.82]} />
@@ -289,11 +286,11 @@ export function ProductItems() {
         <group position={[-3.5, 0, 6.4]} {...bindHover(directoryStation)}>
           <mesh position={[0, 0.65, 0]}>
             <boxGeometry args={[1.1, 1.3, 0.7]} />
-            <meshStandardMaterial color="#232934" roughness={0.45} metalness={0.55} />
+            <meshStandardMaterial color="#cbd5e1" roughness={0.4} metalness={0.35} />
           </mesh>
           <mesh position={[0, 1.48, 0]} rotation={[-0.25, 0.4, 0]}>
             <boxGeometry args={[1.3, 0.95, 0.08]} />
-            <meshStandardMaterial color="#181d26" roughness={0.4} metalness={0.6} />
+            <meshStandardMaterial color="#334155" roughness={0.35} metalness={0.5} />
           </mesh>
           <mesh position={[0.02, 1.48, 0.045]} rotation={[-0.25, 0.4, 0]}>
             <planeGeometry args={[1.2, 0.86]} />
@@ -307,11 +304,11 @@ export function ProductItems() {
         <group position={[-9.6, 0, 3.4]} {...bindHover(aboutStation)}>
           <mesh position={[0, 0.52, 0]}>
             <boxGeometry args={[1.4, 1.04, 3.6]} />
-            <meshStandardMaterial map={woodTex} roughness={0.75} />
+            <meshStandardMaterial map={woodTex} roughness={0.65} />
           </mesh>
           <mesh position={[0.05, 1.08, 0]}>
             <boxGeometry args={[1.55, 0.08, 3.7]} />
-            <meshStandardMaterial color="#2f3848" roughness={0.4} metalness={0.5} />
+            <meshStandardMaterial color="#f1f5f9" roughness={0.35} metalness={0.1} />
           </mesh>
           <mesh position={[0.72, 0.56, 0]} rotation={[0, Math.PI / 2, 0]}>
             <planeGeometry args={[2.6, 0.88]} />
@@ -324,112 +321,106 @@ export function ProductItems() {
         </group>
       )}
 
-      {/* East Wall: Realistic Supermarket Cash Counter & Checkout Lane */}
+      {/* East Wall: Realistic Supermarket Cash Counter & Stylized Cashier */}
       {checkoutStation && (
         <group position={[9.2, 0, 3.8]} {...bindHover(checkoutStation)}>
-          {/* Main L-shaped counter base */}
           <mesh position={[0, 0.5, 0]}>
             <boxGeometry args={[1.8, 1.0, 4.4]} />
-            <meshStandardMaterial map={woodTex} roughness={0.75} />
+            <meshStandardMaterial map={woodTex} roughness={0.65} />
           </mesh>
-          {/* Steel floor plinth */}
           <mesh position={[-0.02, 0.08, 0]}>
             <boxGeometry args={[1.86, 0.16, 4.46]} />
-            <meshStandardMaterial color="#1f2531" roughness={0.5} metalness={0.5} />
+            <meshStandardMaterial color="#cbd5e1" roughness={0.45} metalness={0.3} />
           </mesh>
-          {/* Brushed counter surface */}
           <mesh position={[-0.04, 1.04, 0]}>
             <boxGeometry args={[1.92, 0.08, 4.5]} />
-            <meshStandardMaterial color="#2d3646" roughness={0.38} metalness={0.55} />
+            <meshStandardMaterial color="#f1f5f9" roughness={0.32} metalness={0.1} />
           </mesh>
 
-          {/* Conveyor belt on south end of counter */}
+          {/* Conveyor belt */}
           <mesh position={[-0.36, 1.095, 0.95]}>
             <boxGeometry args={[0.88, 0.03, 1.85]} />
-            <meshStandardMaterial color="#0f1217" roughness={0.9} />
+            <meshStandardMaterial color="#262d38" roughness={0.9} />
           </mesh>
           <mesh position={[-0.36, 1.115, 0.05]}>
             <boxGeometry args={[0.88, 0.03, 0.06]} />
-            <meshStandardMaterial color="#64748b" roughness={0.35} metalness={0.8} />
+            <meshStandardMaterial color="#94a3b8" roughness={0.35} metalness={0.75} />
           </mesh>
 
-          {/* Recessed Barcode Scanner Glass Pad + Amber Laser Line */}
+          {/* Barcode scanner pad */}
           <mesh position={[-0.36, 1.095, -0.2]}>
             <boxGeometry args={[0.56, 0.03, 0.48]} />
-            <meshStandardMaterial color="#1e293b" roughness={0.2} metalness={0.8} />
+            <meshStandardMaterial color="#334155" roughness={0.2} metalness={0.7} />
           </mesh>
           <mesh position={[-0.36, 1.115, -0.2]}>
             <boxGeometry args={[0.42, 0.01, 0.03]} />
-            <meshBasicMaterial color="#f59e0b" />
+            <meshBasicMaterial color="#d97706" />
           </mesh>
 
-          {/* Metallic Cash Register Drawer */}
+          {/* Cash drawer */}
           <mesh position={[0.18, 1.15, -0.75]}>
             <boxGeometry args={[0.68, 0.14, 0.62]} />
-            <meshStandardMaterial color="#334155" roughness={0.4} metalness={0.65} />
+            <meshStandardMaterial color="#475569" roughness={0.4} metalness={0.55} />
           </mesh>
 
-          {/* Dual-Screen POS Monitor */}
+          {/* Dual-screen POS Monitor */}
           <mesh position={[0.14, 1.48, -0.75]} rotation={[0, -Math.PI / 2, 0]}>
             <boxGeometry args={[0.84, 0.54, 0.06]} />
-            <meshStandardMaterial color="#0f172a" roughness={0.3} metalness={0.7} />
+            <meshStandardMaterial color="#1e293b" roughness={0.35} metalness={0.5} />
           </mesh>
           <mesh position={[0.1, 1.48, -0.75]} rotation={[0, -Math.PI / 2, 0]}>
             <planeGeometry args={[0.76, 0.46]} />
             <meshBasicMaterial map={posScreenTex} />
           </mesh>
 
-          {/* Card Payment Terminal on Stand */}
+          {/* Card Payment Terminal */}
           <mesh position={[-0.56, 1.24, -0.82]} rotation={[0.35, -0.6, 0]}>
             <boxGeometry args={[0.18, 0.28, 0.08]} />
-            <meshStandardMaterial color="#181e28" roughness={0.4} metalness={0.6} />
+            <meshStandardMaterial color="#334155" roughness={0.4} metalness={0.5} />
           </mesh>
           <mesh position={[-0.58, 1.27, -0.82]} rotation={[0.35, -0.6, 0]}>
             <boxGeometry args={[0.14, 0.12, 0.09]} />
             <meshBasicMaterial color="#38bdf8" />
           </mesh>
 
-          {/* Thermal Receipt Printer + Protruding Paper Strip */}
+          {/* Thermal Receipt Printer */}
           <mesh position={[0.18, 1.18, -1.35]}>
             <boxGeometry args={[0.32, 0.2, 0.32]} />
-            <meshStandardMaterial color="#1e2430" roughness={0.5} />
+            <meshStandardMaterial color="#e2e8f0" roughness={0.45} />
           </mesh>
           <mesh position={[0.04, 1.32, -1.35]} rotation={[0, 0, 0.25]}>
             <boxGeometry args={[0.02, 0.24, 0.16]} />
-            <meshBasicMaterial color="#f1f5f9" />
+            <meshBasicMaterial color="#ffffff" />
           </mesh>
 
           {/* Front Impulse Display Rack */}
           <mesh position={[-0.98, 0.48, 1.35]}>
             <boxGeometry args={[0.24, 0.72, 1.1]} />
-            <meshStandardMaterial color="#252c38" roughness={0.6} />
+            <meshStandardMaterial color="#cbd5e1" roughness={0.5} />
           </mesh>
           {[-0.3, 0, 0.3].map((dz, idx) => (
             <mesh key={`imp-${idx}`} position={[-0.98, 0.9, 1.35 + dz]}>
               <boxGeometry args={[0.16, 0.18, 0.22]} />
               <meshStandardMaterial
-                color={idx === 1 ? '#d97706' : '#475569'}
+                color={idx === 1 ? '#d97706' : '#5c7a99'}
                 roughness={0.5}
               />
             </mesh>
           ))}
 
-          {/* Sign panel facing store center (-X) */}
           <mesh position={[-0.92, 0.54, -0.35]} rotation={[0, -Math.PI / 2, 0]}>
             <planeGeometry args={[2.5, 0.84]} />
             <meshBasicMaterial map={checkoutSignTex} />
           </mesh>
 
-          {/* Amber checkout edge accent */}
           <mesh position={[-0.93, 1.0, 0]}>
             <boxGeometry args={[0.04, 0.045, 4.35]} />
             <meshBasicMaterial color="#d97706" />
           </mesh>
 
-          {/* Overhead Illuminated Lane 01 Sign & Beacon */}
           <mesh position={[-0.1, 2.85, 0]} rotation={[0, -Math.PI / 2, 0]}>
             <boxGeometry args={[2.8, 0.78, 0.08]} />
-            <meshStandardMaterial color="#181d26" roughness={0.45} />
+            <meshStandardMaterial color="#e2e8f0" roughness={0.4} />
           </mesh>
           <mesh position={[-0.15, 2.85, 0]} rotation={[0, -Math.PI / 2, 0]}>
             <planeGeometry args={[2.65, 0.7]} />
@@ -440,24 +431,60 @@ export function ProductItems() {
             <meshBasicMaterial color="#d97706" />
           </mesh>
 
-          {/* Minimalist Cashier Attendant standing behind counter facing West */}
+          {/* Stylized Humanoid Cashier Attendant */}
           <group position={[1.15, 0, -0.45]} rotation={[0, -Math.PI / 2, 0]}>
+            {/* Crisp white collared shirt torso */}
             <mesh position={[0, 0.82, 0]}>
-              <boxGeometry args={[0.42, 0.56, 0.24]} />
-              <meshStandardMaterial color="#27303f" roughness={0.55} />
+              <boxGeometry args={[0.42, 0.54, 0.24]} />
+              <meshStandardMaterial color="#f8fafc" roughness={0.65} />
             </mesh>
-            {/* Amber apron front */}
+            {/* Muted charcoal store apron + subtle amber name tag */}
             <mesh position={[0, 0.76, 0.125]}>
               <boxGeometry args={[0.32, 0.44, 0.02]} />
-              <meshStandardMaterial color="#b45309" roughness={0.7} />
+              <meshStandardMaterial color="#334155" roughness={0.75} />
             </mesh>
-            <mesh position={[0, 1.26, 0]}>
-              <boxGeometry args={[0.28, 0.28, 0.26]} />
-              <meshStandardMaterial color="#64748b" roughness={0.45} />
+            <mesh position={[0.08, 0.92, 0.14]}>
+              <boxGeometry args={[0.09, 0.04, 0.01]} />
+              <meshBasicMaterial color="#d97706" />
             </mesh>
-            <mesh position={[0, 1.42, 0.02]}>
-              <boxGeometry args={[0.3, 0.06, 0.3]} />
-              <meshStandardMaterial color="#1e293b" roughness={0.6} />
+            {/* Sleeves & hands */}
+            <mesh position={[-0.29, 0.82, 0]}>
+              <boxGeometry args={[0.12, 0.4, 0.13]} />
+              <meshStandardMaterial color="#f8fafc" roughness={0.65} />
+            </mesh>
+            <mesh position={[0.29, 0.82, 0]}>
+              <boxGeometry args={[0.12, 0.4, 0.13]} />
+              <meshStandardMaterial color="#f8fafc" roughness={0.65} />
+            </mesh>
+            <mesh position={[-0.29, 0.57, 0]}>
+              <boxGeometry args={[0.1, 0.1, 0.1]} />
+              <meshStandardMaterial color="#e8be9e" roughness={0.6} />
+            </mesh>
+            <mesh position={[0.29, 0.57, 0]}>
+              <boxGeometry args={[0.1, 0.1, 0.1]} />
+              <meshStandardMaterial color="#e8be9e" roughness={0.6} />
+            </mesh>
+            {/* Neck & stylized head */}
+            <mesh position={[0, 1.12, 0]}>
+              <cylinderGeometry args={[0.07, 0.08, 0.1, 12]} />
+              <meshStandardMaterial color="#e8be9e" roughness={0.6} />
+            </mesh>
+            <mesh position={[0, 1.3, 0]}>
+              <cylinderGeometry args={[0.16, 0.15, 0.3, 16]} />
+              <meshStandardMaterial color="#e8be9e" roughness={0.6} />
+            </mesh>
+            {/* Dark hair & minimalist eyes */}
+            <mesh position={[0, 1.44, -0.02]}>
+              <cylinderGeometry args={[0.17, 0.16, 0.1, 16]} />
+              <meshStandardMaterial color="#26211e" roughness={0.85} />
+            </mesh>
+            <mesh position={[-0.055, 1.32, 0.145]}>
+              <boxGeometry args={[0.03, 0.04, 0.02]} />
+              <meshBasicMaterial color="#1e293b" />
+            </mesh>
+            <mesh position={[0.055, 1.32, 0.145]}>
+              <boxGeometry args={[0.03, 0.04, 0.02]} />
+              <meshBasicMaterial color="#1e293b" />
             </mesh>
           </group>
         </group>
