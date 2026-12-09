@@ -1,5 +1,7 @@
 export type ThemeId = 'obsidian' | 'linear' | 'emerald';
 
+export type ViewMode = '3d' | 'classic';
+
 export type DemoType = 'ecommerce' | 'visualizer' | 'analytics';
 
 export type ProjectCategory =
@@ -7,8 +9,13 @@ export type ProjectCategory =
   | 'React UI'
   | 'Node.js & Python';
 
+export type AisleId = 'aisle-1' | 'aisle-2';
+
 export interface ProjectSpec {
   id: string;
+  sku: string;
+  aisleId: AisleId;
+  shelfLabel: string;
   title: string;
   category: ProjectCategory;
   tags: string[];
@@ -31,6 +38,22 @@ export interface EducationItem {
   degree: string;
   institution: string;
   duration: string;
+}
+
+export interface ProcessStep {
+  title: string;
+  text: string;
+}
+
+export interface DeveloperProfile {
+  name: string;
+  shortName: string;
+  brand: string;
+  role: string;
+  degree: string;
+  university: string;
+  bio: string;
+  avatar: string;
 }
 
 export type PackageId = 'figma-ui' | 'node-api' | 'fullstack-mvp';

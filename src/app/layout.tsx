@@ -1,9 +1,8 @@
 import type { Metadata } from 'next';
 import { Inter, JetBrains_Mono } from 'next/font/google';
 import type { ReactNode } from 'react';
-import { Footer } from '@/components/layout/Footer';
-import { Navbar } from '@/components/layout/Navbar';
 import { ThemeProvider } from '@/components/layout/ThemeProvider';
+import { ViewModeProvider } from '@/components/layout/ViewModeProvider';
 import { env } from '@/lib/env';
 import './globals.css';
 
@@ -21,20 +20,20 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(env.NEXT_PUBLIC_SITE_URL),
-  title: 'Fahim | Full-Stack Developer (React, Next.js, Node.js)',
+  title: 'Fahim | Full-Stack Developer — 3D Concept Store & Portfolio',
   description:
-    'I build web apps with React, Next.js and Node.js. See my projects, try a few live demos, or get a quick estimate.',
+    'Explore Fahim’s interactive 3D Concept Store portfolio or switch to Classic View. Full-stack React, Next.js, and Node.js apps, demos, and project estimator.',
   openGraph: {
-    title: 'Fahim | Full-Stack Developer',
+    title: 'Fahim | Full-Stack Developer — 3D Concept Store',
     description:
-      'I build web apps with React, Next.js and Node.js. See my projects and try a few live demos.',
+      'Walk through an interactive 3D tech market showcasing full-stack Next.js projects, skills, and Upwork project estimation.',
     type: 'website',
     url: env.NEXT_PUBLIC_SITE_URL,
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Fahim | Full-Stack Developer',
-    description: 'I build web apps with React, Next.js and Node.js.',
+    description: 'Interactive 3D Concept Store & Next.js developer portfolio.',
   },
 };
 
@@ -43,14 +42,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
       <body className="min-h-screen bg-canvas font-sans text-ink-primary antialiased">
         <ThemeProvider>
-          <div className="flex min-h-screen flex-col">
-            <Navbar />
-            <main className="flex-1">{children}</main>
-            <Footer
-              upworkUrl={env.NEXT_PUBLIC_UPWORK_PROFILE_URL}
-              githubUrl={env.NEXT_PUBLIC_GITHUB_URL}
-            />
-          </div>
+          <ViewModeProvider>{children}</ViewModeProvider>
         </ThemeProvider>
       </body>
     </html>

@@ -8,9 +8,10 @@ import {
   Server,
   Wrench,
 } from 'lucide-react';
+import { PortfolioShell } from '@/components/layout/PortfolioShell';
 import { Card } from '@/components/ui/Card';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { EDUCATION, TECH_STACK } from '@/config/projects';
+import { EDUCATION, PROCESS_STEPS, TECH_STACK } from '@/data/portfolio-catalog';
 import { Hero } from '@/features/hero/Hero';
 import { TechMarquee } from '@/features/hero/TechMarquee';
 import { ProjectShowcase } from '@/features/project-sandboxes/ProjectShowcase';
@@ -23,26 +24,10 @@ const SKILL_ICONS: Record<string, typeof Monitor> = {
   'Tools & Workflow': Wrench,
 };
 
-const STEPS = [
-  {
-    icon: MessageSquare,
-    title: 'Talk',
-    text: 'We go over what you need and agree on scope and price.',
-  },
-  {
-    icon: Code2,
-    title: 'Build',
-    text: 'You get a preview link early, plus regular updates as I go.',
-  },
-  {
-    icon: Rocket,
-    title: 'Launch',
-    text: 'I deploy it, hand over the code, and stick around for fixes.',
-  },
-];
+const STEP_ICONS = [MessageSquare, Code2, Rocket];
 
 export default function HomePage() {
-  return (
+  const classicView = (
     <>
       <Hero
         availability={env.NEXT_PUBLIC_AVAILABILITY_STATUS}
@@ -80,7 +65,6 @@ export default function HomePage() {
             })}
           </div>
 
-          {/* Education Strip */}
           <div className="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
             {EDUCATION.map((item) => (
               <Card key={item.degree} interactive className="flex items-start gap-3.5 p-5">
@@ -107,8 +91,8 @@ export default function HomePage() {
           <SectionHeading eyebrow="03 — Process" title="How we'd work together" />
 
           <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
-            {STEPS.map((step, i) => {
-              const Icon = step.icon;
+            {PROCESS_STEPS.map((step, i) => {
+              const Icon = STEP_ICONS[i] ?? Code2;
               return (
                 <Card key={step.title} interactive className="relative overflow-hidden p-6">
                   <span className="absolute -right-2 -top-4 font-mono text-7xl font-bold text-white/[0.04]">
@@ -126,7 +110,6 @@ export default function HomePage() {
 
       <ScopeCalculator upworkUrl={env.NEXT_PUBLIC_UPWORK_PROFILE_URL} />
 
-      {/* Upwork-only CTA Strip */}
       <section className="border-t border-line-subtle bg-elevated/30">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 py-12 sm:px-6 md:flex-row md:items-center lg:px-8">
           <div>
@@ -149,5 +132,13 @@ export default function HomePage() {
         </div>
       </section>
     </>
+  );
+
+  return (
+    <PortfolioShell
+      upworkUrl={env.NEXT_PUBLIC_UPWORK_PROFILE_URL}
+      githubUrl={env.NEXT_PUBLIC_GITHUB_URL}
+      classicView={classicView}
+    />
   );
 }

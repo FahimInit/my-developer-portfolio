@@ -1,8 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Box, Menu, X } from 'lucide-react';
 import { useTheme } from '@/components/layout/ThemeProvider';
+import { useViewMode } from '@/components/layout/ViewModeProvider';
 import { cn } from '@/lib/utils';
 import type { ThemeId } from '@/types';
 
@@ -48,6 +49,7 @@ function ThemeDots() {
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
+  const { setViewMode, webglSupported } = useViewMode();
 
   return (
     <header className="sticky top-0 z-40 border-b border-line-subtle bg-glass backdrop-blur-xl">
@@ -68,8 +70,18 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-5 md:flex">
+        <div className="hidden items-center gap-4 md:flex">
           <ThemeDots />
+          {webglSupported && (
+            <button
+              type="button"
+              onClick={() => setViewMode('3d')}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-line-subtle bg-elevated/80 px-3 py-1.5 text-xs font-medium text-ink-primary transition hover:border-line-hover"
+            >
+              <Box className="h-3.5 w-3.5 text-accent-primary" />
+              3D Store
+            </button>
+          )}
           <a
             href="#estimate"
             className="rounded-lg bg-accent-primary px-3.5 py-1.5 text-xs font-semibold text-[#05080D] transition hover:brightness-110"
@@ -105,13 +117,28 @@ export function Navbar() {
           </div>
           <div className="mt-4 flex items-center justify-between border-t border-line-subtle pt-4">
             <ThemeDots />
-            <a
-              href="#estimate"
-              onClick={() => setOpen(false)}
-              className="rounded-lg bg-accent-primary px-3.5 py-1.5 text-xs font-semibold text-[#05080D]"
-            >
-              Get a quote
-            </a>
+            <div className="flex items-center gap-2">
+              {webglSupported && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOpen(false);
+                    setViewMode('3d');
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-line-subtle bg-elevated px-3 py-1.5 text-xs font-medium text-ink-primary"
+                >
+                  <Box className="h-3.5 w-3.5 text-accent-primary" />
+                  3D Store
+                </button>
+              )}
+              <a
+                href="#estimate"
+                onClick={() => setOpen(false)}
+                className="rounded-lg bg-accent-primary px-3.5 py-1.5 text-xs font-semibold text-[#05080D]"
+              >
+                Get a quote
+              </a>
+            </div>
           </div>
         </div>
       )}
