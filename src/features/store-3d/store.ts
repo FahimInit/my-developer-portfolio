@@ -48,6 +48,7 @@ interface Store3DState {
   setActiveZone: (zone: string) => void;
   toggleMiniMap: () => void;
   toggleThumbstick: () => void;
+  setShowThumbstick: (visible: boolean) => void;
 }
 
 export const useStore3D = create<Store3DState>((set, get) => ({
@@ -151,4 +152,6 @@ export const useStore3D = create<Store3DState>((set, get) => ({
   toggleMiniMap: () => set((state) => ({ showMiniMap: !state.showMiniMap })),
 
   toggleThumbstick: () => set((state) => ({ showThumbstick: !state.showThumbstick })),
+
+  setShowThumbstick: (visible) => set({ showThumbstick: visible }),
 }));

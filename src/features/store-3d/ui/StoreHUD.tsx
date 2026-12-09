@@ -193,16 +193,21 @@ export function StoreHUD() {
   const showThumbstick = useStore3D((s) => s.showThumbstick);
   const toggleMiniMap = useStore3D((s) => s.toggleMiniMap);
   const toggleThumbstick = useStore3D((s) => s.toggleThumbstick);
+  const setShowThumbstick = useStore3D((s) => s.setShowThumbstick);
   const openStationModal = useStore3D((s) => s.openStationModal);
   const openCheckout = useStore3D((s) => s.openCheckout);
 
   const [isTouchDevice, setIsTouchDevice] = useState(false);
 
   useEffect(() => {
-    setIsTouchDevice(
-      window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window
-    );
-  }, []);
+    const coarse =
+      window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
+    const narrow = window.innerWidth < 768;
+    setIsTouchDevice(coarse);
+    if (coarse || narrow) {
+      setShowThumbstick(true);
+    }
+  }, [setShowThumbstick]);
 
   const nearbyStation = nearbyStationId
     ? INTERACTABLES.find((s) => s.id === nearbyStationId) ?? null
@@ -266,8 +271,34 @@ export function StoreHUD() {
 
       {/* Bottom Row */}
       <div className="relative flex items-end justify-between gap-3">
-        {/* Bottom-left: Optional Thumbstick */}
-        <div className="pointer-events-auto flex flex-col items-start gap-2">
+        {/* Bottom-left: Subtle desktop controls hint */}
+        <div className="hidden rounded-xl border border-slate-800/90 bg-[#16191f]/80 px-3 py-1.5 font-mono text-[11px] text-slate-400 backdrop-blur-md md:block">
+          WASD / Arrows · Click floor · E Inspect
+        </div>
+        <div className="md:hidden" aria-hidden="true" />
+
+        {/* Contextual Proximity Prompt (left-aligned on mobile so right-hand thumbstick stays clear, centered on desktop) */}
+        {nearbyStation && !activeModal && (
+          <div className="pointer-events-auto absolute bottom-0 left-0 max-w-[calc(100vw-8.5rem)] md:left-1/2 md:max-w-none md:-translate-x-1/2">
+            <button
+              type="button"
+              onClick={() => openStationModal(nearbyStation.id)}
+              className="flex max-w-full items-center gap-2 rounded-full border border-amber-500/70 bg-[#16191f]/95 px-4 py-2 text-xs font-semibold text-slate-100 shadow-xl backdrop-blur-md transition hover:bg-amber-500 hover:text-[#0f1217]"
+            >
+              {!isTouchDevice && (
+                <kbd className="shrink-0 rounded border border-slate-600 bg-[#1c2128] px-1.5 py-0.5 font-mono text-[10px] text-amber-400">
+                  E
+                </kbd>
+              )}
+              <span className="truncate">
+                {isTouchDevice ? 'Tap to Inspect' : 'Inspect'} {nearbyStation.label}
+              </span>
+            </button>
+          </div>
+        )}
+
+        {/* Bottom-right: Right-Hand Virtual Thumbstick (default ON on mobile/touch) */}
+        <div className="pointer-events-auto flex flex-col items-end gap-2">
           {showThumbstick && <VirtualThumbstick />}
           <button
             type="button"
@@ -283,31 +314,6 @@ export function StoreHUD() {
             <Gamepad2 className="h-3.5 w-3.5 text-amber-500" />
             <span>{showThumbstick ? 'Hide Stick' : 'Thumbstick'}</span>
           </button>
-        </div>
-
-        {/* Bottom-center: Contextual Proximity Prompt */}
-        {nearbyStation && !activeModal && (
-          <div className="pointer-events-auto absolute bottom-0 left-1/2 -translate-x-1/2">
-            <button
-              type="button"
-              onClick={() => openStationModal(nearbyStation.id)}
-              className="flex items-center gap-2 whitespace-nowrap rounded-full border border-amber-500/70 bg-[#16191f]/95 px-4 py-2 text-xs font-semibold text-slate-100 shadow-xl backdrop-blur-md transition hover:bg-amber-500 hover:text-[#0f1217]"
-            >
-              {!isTouchDevice && (
-                <kbd className="rounded border border-slate-600 bg-[#1c2128] px-1.5 py-0.5 font-mono text-[10px] text-amber-400">
-                  E
-                </kbd>
-              )}
-              <span>
-                {isTouchDevice ? 'Tap to Inspect' : 'Inspect'} {nearbyStation.label}
-              </span>
-            </button>
-          </div>
-        )}
-
-        {/* Bottom-right: Subtle desktop controls hint */}
-        <div className="hidden rounded-xl border border-slate-800/90 bg-[#16191f]/80 px-3 py-1.5 font-mono text-[11px] text-slate-400 backdrop-blur-md md:block">
-          WASD / Arrows · Click floor · E Inspect
         </div>
       </div>
     </div>
