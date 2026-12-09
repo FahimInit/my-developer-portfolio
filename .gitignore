@@ -39,3 +39,6 @@ Thumbs.db
 .turbo
 *.tsbuildinfo
 next-env.d.ts
+
+# Local operational progress log
+AGENT_LOG.md
