@@ -5,6 +5,7 @@ import { Canvas } from '@react-three/fiber';
 import type { InputController } from '@/features/store-3d/engine/inputController';
 import { CameraRig } from '@/features/store-3d/scene/CameraRig';
 import { disposeAllTextures } from '@/features/store-3d/scene/CanvasTextureFactory';
+import { ExteriorPlaza } from '@/features/store-3d/scene/ExteriorPlaza';
 import { InstancedShelves } from '@/features/store-3d/scene/InstancedShelves';
 import { LightingRig } from '@/features/store-3d/scene/LightingRig';
 import { PlayerAvatar } from '@/features/store-3d/scene/PlayerAvatar';
@@ -26,7 +27,7 @@ export function StoreScene({ inputController, onContextLost }: StoreSceneProps) 
     <Canvas
       dpr={[1, 1.5]}
       shadows={false}
-      camera={{ fov: 42, near: 0.2, far: 90, position: [0, 9.8, 17.0] }}
+      camera={{ fov: 44, near: 0.2, far: 110, position: [0, 5.4, 14.6] }}
       gl={{
         antialias: true,
         powerPreference: 'high-performance',
@@ -44,6 +45,7 @@ export function StoreScene({ inputController, onContextLost }: StoreSceneProps) 
       className="h-full w-full touch-none select-none"
     >
       <LightingRig />
+      <ExteriorPlaza />
       <InstancedShelves />
       <ProductItems />
       <PlayerAvatar inputController={inputController} />
