@@ -173,10 +173,10 @@ export function ExteriorPlaza() {
   const mullions = useMemo<BoxTransform[]>(
     () => [
       { pos: [-10.8, 1.8, 9.0], scale: [0.14, 3.6, 0.14] },
-      { pos: [-6.4, 1.8, 9.0], scale: [0.12, 3.6, 0.12] },
-      { pos: [-2.5, 1.8, 9.0], scale: [0.14, 3.6, 0.14] },
-      { pos: [2.5, 1.8, 9.0], scale: [0.14, 3.6, 0.14] },
-      { pos: [6.4, 1.8, 9.0], scale: [0.12, 3.6, 0.12] },
+      { pos: [-7.4, 1.8, 9.0], scale: [0.12, 3.6, 0.12] },
+      { pos: [-3.9, 1.8, 9.0], scale: [0.14, 3.6, 0.14] },
+      { pos: [3.9, 1.8, 9.0], scale: [0.14, 3.6, 0.14] },
+      { pos: [7.4, 1.8, 9.0], scale: [0.12, 3.6, 0.12] },
       { pos: [10.8, 1.8, 9.0], scale: [0.14, 3.6, 0.14] },
     ],
     []
@@ -194,15 +194,19 @@ export function ExteriorPlaza() {
   const exteriorTrees: [number, number][] = [
     [-6.8, 10.5],
     [6.8, 10.5],
-    [-12.4, -2.5],
-    [12.4, -2.5],
-    [-12.4, -9.8],
-    [12.4, -9.8],
+    [-12.6, 1.2],
+    [12.6, 1.2],
+    [-12.6, -5.5],
+    [12.6, -5.5],
+    [-12.6, -10.5],
+    [12.6, -10.5],
   ];
 
-  const parkedCars: { x: number; z: number; color: string }[] = [
-    { x: -7.9, z: 15.8, color: '#27303f' },
-    { x: 8.9, z: 15.8, color: '#334155' },
+  const parkedCars: { x: number; z: number; rotY: number; color: string }[] = [
+    { x: -15.6, z: -2.2, rotY: 0, color: '#27303f' },
+    { x: 15.6, z: -3.4, rotY: Math.PI, color: '#334155' },
+    { x: -7.9, z: 15.8, rotY: 0, color: '#27303f' },
+    { x: 8.9, z: 15.8, rotY: 0, color: '#334155' },
   ];
 
   return (
@@ -219,24 +223,34 @@ export function ExteriorPlaza() {
         <meshStandardMaterial color="#1a1f28" roughness={0.85} />
       </mesh>
 
-      {/* Transparent South Storefront Glass Panels (keeps lower camera unobstructed) */}
-      <mesh position={[-6.65, 1.75, 9.0]}>
-        <boxGeometry args={[8.1, 3.1, 0.04]} />
+      {/* Transparent South Storefront Glass Panels (keeps lower camera & kiosk unobstructed) */}
+      <mesh position={[-7.35, 1.75, 9.0]}>
+        <boxGeometry args={[6.7, 3.1, 0.04]} />
         <meshBasicMaterial
           color="#94a3b8"
           transparent
-          opacity={0.11}
+          opacity={0.1}
           depthWrite={false}
         />
       </mesh>
-      <mesh position={[6.65, 1.75, 9.0]}>
-        <boxGeometry args={[8.1, 3.1, 0.04]} />
+      <mesh position={[7.35, 1.75, 9.0]}>
+        <boxGeometry args={[6.7, 3.1, 0.04]} />
         <meshBasicMaterial
           color="#94a3b8"
           transparent
-          opacity={0.11}
+          opacity={0.1}
           depthWrite={false}
         />
+      </mesh>
+
+      {/* Side Roadway Curbs (visible through West & East glass windows) */}
+      <mesh position={[-14.3, 0.02, -1]}>
+        <boxGeometry args={[0.3, 0.06, 30]} />
+        <meshStandardMaterial color="#2c3545" roughness={0.8} />
+      </mesh>
+      <mesh position={[14.3, 0.02, -1]}>
+        <boxGeometry args={[0.3, 0.06, 30]} />
+        <meshStandardMaterial color="#2c3545" roughness={0.8} />
       </mesh>
 
       {/* Exterior trees in architectural planters */}
@@ -261,9 +275,13 @@ export function ExteriorPlaza() {
         </group>
       ))}
 
-      {/* Minimalist parked vehicles in south lot */}
+      {/* Minimalist parked vehicles in side & south lots */}
       {parkedCars.map((car, i) => (
-        <group key={`car-${i}`} position={[car.x, 0, car.z]}>
+        <group
+          key={`car-${i}`}
+          position={[car.x, 0, car.z]}
+          rotation={[0, car.rotY, 0]}
+        >
           {/* Lower chassis */}
           <mesh position={[0, 0.42, 0]}>
             <boxGeometry args={[1.85, 0.56, 3.7]} />

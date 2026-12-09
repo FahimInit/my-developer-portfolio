@@ -226,21 +226,21 @@ export function InstancedShelves() {
 
   const beams = useMemo<TransformSpec[]>(
     () => [
-      { pos: [0, 4.58, -4.2] },
-      { pos: [0, 4.58, 0.8] },
-      { pos: [0, 4.58, 5.2] },
+      { pos: [0, 5.25, -4.2] },
+      { pos: [0, 5.25, 0.8] },
+      { pos: [0, 5.25, 5.2] },
     ],
     []
   );
 
   const lightStrips = useMemo<TransformSpec[]>(
     () => [
-      { pos: [-5.5, 4.46, -4.2] },
-      { pos: [0, 4.46, -4.2] },
-      { pos: [5.5, 4.46, -4.2] },
-      { pos: [-4.2, 4.46, 0.8] },
-      { pos: [4.2, 4.46, 0.8] },
-      { pos: [0, 4.46, 5.2] },
+      { pos: [-5.5, 5.12, -4.2] },
+      { pos: [0, 5.12, -4.2] },
+      { pos: [5.5, 5.12, -4.2] },
+      { pos: [-4.2, 5.12, 0.8] },
+      { pos: [4.2, 5.12, 0.8] },
+      { pos: [0, 5.12, 5.2] },
     ],
     []
   );
@@ -297,18 +297,36 @@ export function InstancedShelves() {
         <meshBasicMaterial color="#d97706" />
       </mesh>
 
-      {/* Perimeter architectural walls */}
+      {/* Perimeter architectural walls: North wall + panoramic side windows on West & East */}
       <mesh position={[0, 2.2, -9]}>
         <boxGeometry args={[22.2, 4.4, 0.25]} />
         <meshStandardMaterial color="#151921" roughness={0.85} />
       </mesh>
-      <mesh position={[-11, 2.2, 0]}>
-        <boxGeometry args={[0.25, 4.4, 18]} />
+      {/* West Wall: solid counter backing + low curb + glass panoramic window looking out at plaza */}
+      <mesh position={[-11, 0.48, 0]}>
+        <boxGeometry args={[0.25, 0.96, 18]} />
         <meshStandardMaterial color="#151921" roughness={0.85} />
       </mesh>
-      <mesh position={[11, 2.2, 0]}>
-        <boxGeometry args={[0.25, 4.4, 18]} />
+      <mesh position={[-11, 2.4, 4.1]}>
+        <boxGeometry args={[0.25, 3.6, 9.8]} />
         <meshStandardMaterial color="#151921" roughness={0.85} />
+      </mesh>
+      <mesh position={[-11, 2.5, -4.8]}>
+        <boxGeometry args={[0.06, 3.1, 8.2]} />
+        <meshBasicMaterial color="#94a3b8" transparent opacity={0.11} depthWrite={false} />
+      </mesh>
+      {/* East Wall: solid counter backing + low curb + glass panoramic window looking out at plaza */}
+      <mesh position={[11, 0.48, 0]}>
+        <boxGeometry args={[0.25, 0.96, 18]} />
+        <meshStandardMaterial color="#151921" roughness={0.85} />
+      </mesh>
+      <mesh position={[11, 2.4, 4.1]}>
+        <boxGeometry args={[0.25, 3.6, 9.8]} />
+        <meshStandardMaterial color="#151921" roughness={0.85} />
+      </mesh>
+      <mesh position={[11, 2.5, -4.8]}>
+        <boxGeometry args={[0.06, 3.1, 8.2]} />
+        <meshBasicMaterial color="#94a3b8" transparent opacity={0.11} depthWrite={false} />
       </mesh>
 
       {/* Warm wood-slat architectural wall accents behind West & East counters */}
@@ -331,8 +349,8 @@ export function InstancedShelves() {
         <meshStandardMaterial color="#1d222c" roughness={0.6} metalness={0.4} />
       </mesh>
 
-      {/* Entrance Welcome Archway Header on North Wall */}
-      <mesh position={[0, 3.7, -8.82]}>
+      {/* Entrance Welcome Archway Header on North Wall (sits cleanly below ceiling light strips) */}
+      <mesh position={[0, 3.45, -8.82]}>
         <planeGeometry args={[6.4, 1.35]} />
         <meshBasicMaterial map={entranceBannerTex} />
       </mesh>
