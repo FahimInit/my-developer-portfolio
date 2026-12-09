@@ -62,11 +62,15 @@ export const PLAYER_SPAWN = {
 
 export const OBSTACLES: AABB[] = [
   { id: 'kiosk', minX: -4.3, maxX: -2.7, minZ: 5.8, maxZ: 7.0 },
+  { id: 'basket-dock', minX: 2.8, maxX: 4.4, minZ: 5.8, maxZ: 7.0 },
+  { id: 'promo-island', minX: -1.1, maxX: 1.1, minZ: -4.4, maxZ: -3.2 },
   { id: 'aisle-1', minX: -6.2, maxX: -2.2, minZ: -1.5, maxZ: 0.5 },
   { id: 'aisle-2', minX: 2.2, maxX: 6.2, minZ: -1.5, maxZ: 0.5 },
   { id: 'tech-wall', minX: -8.8, maxX: 8.8, minZ: -8.8, maxZ: -7.3 },
+  { id: 'nw-planter', minX: -10.5, maxX: -9.1, minZ: -7.1, maxZ: -5.9 },
+  { id: 'ne-planter', minX: 9.1, maxX: 10.5, minZ: -7.1, maxZ: -5.9 },
   { id: 'about-counter', minX: -10.6, maxX: -8.6, minZ: 1.4, maxZ: 5.4 },
-  { id: 'checkout-counter', minX: 8.4, maxX: 10.6, minZ: 1.6, maxZ: 6.0 },
+  { id: 'checkout-counter', minX: 8.0, maxX: 10.6, minZ: 1.4, maxZ: 6.2 },
 ];
 
 function buildProjectStations(): InteractableStation[] {
@@ -143,11 +147,11 @@ export const INTERACTABLES: InteractableStation[] = [
   {
     id: 'checkout-counter',
     type: 'checkout',
-    label: 'Checkout & Receipt',
-    zone: 'Checkout',
-    position: { x: 9.4, y: 1.2, z: 3.8 },
-    standPoint: { x: 7.2, z: 3.8 },
-    interactRadius: 2.5,
+    label: 'Cash Counter & Checkout',
+    zone: 'Cash Counter',
+    position: { x: 9.2, y: 1.2, z: 3.8 },
+    standPoint: { x: 6.8, z: 3.8 },
+    interactRadius: 2.6,
   },
 ];
 
@@ -157,14 +161,14 @@ export const FAST_TRAVEL_ZONES: FastTravelTarget[] = [
   { id: 'aisle-2', label: 'Aisle 02 · Web & LMS', shortLabel: 'Aisle 02', x: 4.2, z: 1.85, rotY: Math.PI },
   { id: 'tech-wall', label: 'Tech Stack Wall', shortLabel: 'Tech Wall', x: 0, z: -5.8, rotY: Math.PI },
   { id: 'about', label: 'About & Experience', shortLabel: 'About', x: -7.2, z: 3.4, rotY: -Math.PI / 2 },
-  { id: 'checkout', label: 'Checkout & Receipt', shortLabel: 'Checkout', x: 6.9, z: 3.8, rotY: Math.PI / 2 },
+  { id: 'checkout', label: 'Cash Counter & Receipt', shortLabel: 'Cash Counter', x: 6.7, z: 3.8, rotY: Math.PI / 2 },
 ];
 
 export function getZoneLabel(x: number, z: number): string {
   if (z >= 4.8 && x >= -4.8 && x <= 4.8) return 'Entrance';
   if (z <= -4.8) return 'Tech Stack Wall';
   if (x <= -6.4 && z >= 0.8) return 'About Counter';
-  if (x >= 6.4 && z >= 0.8) return 'Checkout';
+  if (x >= 6.0 && z >= 0.8) return 'Cash Counter';
   if (x < 0 && z >= -2.6 && z <= 2.8) return 'Aisle 01 · SaaS';
   if (x >= 0 && z >= -2.6 && z <= 2.8) return 'Aisle 02 · Web & LMS';
   return 'Main Concourse';
