@@ -11,32 +11,30 @@ export function StoreLoadingShell() {
   const { setViewMode } = useViewMode();
 
   return (
-    <div className="relative flex h-[100dvh] w-screen flex-col items-center justify-center overflow-hidden bg-[#0f1217] px-4 text-slate-100">
-      <div className="bg-tech-grid pointer-events-none absolute inset-0 opacity-40" />
-
+    <div className="relative flex h-[100dvh] w-screen flex-col items-center justify-center overflow-hidden bg-[#dbe7f3] px-4 text-slate-900">
       <div className="relative z-10 flex max-w-md flex-col items-center text-center">
-        <div className="flex items-center gap-2 rounded-full border border-slate-700/80 bg-[#16191f] px-3.5 py-1 font-mono text-[11px] uppercase tracking-widest text-slate-300">
+        <div className="flex items-center gap-2 rounded-full border border-slate-300 bg-white/85 px-3.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-widest text-slate-700 shadow-sm">
           <span className="h-2 w-2 animate-pulse rounded-full bg-amber-500" />
           Fahim.dev // Concept Store
         </div>
 
-        <h1 className="mt-5 text-2xl font-semibold tracking-tight text-slate-100 sm:text-3xl">
-          Preparing 3D Storefront
+        <h1 className="mt-5 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
+          Entering 3D Storefront
         </h1>
-        <p className="mt-2 text-sm text-slate-400">
-          Building procedural aisles, product shelves, and interactive stations…
+        <p className="mt-2 text-sm text-slate-600">
+          Building daylight aisles, product shelves, and interactive stations…
         </p>
 
-        <div className="mt-6 h-1 w-48 overflow-hidden rounded-full bg-slate-800">
+        <div className="mt-6 h-1 w-48 overflow-hidden rounded-full bg-slate-300">
           <div className="h-full w-1/2 animate-pulse rounded-full bg-amber-500" />
         </div>
 
         <button
           type="button"
           onClick={() => setViewMode('classic')}
-          className="mt-8 inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-[#16191f] px-4 py-2 text-xs font-medium text-slate-200 transition hover:border-slate-500 hover:bg-[#1c2128]"
+          className="mt-8 inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-800 shadow-sm transition hover:border-slate-400 hover:bg-slate-50"
         >
-          <LayoutGrid className="h-3.5 w-3.5 text-amber-500" />
+          <LayoutGrid className="h-3.5 w-3.5 text-amber-600" />
           Open Classic View instead
         </button>
       </div>

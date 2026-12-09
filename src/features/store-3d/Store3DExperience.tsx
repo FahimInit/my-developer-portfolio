@@ -63,7 +63,7 @@ export default function Store3DExperience({
 
   return (
     <WebGLErrorBoundary onFallback={fallbackToClassic}>
-      <div className="relative h-[100dvh] w-screen overflow-hidden bg-[#0f1217]">
+      <div className="relative h-[100dvh] w-screen overflow-hidden bg-[#dbe7f3]">
         <StoreScene
           inputController={inputController}
           onContextLost={fallbackToClassic}

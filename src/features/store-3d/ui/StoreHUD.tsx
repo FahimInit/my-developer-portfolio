@@ -81,12 +81,12 @@ function VirtualThumbstick() {
       onPointerMove={handlePointerMove}
       onPointerUp={resetStick}
       onPointerCancel={resetStick}
-      className="relative flex h-24 w-24 touch-none items-center justify-center rounded-full border border-slate-600/80 bg-[#16191f]/85 backdrop-blur-md"
+      className="relative flex h-24 w-24 touch-none items-center justify-center rounded-full border border-slate-300/90 bg-white/80 shadow-lg backdrop-blur-md"
     >
-      <div className="pointer-events-none h-12 w-12 rounded-full border border-slate-700/80" />
+      <div className="pointer-events-none h-12 w-12 rounded-full border border-slate-300/80" />
       <div
         ref={knobRef}
-        className="pointer-events-none absolute h-9 w-9 rounded-full border border-amber-500/70 bg-slate-700/90 shadow-lg"
+        className="pointer-events-none absolute h-9 w-9 rounded-full border-2 border-amber-500 bg-slate-800 shadow-md"
       />
     </div>
   );
@@ -97,13 +97,11 @@ function StoreMiniMap() {
   const fastTravel = useStore3D((s) => s.fastTravel);
   const toggleMiniMap = useStore3D((s) => s.toggleMiniMap);
 
-  // Animate player dot smoothly on the SVG floor plan without React re-renders
   useEffect(() => {
     let rafId = 0;
     const tick = () => {
       const { sim } = useStore3D.getState();
       if (playerDotRef.current) {
-        // Map x: [-11..11] -> [0..220], z: [-9..9] -> [0..180]
         const cx = ((sim.x + 11) / 22) * 220;
         const cy = ((sim.z + 9) / 18) * 180;
         playerDotRef.current.setAttribute('cx', cx.toFixed(1));
@@ -116,16 +114,16 @@ function StoreMiniMap() {
   }, []);
 
   return (
-    <div className="absolute left-0 top-full z-30 mt-2 w-72 max-w-[calc(100vw-1.5rem)] rounded-xl border border-slate-700/80 bg-[#16191f]/95 p-3 shadow-2xl backdrop-blur-md">
-      <div className="flex items-center justify-between border-b border-slate-800 pb-2">
-        <span className="font-mono text-[11px] uppercase tracking-wider text-slate-300">
+    <div className="absolute left-0 top-full z-30 mt-2 w-72 max-w-[calc(100vw-1.5rem)] rounded-xl border border-slate-300 bg-white/95 p-3 shadow-xl backdrop-blur-md">
+      <div className="flex items-center justify-between border-b border-slate-200 pb-2">
+        <span className="font-mono text-[11px] font-semibold uppercase tracking-wider text-slate-700">
           Floor Plan &amp; Fast Travel
         </span>
         <button
           type="button"
           onClick={toggleMiniMap}
           aria-label="Close floor map"
-          className="rounded p-1 text-slate-400 hover:text-slate-100"
+          className="rounded p-1 text-slate-500 hover:bg-slate-100 hover:text-slate-900"
         >
           <X className="h-3.5 w-3.5" />
         </button>
@@ -133,7 +131,7 @@ function StoreMiniMap() {
 
       <svg
         viewBox="0 0 220 180"
-        className="mt-2.5 w-full rounded-lg border border-slate-800 bg-[#0f1217]"
+        className="mt-2.5 w-full rounded-lg border border-slate-200 bg-[#f8fafc]"
         aria-label="Concept store mini-map"
       >
         {OBSTACLES.map((obs) => {
@@ -149,8 +147,8 @@ function StoreMiniMap() {
               width={w}
               height={h}
               rx={2}
-              fill="#262c36"
-              stroke="#475569"
+              fill="#cbd5e1"
+              stroke="#64748b"
               strokeWidth={1}
             />
           );
@@ -162,7 +160,7 @@ function StoreMiniMap() {
           cy={158}
           r={5}
           fill="#d97706"
-          stroke="#fef3c7"
+          stroke="#ffffff"
           strokeWidth={1.5}
         />
       </svg>
@@ -173,9 +171,9 @@ function StoreMiniMap() {
             key={zone.id}
             type="button"
             onClick={() => fastTravel(zone.x, zone.z, zone.rotY)}
-            className="flex items-center gap-1.5 rounded-lg border border-slate-800 bg-[#1c2128] px-2.5 py-1.5 text-left text-[11px] font-medium text-slate-200 transition hover:border-amber-500/60 hover:text-amber-300"
+            className="flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1.5 text-left text-[11px] font-medium text-slate-700 transition hover:border-amber-500 hover:bg-amber-50 hover:text-amber-900"
           >
-            <MapPin className="h-3 w-3 shrink-0 text-amber-500" />
+            <MapPin className="h-3 w-3 shrink-0 text-amber-600" />
             <span className="truncate">{zone.shortLabel}</span>
           </button>
         ))}
@@ -220,9 +218,9 @@ export function StoreHUD() {
         {/* Top-left: Zone indicator + Fast-Travel Mini-Map */}
         <div className="pointer-events-auto relative flex flex-col items-start">
           <div className="flex flex-wrap items-center gap-2">
-            <div className="flex items-center gap-2 rounded-xl border border-slate-700/80 bg-[#16191f]/90 px-3 py-1.5 backdrop-blur-md">
+            <div className="flex items-center gap-2 rounded-xl border border-slate-300/90 bg-white/85 px-3 py-1.5 shadow-sm backdrop-blur-md">
               <span className="h-2 w-2 rounded-full bg-amber-500" />
-              <span className="font-mono text-xs font-medium text-slate-100">
+              <span className="font-mono text-xs font-semibold text-slate-800">
                 {activeZone}
               </span>
             </div>
@@ -232,13 +230,13 @@ export function StoreHUD() {
               onClick={toggleMiniMap}
               aria-expanded={showMiniMap}
               className={cn(
-                'inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium backdrop-blur-md transition',
+                'inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold shadow-sm backdrop-blur-md transition',
                 showMiniMap
-                  ? 'border-amber-500/70 bg-amber-500/15 text-amber-300'
-                  : 'border-slate-700/80 bg-[#16191f]/90 text-slate-200 hover:border-slate-500'
+                  ? 'border-amber-500 bg-amber-50/95 text-amber-900'
+                  : 'border-slate-300/90 bg-white/85 text-slate-700 hover:border-slate-400 hover:bg-white'
               )}
             >
-              <Compass className="h-3.5 w-3.5 text-amber-500" />
+              <Compass className="h-3.5 w-3.5 text-amber-600" />
               <span className="hidden sm:inline">Store Map</span>
               <span className="sm:hidden">Map</span>
             </button>
@@ -247,23 +245,23 @@ export function StoreHUD() {
           {showMiniMap && <StoreMiniMap />}
         </div>
 
-        {/* Top-right: Quick Checkout + Classic View Toggle */}
+        {/* Top-right: Quick Receipt + Classic View Toggle */}
         <div className="pointer-events-auto flex shrink-0 items-center gap-2">
           <button
             type="button"
             onClick={() => openCheckout('receipt')}
-            className="hidden items-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-700/80 bg-[#16191f]/90 px-3 py-1.5 text-xs font-medium text-slate-200 backdrop-blur-md transition hover:border-slate-500 sm:inline-flex"
+            className="hidden items-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-300/90 bg-white/85 px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-sm backdrop-blur-md transition hover:border-slate-400 hover:bg-white sm:inline-flex"
           >
-            <Receipt className="h-3.5 w-3.5 text-slate-300" />
+            <Receipt className="h-3.5 w-3.5 text-slate-600" />
             Receipt
           </button>
 
           <button
             type="button"
             onClick={() => setViewMode('classic')}
-            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-600/80 bg-[#1c2128]/95 px-3.5 py-1.5 text-xs font-semibold text-slate-100 shadow-lg backdrop-blur-md transition hover:border-amber-500/60 hover:text-amber-300"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-300 bg-slate-900 px-3.5 py-1.5 text-xs font-semibold text-white shadow-md transition hover:bg-slate-800"
           >
-            <LayoutGrid className="h-3.5 w-3.5 text-amber-500" />
+            <LayoutGrid className="h-3.5 w-3.5 text-amber-400" />
             Classic View
           </button>
         </div>
@@ -272,21 +270,21 @@ export function StoreHUD() {
       {/* Bottom Row */}
       <div className="relative flex items-end justify-between gap-3">
         {/* Bottom-left: Subtle desktop controls hint */}
-        <div className="hidden rounded-xl border border-slate-800/90 bg-[#16191f]/80 px-3 py-1.5 font-mono text-[11px] text-slate-400 backdrop-blur-md md:block">
+        <div className="hidden rounded-xl border border-slate-300/90 bg-white/85 px-3 py-1.5 font-mono text-[11px] font-medium text-slate-600 shadow-sm backdrop-blur-md md:block">
           WASD / Arrows · Click floor · E Inspect
         </div>
         <div className="md:hidden" aria-hidden="true" />
 
-        {/* Contextual Proximity Prompt (left-aligned on mobile so right-hand thumbstick stays clear, centered on desktop) */}
+        {/* Contextual Proximity Prompt */}
         {nearbyStation && !activeModal && (
           <div className="pointer-events-auto absolute bottom-0 left-0 max-w-[calc(100vw-8.5rem)] md:left-1/2 md:max-w-none md:-translate-x-1/2">
             <button
               type="button"
               onClick={() => openStationModal(nearbyStation.id)}
-              className="flex max-w-full items-center gap-2 rounded-full border border-amber-500/70 bg-[#16191f]/95 px-4 py-2 text-xs font-semibold text-slate-100 shadow-xl backdrop-blur-md transition hover:bg-amber-500 hover:text-[#0f1217]"
+              className="flex max-w-full items-center gap-2 rounded-full border border-amber-500 bg-slate-900 px-4 py-2 text-xs font-semibold text-white shadow-xl transition hover:bg-amber-600"
             >
               {!isTouchDevice && (
-                <kbd className="shrink-0 rounded border border-slate-600 bg-[#1c2128] px-1.5 py-0.5 font-mono text-[10px] text-amber-400">
+                <kbd className="shrink-0 rounded border border-slate-600 bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] text-amber-400">
                   E
                 </kbd>
               )}
@@ -297,7 +295,7 @@ export function StoreHUD() {
           </div>
         )}
 
-        {/* Bottom-right: Right-Hand Virtual Thumbstick (default ON on mobile/touch) */}
+        {/* Bottom-right: Right-Hand Virtual Thumbstick */}
         <div className="pointer-events-auto flex flex-col items-end gap-2">
           {showThumbstick && <VirtualThumbstick />}
           <button
@@ -305,13 +303,13 @@ export function StoreHUD() {
             onClick={toggleThumbstick}
             aria-pressed={showThumbstick}
             className={cn(
-              'inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium backdrop-blur-md transition',
+              'inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-semibold shadow-sm backdrop-blur-md transition',
               showThumbstick
-                ? 'border-amber-500/70 bg-amber-500/15 text-amber-300'
-                : 'border-slate-700/80 bg-[#16191f]/85 text-slate-300 hover:border-slate-500'
+                ? 'border-amber-500 bg-amber-50/95 text-amber-900'
+                : 'border-slate-300/90 bg-white/85 text-slate-700 hover:border-slate-400 hover:bg-white'
             )}
           >
-            <Gamepad2 className="h-3.5 w-3.5 text-amber-500" />
+            <Gamepad2 className="h-3.5 w-3.5 text-amber-600" />
             <span>{showThumbstick ? 'Hide Stick' : 'Thumbstick'}</span>
           </button>
         </div>
