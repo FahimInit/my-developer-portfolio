@@ -43,13 +43,15 @@ function applyTransforms(
   if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
 }
 
+// Muted, realistic retail packaging tones (no loud cartoon/neon hues)
 const STOCK_PALETTE = [
-  '#2c3545',
-  '#3b4d66',
-  '#526075',
-  '#574c41',
-  '#364740',
-  '#92400e',
+  '#5c7a99',
+  '#6b8e7b',
+  '#c2785c',
+  '#c2a582',
+  '#dfd9cd',
+  '#64748b',
+  '#d97706',
 ];
 
 export function InstancedShelves() {
@@ -80,32 +82,32 @@ export function InstancedShelves() {
     const lightGeo = new THREE.BoxGeometry(3.8, 0.06, 0.14);
 
     const steelMat = new THREE.MeshStandardMaterial({
-      color: '#303949',
-      roughness: 0.42,
-      metalness: 0.68,
+      color: '#b8c2cc',
+      roughness: 0.35,
+      metalness: 0.55,
     });
     const deckMat = new THREE.MeshStandardMaterial({
-      color: '#1f2531',
-      roughness: 0.72,
-      metalness: 0.25,
+      color: '#f1efe9',
+      roughness: 0.55,
+      metalness: 0.08,
     });
     const railMat = new THREE.MeshStandardMaterial({
-      color: '#64748b',
-      roughness: 0.35,
-      metalness: 0.75,
+      color: '#475569',
+      roughness: 0.4,
+      metalness: 0.6,
     });
     const crateMat = new THREE.MeshStandardMaterial({
       color: '#ffffff',
-      roughness: 0.62,
-      metalness: 0.18,
+      roughness: 0.55,
+      metalness: 0.08,
     });
     const beamMat = new THREE.MeshStandardMaterial({
-      color: '#1b202a',
-      roughness: 0.6,
-      metalness: 0.5,
+      color: '#cbd5e1',
+      roughness: 0.45,
+      metalness: 0.45,
     });
     const lightMat = new THREE.MeshBasicMaterial({
-      color: '#e2e8f0',
+      color: '#ffffff',
     });
 
     return {
@@ -150,11 +152,9 @@ export function InstancedShelves() {
         }
       }
     }
-    // North tech wall uprights separating 3 bays
     for (const x of [-8.4, -2.8, 2.8, 8.4]) {
       list.push({ pos: [x, 1.45, -7.8], scale: [1.3, 1.25, 1.3] });
     }
-    // Side wall architectural pilasters
     for (const z of [-6, -1, 7.2]) {
       list.push({ pos: [-10.82, 1.8, z], scale: [1.5, 1.6, 1.5] });
       list.push({ pos: [10.82, 1.8, z], scale: [1.5, 1.6, 1.5] });
@@ -187,31 +187,28 @@ export function InstancedShelves() {
     const list: TransformSpec[] = [];
     let cIdx = 0;
     const nextColor = () => {
-      const col = STOCK_PALETTE[cIdx % STOCK_PALETTE.length] ?? '#3b4d66';
+      const col = STOCK_PALETTE[cIdx % STOCK_PALETTE.length] ?? '#5c7a99';
       cIdx += 1;
       return col;
     };
 
     for (const cx of [-4.2, 4.2]) {
-      // Lower shelf front + back stock
       for (const dx of [-1.5, -0.9, -0.3, 0.3, 0.9, 1.5]) {
         list.push({
           pos: [cx + dx, 0.42, 0.04],
-          scale: [1, 0.9 + ((cIdx % 3) * 0.14), 1],
+          scale: [1, 0.9 + (cIdx % 3) * 0.14, 1],
           color: nextColor(),
         });
         list.push({
           pos: [cx + dx, 0.42, -1.02],
-          scale: [1, 0.85 + ((cIdx % 2) * 0.2), 1],
+          scale: [1, 0.85 + (cIdx % 2) * 0.2, 1],
           color: nextColor(),
         });
-        // Back upper shelf stock
         list.push({
           pos: [cx + dx, 1.18, -1.02],
-          scale: [0.95, 0.95 + ((cIdx % 3) * 0.12), 1],
+          scale: [0.95, 0.95 + (cIdx % 3) * 0.12, 1],
           color: nextColor(),
         });
-        // Top-cap reserve stock
         if (Math.abs(dx) > 0.5) {
           list.push({
             pos: [cx + dx, 2.16, -0.5],
@@ -270,7 +267,7 @@ export function InstancedShelves() {
 
   return (
     <group>
-      {/* Matte slate tiled floor */}
+      {/* Bright satin porcelain tiled mall floor */}
       <mesh
         rotation={[-Math.PI / 2, 0, 0]}
         position={[0, 0, 0]}
@@ -280,8 +277,8 @@ export function InstancedShelves() {
         <planeGeometry args={[22, 18]} />
         <meshStandardMaterial
           map={floorTex}
-          roughness={0.85}
-          metalness={0.12}
+          roughness={0.42}
+          metalness={0.08}
         />
       </mesh>
 
@@ -297,59 +294,57 @@ export function InstancedShelves() {
         <meshBasicMaterial color="#d97706" />
       </mesh>
 
-      {/* Perimeter architectural walls: North wall + panoramic side windows on West & East */}
+      {/* Warm gallery off-white interior walls + panoramic side glass */}
       <mesh position={[0, 2.2, -9]}>
         <boxGeometry args={[22.2, 4.4, 0.25]} />
-        <meshStandardMaterial color="#151921" roughness={0.85} />
+        <meshStandardMaterial color="#f5f4f0" roughness={0.75} />
       </mesh>
-      {/* West Wall: solid counter backing + low curb + glass panoramic window looking out at plaza */}
       <mesh position={[-11, 0.48, 0]}>
         <boxGeometry args={[0.25, 0.96, 18]} />
-        <meshStandardMaterial color="#151921" roughness={0.85} />
+        <meshStandardMaterial color="#e5e3dc" roughness={0.75} />
       </mesh>
       <mesh position={[-11, 2.4, 4.1]}>
         <boxGeometry args={[0.25, 3.6, 9.8]} />
-        <meshStandardMaterial color="#151921" roughness={0.85} />
+        <meshStandardMaterial color="#f5f4f0" roughness={0.75} />
       </mesh>
       <mesh position={[-11, 2.5, -4.8]}>
         <boxGeometry args={[0.06, 3.1, 8.2]} />
-        <meshBasicMaterial color="#94a3b8" transparent opacity={0.11} depthWrite={false} />
+        <meshBasicMaterial color="#bae6fd" transparent opacity={0.14} depthWrite={false} />
       </mesh>
-      {/* East Wall: solid counter backing + low curb + glass panoramic window looking out at plaza */}
       <mesh position={[11, 0.48, 0]}>
         <boxGeometry args={[0.25, 0.96, 18]} />
-        <meshStandardMaterial color="#151921" roughness={0.85} />
+        <meshStandardMaterial color="#e5e3dc" roughness={0.75} />
       </mesh>
       <mesh position={[11, 2.4, 4.1]}>
         <boxGeometry args={[0.25, 3.6, 9.8]} />
-        <meshStandardMaterial color="#151921" roughness={0.85} />
+        <meshStandardMaterial color="#f5f4f0" roughness={0.75} />
       </mesh>
       <mesh position={[11, 2.5, -4.8]}>
         <boxGeometry args={[0.06, 3.1, 8.2]} />
-        <meshBasicMaterial color="#94a3b8" transparent opacity={0.11} depthWrite={false} />
+        <meshBasicMaterial color="#bae6fd" transparent opacity={0.14} depthWrite={false} />
       </mesh>
 
-      {/* Warm wood-slat architectural wall accents behind West & East counters */}
+      {/* Light oak architectural wall accents behind West & East counters */}
       <mesh position={[-10.84, 2.1, 3.4]} rotation={[0, Math.PI / 2, 0]}>
         <planeGeometry args={[4.6, 3.6]} />
-        <meshStandardMaterial map={woodTex} roughness={0.8} />
+        <meshStandardMaterial map={woodTex} roughness={0.7} />
       </mesh>
       <mesh position={[10.84, 2.1, 3.8]} rotation={[0, -Math.PI / 2, 0]}>
         <planeGeometry args={[5.2, 3.6]} />
-        <meshStandardMaterial map={woodTex} roughness={0.8} />
+        <meshStandardMaterial map={woodTex} roughness={0.7} />
       </mesh>
 
       {/* Low South Storefront Curb */}
       <mesh position={[-6.8, 0.16, 8.95]}>
         <boxGeometry args={[8.4, 0.32, 0.18]} />
-        <meshStandardMaterial color="#1d222c" roughness={0.6} metalness={0.4} />
+        <meshStandardMaterial color="#cbd5e1" roughness={0.5} metalness={0.3} />
       </mesh>
       <mesh position={[6.8, 0.16, 8.95]}>
         <boxGeometry args={[8.4, 0.32, 0.18]} />
-        <meshStandardMaterial color="#1d222c" roughness={0.6} metalness={0.4} />
+        <meshStandardMaterial color="#cbd5e1" roughness={0.5} metalness={0.3} />
       </mesh>
 
-      {/* Entrance Welcome Archway Header on North Wall (sits cleanly below ceiling light strips) */}
+      {/* Entrance Welcome Archway Header on North Wall */}
       <mesh position={[0, 3.45, -8.82]}>
         <planeGeometry args={[6.4, 1.35]} />
         <meshBasicMaterial map={entranceBannerTex} />
@@ -358,31 +353,30 @@ export function InstancedShelves() {
       {/* Double-sided Gondola Center Spines */}
       <mesh position={[-4.2, 1.15, -0.5]}>
         <boxGeometry args={[3.76, 1.98, 0.08]} />
-        <meshStandardMaterial color="#171b23" roughness={0.8} />
+        <meshStandardMaterial color="#e4e2da" roughness={0.7} />
       </mesh>
       <mesh position={[4.2, 1.15, -0.5]}>
         <boxGeometry args={[3.76, 1.98, 0.08]} />
-        <meshStandardMaterial color="#171b23" roughness={0.8} />
+        <meshStandardMaterial color="#e4e2da" roughness={0.7} />
       </mesh>
 
-      {/* Center Promotional Display Island (matches OBSTACLES 'promo-island') */}
+      {/* Center Promotional Display Island */}
       <group position={[0, 0, -3.8]}>
         <mesh position={[0, 0.42, 0]}>
           <boxGeometry args={[2.0, 0.84, 1.0]} />
-          <meshStandardMaterial map={woodTex} roughness={0.75} />
+          <meshStandardMaterial map={woodTex} roughness={0.65} />
         </mesh>
         <mesh position={[0, 0.88, 0]}>
           <boxGeometry args={[2.1, 0.08, 1.1]} />
-          <meshStandardMaterial color="#2f3848" roughness={0.4} metalness={0.5} />
+          <meshStandardMaterial color="#f1f5f9" roughness={0.35} metalness={0.15} />
         </mesh>
         <mesh position={[0, 0.06, 0]}>
           <boxGeometry args={[2.06, 0.06, 1.06]} />
           <meshBasicMaterial color="#d97706" />
         </mesh>
-        {/* Display items on promo island */}
         <mesh position={[-0.55, 1.12, 0]}>
           <boxGeometry args={[0.45, 0.4, 0.42]} />
-          <meshStandardMaterial color="#3b4d66" roughness={0.5} />
+          <meshStandardMaterial color="#5c7a99" roughness={0.5} />
         </mesh>
         <mesh position={[0, 1.18, 0]}>
           <boxGeometry args={[0.48, 0.52, 0.44]} />
@@ -390,27 +384,25 @@ export function InstancedShelves() {
         </mesh>
         <mesh position={[0.55, 1.12, 0]}>
           <boxGeometry args={[0.45, 0.4, 0.42]} />
-          <meshStandardMaterial color="#364740" roughness={0.5} />
+          <meshStandardMaterial color="#6b8e7b" roughness={0.5} />
         </mesh>
       </group>
 
-      {/* Entrance Basket & Trolley Dock (matches OBSTACLES 'basket-dock') */}
+      {/* Entrance Basket & Trolley Dock */}
       <group position={[3.6, 0, 6.4]}>
         <mesh position={[0, 0.04, 0]}>
           <boxGeometry args={[1.4, 0.08, 1.0]} />
-          <meshStandardMaterial color="#252c38" roughness={0.6} />
+          <meshStandardMaterial color="#cbd5e1" roughness={0.5} />
         </mesh>
-        {/* Stack of dark shopping baskets */}
         {[0.18, 0.34, 0.5, 0.66].map((y, i) => (
           <mesh key={`basket-${i}`} position={[-0.32, y, 0]}>
             <boxGeometry args={[0.52, 0.14, 0.38]} />
             <meshStandardMaterial
-              color={i === 3 ? '#d97706' : '#334155'}
-              roughness={0.55}
+              color={i === 3 ? '#d97706' : '#475569'}
+              roughness={0.5}
             />
           </mesh>
         ))}
-        {/* Sleek steel cart frame */}
         <mesh position={[0.35, 0.48, 0]}>
           <boxGeometry args={[0.48, 0.72, 0.58]} />
           <meshStandardMaterial
@@ -422,7 +414,7 @@ export function InstancedShelves() {
         </mesh>
       </group>
 
-      {/* Indoor Architectural Corner Planters (matches 'nw-planter' & 'ne-planter') */}
+      {/* Indoor Architectural Corner Planters */}
       {(
         [
           [-9.8, -6.5],
@@ -432,15 +424,15 @@ export function InstancedShelves() {
         <group key={`in-plant-${i}`} position={[x, 0, z]}>
           <mesh position={[0, 0.32, 0]}>
             <boxGeometry args={[1.1, 0.64, 1.0]} />
-            <meshStandardMaterial color="#222834" roughness={0.7} />
+            <meshStandardMaterial color="#e2e8f0" roughness={0.7} />
           </mesh>
           <mesh position={[0, 0.85, 0]}>
             <cylinderGeometry args={[0.07, 0.09, 0.6, 8]} />
-            <meshStandardMaterial color="#3b2f26" roughness={0.9} />
+            <meshStandardMaterial color="#6e523c" roughness={0.9} />
           </mesh>
           <mesh position={[0, 1.35, 0]}>
             <boxGeometry args={[0.72, 0.78, 0.72]} />
-            <meshStandardMaterial color="#203b30" roughness={0.8} />
+            <meshStandardMaterial color="#3d6b47" roughness={0.8} />
           </mesh>
         </group>
       ))}
@@ -451,36 +443,26 @@ export function InstancedShelves() {
         args={[resources.postGeo, resources.steelMat, uprights.length]}
         frustumCulled={false}
       />
-
-      {/* Instanced Shelf Decks */}
       <instancedMesh
         ref={decksRef}
         args={[resources.deckGeo, resources.deckMat, decks.length]}
         frustumCulled={false}
       />
-
-      {/* Instanced Shelf-Edge Price Rails */}
       <instancedMesh
         ref={railsRef}
         args={[resources.railGeo, resources.railMat, rails.length]}
         frustumCulled={false}
       />
-
-      {/* Instanced Varied Retail Merchandise */}
       <instancedMesh
         ref={cratesRef}
         args={[resources.crateGeo, resources.crateMat, crates.length]}
         frustumCulled={false}
       />
-
-      {/* Instanced Ceiling Steel Trusses */}
       <instancedMesh
         ref={beamsRef}
         args={[resources.beamGeo, resources.beamMat, beams.length]}
         frustumCulled={false}
       />
-
-      {/* Instanced Emissive Ceiling Light Strips */}
       <instancedMesh
         ref={lightsRef}
         args={[resources.lightGeo, resources.lightMat, lightStrips.length]}

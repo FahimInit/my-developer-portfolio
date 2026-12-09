@@ -44,28 +44,28 @@ export function ExteriorPlaza() {
     const unitBox = new THREE.BoxGeometry(1, 1, 1);
 
     const buildingMat = new THREE.MeshStandardMaterial({
-      color: '#111620',
-      roughness: 0.9,
-      metalness: 0.15,
+      color: '#ffffff',
+      roughness: 0.85,
+      metalness: 0.08,
     });
     const windowMat = new THREE.MeshBasicMaterial({
-      color: '#64748b',
+      color: '#8ca6be',
     });
     const markingMat = new THREE.MeshBasicMaterial({
-      color: '#3b4659',
+      color: '#f8fafc',
     });
     const poleMat = new THREE.MeshStandardMaterial({
-      color: '#2a3240',
-      roughness: 0.4,
-      metalness: 0.7,
-    });
-    const lampMat = new THREE.MeshBasicMaterial({
-      color: '#f59e0b',
-    });
-    const mullionMat = new THREE.MeshStandardMaterial({
-      color: '#2c3545',
+      color: '#64748b',
       roughness: 0.4,
       metalness: 0.65,
+    });
+    const lampMat = new THREE.MeshBasicMaterial({
+      color: '#fef9c3',
+    });
+    const mullionMat = new THREE.MeshStandardMaterial({
+      color: '#475569',
+      roughness: 0.4,
+      metalness: 0.6,
     });
 
     return {
@@ -93,34 +93,33 @@ export function ExteriorPlaza() {
 
   const buildings = useMemo<BoxTransform[]>(() => {
     const specs: BoxTransform[] = [
-      // North skyline backdrop
-      { pos: [-24, 6, -24], scale: [8, 12, 7] },
-      { pos: [-14, 8.5, -26], scale: [9, 17, 7] },
-      { pos: [-3, 5, -23], scale: [8, 10, 6] },
-      { pos: [7, 9.5, -26], scale: [8, 19, 7] },
-      { pos: [18, 6.5, -24], scale: [9, 13, 7] },
-      { pos: [27, 5, -22], scale: [7, 10, 6] },
+      // North skyline backdrop (soft daylight architectural tones)
+      { pos: [-24, 6, -24], scale: [8, 12, 7], color: '#cbd5e1' },
+      { pos: [-14, 8.5, -26], scale: [9, 17, 7], color: '#c0cad6' },
+      { pos: [-3, 5, -23], scale: [8, 10, 6], color: '#d5dde6' },
+      { pos: [7, 9.5, -26], scale: [8, 19, 7], color: '#c4ceda' },
+      { pos: [18, 6.5, -24], scale: [9, 13, 7], color: '#cbd5e1' },
+      { pos: [27, 5, -22], scale: [7, 10, 6], color: '#d5dde6' },
       // West side buildings
-      { pos: [-22, 5.5, -10], scale: [7, 11, 9] },
-      { pos: [-23, 7.5, 2], scale: [8, 15, 10] },
-      { pos: [-22, 4.5, 14], scale: [7, 9, 8] },
+      { pos: [-22, 5.5, -10], scale: [7, 11, 9], color: '#cbd5e1' },
+      { pos: [-23, 7.5, 2], scale: [8, 15, 10], color: '#c0cad6' },
+      { pos: [-22, 4.5, 14], scale: [7, 9, 8], color: '#d5dde6' },
       // East side buildings
-      { pos: [22, 6.5, -10], scale: [7, 13, 9] },
-      { pos: [23, 5, 2], scale: [8, 10, 9] },
-      { pos: [22, 7, 14], scale: [7, 14, 9] },
+      { pos: [22, 6.5, -10], scale: [7, 13, 9], color: '#cbd5e1' },
+      { pos: [23, 5, 2], scale: [8, 10, 9], color: '#d5dde6' },
+      { pos: [22, 7, 14], scale: [7, 14, 9], color: '#c0cad6' },
     ];
     return specs;
   }, []);
 
   const buildingWindows = useMemo<BoxTransform[]>(() => {
     const list: BoxTransform[] = [];
-    buildings.forEach((b, idx) => {
+    buildings.forEach((b) => {
       const floors = Math.max(2, Math.floor(b.scale[1] / 3.2));
       for (let f = 1; f < floors; f++) {
         list.push({
           pos: [b.pos[0], f * 2.8, b.pos[2] + b.scale[2] * 0.5 + 0.05],
-          scale: [b.scale[0] * 0.72, 0.24, 0.06],
-          color: (idx + f) % 3 === 0 ? '#d97706' : '#475569',
+          scale: [b.scale[0] * 0.72, 0.28, 0.06],
         });
       }
     });
@@ -129,11 +128,9 @@ export function ExteriorPlaza() {
 
   const markings = useMemo<BoxTransform[]>(() => {
     const list: BoxTransform[] = [];
-    // Crosswalk stripes at main entrance
     for (let x = -2.1; x <= 2.1; x += 0.7) {
-      list.push({ pos: [x, -0.005, 11.1], scale: [0.36, 0.01, 2.0] });
+      list.push({ pos: [x, -0.004, 11.1], scale: [0.36, 0.01, 2.0] });
     }
-    // Parking bay dividers in south lot
     for (const x of [-10, -5.8, -1.6, 2.6, 6.8, 11]) {
       list.push({ pos: [x, -0.03, 15.8], scale: [0.14, 0.01, 4.2] });
     }
@@ -203,104 +200,100 @@ export function ExteriorPlaza() {
   ];
 
   const parkedCars: { x: number; z: number; rotY: number; color: string }[] = [
-    { x: -15.6, z: -2.2, rotY: 0, color: '#27303f' },
-    { x: 15.6, z: -3.4, rotY: Math.PI, color: '#334155' },
-    { x: -7.9, z: 15.8, rotY: 0, color: '#27303f' },
-    { x: 8.9, z: 15.8, rotY: 0, color: '#334155' },
+    { x: -15.6, z: -2.2, rotY: 0, color: '#cbd5e1' },
+    { x: 15.6, z: -3.4, rotY: Math.PI, color: '#64748b' },
+    { x: -7.9, z: 15.8, rotY: 0, color: '#334155' },
+    { x: 8.9, z: 15.8, rotY: 0, color: '#e2e8f0' },
   ];
 
   return (
     <group>
-      {/* Extended asphalt plaza */}
+      {/* Daylight exterior asphalt plaza */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.05, 0]}>
-        <planeGeometry args={[72, 64]} />
-        <meshStandardMaterial color="#0e1218" roughness={0.95} />
+        <planeGeometry args={[76, 68]} />
+        <meshStandardMaterial color="#7d8590" roughness={0.95} />
       </mesh>
 
-      {/* Raised concrete sidewalk apron around store */}
+      {/* Sunlit concrete sidewalk apron around store */}
       <mesh position={[0, -0.02, 0.2]}>
         <boxGeometry args={[28, 0.04, 24.4]} />
-        <meshStandardMaterial color="#1a1f28" roughness={0.85} />
+        <meshStandardMaterial color="#dedcd6" roughness={0.85} />
       </mesh>
 
-      {/* Transparent South Storefront Glass Panels (keeps lower camera & kiosk unobstructed) */}
+      {/* Transparent South Storefront Glass Panels */}
       <mesh position={[-7.35, 1.75, 9.0]}>
         <boxGeometry args={[6.7, 3.1, 0.04]} />
         <meshBasicMaterial
-          color="#94a3b8"
+          color="#bae6fd"
           transparent
-          opacity={0.1}
+          opacity={0.14}
           depthWrite={false}
         />
       </mesh>
       <mesh position={[7.35, 1.75, 9.0]}>
         <boxGeometry args={[6.7, 3.1, 0.04]} />
         <meshBasicMaterial
-          color="#94a3b8"
+          color="#bae6fd"
           transparent
-          opacity={0.1}
+          opacity={0.14}
           depthWrite={false}
         />
       </mesh>
 
-      {/* Side Roadway Curbs (visible through West & East glass windows) */}
+      {/* Side Roadway Curbs */}
       <mesh position={[-14.3, 0.02, -1]}>
         <boxGeometry args={[0.3, 0.06, 30]} />
-        <meshStandardMaterial color="#2c3545" roughness={0.8} />
+        <meshStandardMaterial color="#b8bcc4" roughness={0.8} />
       </mesh>
       <mesh position={[14.3, 0.02, -1]}>
         <boxGeometry args={[0.3, 0.06, 30]} />
-        <meshStandardMaterial color="#2c3545" roughness={0.8} />
+        <meshStandardMaterial color="#b8bcc4" roughness={0.8} />
       </mesh>
 
-      {/* Exterior trees in architectural planters */}
+      {/* Exterior daylight trees in concrete planters */}
       {exteriorTrees.map(([x, z], i) => (
         <group key={`ext-tree-${i}`} position={[x, 0, z]}>
           <mesh position={[0, 0.24, 0]}>
             <boxGeometry args={[1.1, 0.48, 1.1]} />
-            <meshStandardMaterial color="#202632" roughness={0.8} />
+            <meshStandardMaterial color="#d1d5db" roughness={0.8} />
           </mesh>
           <mesh position={[0, 0.95, 0]}>
             <cylinderGeometry args={[0.1, 0.13, 1.0, 8]} />
-            <meshStandardMaterial color="#3b2f26" roughness={0.9} />
+            <meshStandardMaterial color="#6e523c" roughness={0.9} />
           </mesh>
           <mesh position={[0, 1.75, 0]}>
-            <boxGeometry args={[0.92, 1.05, 0.92]} />
-            <meshStandardMaterial color="#1e352b" roughness={0.85} />
+            <boxGeometry args={[0.95, 1.08, 0.95]} />
+            <meshStandardMaterial color="#3f6a49" roughness={0.85} />
           </mesh>
           <mesh position={[0, 2.45, 0]}>
-            <boxGeometry args={[0.62, 0.65, 0.62]} />
-            <meshStandardMaterial color="#244235" roughness={0.85} />
+            <boxGeometry args={[0.64, 0.68, 0.64]} />
+            <meshStandardMaterial color="#4e7d58" roughness={0.85} />
           </mesh>
         </group>
       ))}
 
-      {/* Minimalist parked vehicles in side & south lots */}
+      {/* Minimalist parked vehicles in muted real-world tones */}
       {parkedCars.map((car, i) => (
         <group
           key={`car-${i}`}
           position={[car.x, 0, car.z]}
           rotation={[0, car.rotY, 0]}
         >
-          {/* Lower chassis */}
           <mesh position={[0, 0.42, 0]}>
             <boxGeometry args={[1.85, 0.56, 3.7]} />
-            <meshStandardMaterial color={car.color} roughness={0.45} metalness={0.5} />
+            <meshStandardMaterial color={car.color} roughness={0.4} metalness={0.45} />
           </mesh>
-          {/* Cabin */}
           <mesh position={[0, 0.9, -0.15]}>
             <boxGeometry args={[1.55, 0.48, 1.9]} />
-            <meshStandardMaterial color="#181e28" roughness={0.3} metalness={0.6} />
+            <meshStandardMaterial color="#334155" roughness={0.25} metalness={0.5} />
           </mesh>
-          {/* Subtle glowing headlight bar facing store */}
           <mesh position={[0, 0.44, -1.86]}>
             <boxGeometry args={[1.5, 0.09, 0.04]} />
-            <meshBasicMaterial color="#e2e8f0" />
+            <meshBasicMaterial color="#fef9c3" />
           </mesh>
-          {/* Subtle amber taillight strip */}
           <mesh position={[0, 0.46, 1.86]}>
             <boxGeometry args={[1.5, 0.08, 0.04]} />
-            <meshBasicMaterial color="#d97706" />
+            <meshBasicMaterial color="#dc2626" />
           </mesh>
         </group>
       ))}
