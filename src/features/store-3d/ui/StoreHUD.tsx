@@ -116,7 +116,7 @@ function StoreMiniMap() {
   }, []);
 
   return (
-    <div className="mt-2 w-72 rounded-xl border border-slate-700/80 bg-[#16191f]/95 p-3 shadow-2xl backdrop-blur-md">
+    <div className="absolute left-0 top-full z-30 mt-2 w-72 max-w-[calc(100vw-1.5rem)] rounded-xl border border-slate-700/80 bg-[#16191f]/95 p-3 shadow-2xl backdrop-blur-md">
       <div className="flex items-center justify-between border-b border-slate-800 pb-2">
         <span className="font-mono text-[11px] uppercase tracking-wider text-slate-300">
           Floor Plan &amp; Fast Travel
@@ -213,7 +213,7 @@ export function StoreHUD() {
       {/* Top Row */}
       <div className="flex items-start justify-between gap-2">
         {/* Top-left: Zone indicator + Fast-Travel Mini-Map */}
-        <div className="pointer-events-auto flex flex-col items-start">
+        <div className="pointer-events-auto relative flex flex-col items-start">
           <div className="flex flex-wrap items-center gap-2">
             <div className="flex items-center gap-2 rounded-xl border border-slate-700/80 bg-[#16191f]/90 px-3 py-1.5 backdrop-blur-md">
               <span className="h-2 w-2 rounded-full bg-amber-500" />
@@ -243,11 +243,11 @@ export function StoreHUD() {
         </div>
 
         {/* Top-right: Quick Checkout + Classic View Toggle */}
-        <div className="pointer-events-auto flex items-center gap-2">
+        <div className="pointer-events-auto flex shrink-0 items-center gap-2">
           <button
             type="button"
             onClick={() => openCheckout('receipt')}
-            className="hidden items-center gap-1.5 rounded-xl border border-slate-700/80 bg-[#16191f]/90 px-3 py-1.5 text-xs font-medium text-slate-200 backdrop-blur-md transition hover:border-slate-500 sm:inline-flex"
+            className="hidden items-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-700/80 bg-[#16191f]/90 px-3 py-1.5 text-xs font-medium text-slate-200 backdrop-blur-md transition hover:border-slate-500 sm:inline-flex"
           >
             <Receipt className="h-3.5 w-3.5 text-slate-300" />
             Receipt
@@ -256,7 +256,7 @@ export function StoreHUD() {
           <button
             type="button"
             onClick={() => setViewMode('classic')}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-600/80 bg-[#1c2128]/95 px-3.5 py-1.5 text-xs font-semibold text-slate-100 shadow-lg backdrop-blur-md transition hover:border-amber-500/60 hover:text-amber-300"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-xl border border-slate-600/80 bg-[#1c2128]/95 px-3.5 py-1.5 text-xs font-semibold text-slate-100 shadow-lg backdrop-blur-md transition hover:border-amber-500/60 hover:text-amber-300"
           >
             <LayoutGrid className="h-3.5 w-3.5 text-amber-500" />
             Classic View
