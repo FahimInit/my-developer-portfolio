@@ -284,18 +284,24 @@ export function ProductItems() {
       {/* Entrance Directory Kiosk */}
       {directoryStation && (
         <group position={[-3.5, 0, 6.4]} {...bindHover(directoryStation)}>
-          <mesh position={[0, 0.65, 0]}>
-            <boxGeometry args={[1.1, 1.3, 0.7]} />
+          <mesh position={[0, 0.54, 0]}>
+            <boxGeometry args={[1.05, 1.08, 0.62]} />
             <meshStandardMaterial color="#cbd5e1" roughness={0.4} metalness={0.35} />
           </mesh>
-          <mesh position={[0, 1.48, 0]} rotation={[-0.25, 0.4, 0]}>
-            <boxGeometry args={[1.3, 0.95, 0.08]} />
-            <meshStandardMaterial color="#334155" roughness={0.35} metalness={0.5} />
+          <mesh position={[0, 1.24, -0.04]} rotation={[0, 0.4, 0]}>
+            <boxGeometry args={[0.24, 0.36, 0.2]} />
+            <meshStandardMaterial color="#94a3b8" roughness={0.35} metalness={0.45} />
           </mesh>
-          <mesh position={[0.02, 1.48, 0.045]} rotation={[-0.25, 0.4, 0]}>
-            <planeGeometry args={[1.2, 0.86]} />
-            <meshBasicMaterial map={kioskTex} />
-          </mesh>
+          <group position={[0, 1.66, 0]} rotation={[-0.22, 0.4, 0]}>
+            <mesh>
+              <boxGeometry args={[1.32, 0.96, 0.08]} />
+              <meshStandardMaterial color="#334155" roughness={0.35} metalness={0.5} />
+            </mesh>
+            <mesh position={[0, 0, 0.044]}>
+              <planeGeometry args={[1.22, 0.86]} />
+              <meshBasicMaterial map={kioskTex} />
+            </mesh>
+          </group>
         </group>
       )}
 
