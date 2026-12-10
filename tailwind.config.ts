@@ -11,8 +11,8 @@ const config: Config = {
     extend: {
       colors: {
         canvas: 'var(--bg-primary)',
-        elevated: 'var(--bg-elevated)',
-        surface2: 'var(--bg-surface-2)',
+        elevated: 'var(--bg-secondary)',
+        darker: 'var(--bg-darker)',
         glass: 'var(--bg-glass)',
         accent: {
           primary: 'var(--accent-primary)',
@@ -20,8 +20,8 @@ const config: Config = {
           glow: 'var(--accent-glow)',
         },
         ink: {
-          primary: 'var(--text-primary)',
-          muted: 'var(--text-muted)',
+          primary: 'var(--text-heading)',
+          muted: 'var(--text-body)',
         },
         line: {
           subtle: 'var(--border-subtle)',

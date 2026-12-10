@@ -3,21 +3,23 @@
 @tailwind utilities;
 
 :root {
-  --bg-primary: #000000;
-  --bg-elevated: #0f0f0f;
-  --bg-surface-2: #1d1d1d;
-  --bg-glass: rgba(17, 17, 17, 0.92);
-
-  --accent-primary: #fb3602;
-  --accent-secondary: #e02f00;
-  --accent-glow: rgba(251, 54, 2, 0.14);
-
-  --text-primary: #ffffff;
-  --text-muted: rgba(245, 245, 244, 0.78);
-
+  --bg-primary: #131313;
+  --bg-secondary: #1f1f1f;
+  --bg-darker: #070707;
+  --accent-primary: #c9f31d;
+  --accent-secondary: #b3db16;
+  --text-heading: #ffffff;
+  --text-body: #9e9e9e;
   --border-subtle: rgba(255, 255, 255, 0.1);
-  --border-glass: rgba(255, 255, 255, 0.12);
-  --border-hover: rgba(251, 54, 2, 0.45);
+
+  /* Semantic aliases for shared UI & optional 3D modals */
+  --bg-elevated: var(--bg-secondary);
+  --bg-glass: rgba(19, 19, 19, 0.94);
+  --accent-glow: rgba(201, 243, 29, 0.12);
+  --text-primary: var(--text-heading);
+  --text-muted: var(--text-body);
+  --border-glass: var(--border-subtle);
+  --border-hover: rgba(201, 243, 29, 0.45);
 }
 
 @layer base {
@@ -28,97 +30,13 @@
 
   body {
     background-color: var(--bg-primary);
-    color: var(--text-primary);
+    color: var(--text-heading);
     font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
   }
 
   ::selection {
-    background-color: rgba(251, 54, 2, 0.32);
+    background-color: rgba(201, 243, 29, 0.28);
     color: #ffffff;
-  }
-}
-
-/* Signature Weblance fluted metallic vertical rib texture */
-.bg-fluted-hero {
-  background-color: #0b0b0b;
-  background-image:
-    radial-gradient(ellipse 68% 50% at 50% 0%, rgba(255, 255, 255, 0.08), transparent 65%),
-    radial-gradient(ellipse 50% 45% at 85% 85%, rgba(251, 54, 2, 0.08), transparent 65%),
-    repeating-linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0.045) 0px,
-      rgba(255, 255, 255, 0.015) 14px,
-      rgba(0, 0, 0, 0.45) 32px,
-      rgba(255, 255, 255, 0.05) 48px
-    );
-}
-
-/* Soft top-lit section backdrop matching Weblance .bg-section containers */
-.bg-section-dark {
-  background-color: #0f0f0f;
-  background-image: radial-gradient(
-    ellipse 60% 35% at 50% 0%,
-    rgba(255, 255, 255, 0.045),
-    transparent 70%
-  );
-}
-
-/* Outlined display numeral for editorial stat counter */
-.text-stroke-white {
-  color: transparent;
-  -webkit-text-stroke: 1.75px #ffffff;
-}
-
-/* Dot matrix accent behind About portrait */
-.bg-dot-matrix-orange {
-  background-image: radial-gradient(rgba(251, 54, 2, 0.55) 1.5px, transparent 1.5px);
-  background-size: 12px 12px;
-}
-
-@keyframes marquee-scroll {
-  from {
-    transform: translate3d(0, 0, 0);
-  }
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-@keyframes marquee-scroll-reverse {
-  from {
-    transform: translate3d(-50%, 0, 0);
-  }
-  to {
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-@keyframes spin-slow {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.animate-marquee-forward {
-  animation: marquee-scroll 26s linear infinite;
-}
-
-.animate-marquee-reverse {
-  animation: marquee-scroll-reverse 28s linear infinite;
-}
-
-.animate-spin-slow {
-  animation: spin-slow 18s linear infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-marquee-forward,
-  .animate-marquee-reverse,
-  .animate-spin-slow {
-    animation: none;
   }
 }
 
@@ -128,11 +46,11 @@
 }
 
 .custom-scrollbar::-webkit-scrollbar-track {
-  background: #1d1d1d;
+  background: var(--bg-darker);
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.18);
   border-radius: 9999px;
 }
 
