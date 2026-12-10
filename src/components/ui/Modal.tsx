@@ -53,23 +53,23 @@ export function Modal({
         type="button"
         aria-label="Close modal overlay"
         onClick={onClose}
-        className="fixed inset-0 bg-slate-900/50 transition-opacity"
+        className="fixed inset-0 bg-black/80 transition-opacity"
       />
 
       <div
         className={cn(
-          'relative z-10 flex max-h-[90vh] w-full flex-col overflow-hidden rounded-2xl border border-line-subtle bg-canvas shadow-xl',
+          'relative z-10 flex max-h-[90vh] w-full flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#0f0f0f] text-white shadow-2xl',
           maxWidthClass
         )}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-line-subtle bg-elevated px-5 py-4">
+        <div className="flex items-start justify-between gap-4 border-b border-white/10 bg-[#161616] px-5 py-4">
           <div>
             {subtitle && (
               <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-accent-primary">
                 {subtitle}
               </p>
             )}
-            <h3 id="modal-title" className="text-base font-semibold text-ink-primary sm:text-lg">
+            <h3 id="modal-title" className="text-base font-semibold text-white sm:text-lg">
               {title}
             </h3>
           </div>
@@ -77,7 +77,7 @@ export function Modal({
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="rounded-lg border border-line-subtle bg-canvas p-1.5 text-ink-muted transition hover:border-line-hover hover:text-ink-primary"
+            className="rounded-lg border border-white/10 bg-[#1d1d1d] p-1.5 text-ink-muted transition hover:border-accent-primary hover:text-white"
           >
             <X className="h-4 w-4" />
           </button>

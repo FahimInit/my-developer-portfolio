@@ -12,6 +12,7 @@ const config: Config = {
       colors: {
         canvas: 'var(--bg-primary)',
         elevated: 'var(--bg-elevated)',
+        surface2: 'var(--bg-surface-2)',
         glass: 'var(--bg-glass)',
         accent: {
           primary: 'var(--accent-primary)',

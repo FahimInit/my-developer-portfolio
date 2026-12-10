@@ -68,7 +68,7 @@ function ProjectInspectBody({ projectId }: { projectId: string }) {
       )}
 
       <div className="flex flex-wrap items-center gap-2 font-mono text-xs text-ink-muted">
-        <span className="rounded border border-amber-500/40 bg-amber-50 px-2 py-0.5 text-amber-700">
+        <span className="rounded border border-amber-500/40 bg-amber-500/10 px-2 py-0.5 text-amber-400">
           {project.sku}
         </span>
         <span>{project.category}</span>
@@ -160,7 +160,7 @@ function SkillsInspectBody({ initialIndex }: { initialIndex: number }) {
             className={cn(
               'rounded-lg border px-3 py-1.5 text-xs font-medium transition',
               tab === idx
-                ? 'border-amber-500 bg-amber-50 text-amber-800'
+                ? 'border-amber-500/60 bg-amber-500/15 text-amber-300'
                 : 'border-line-subtle bg-elevated text-ink-muted hover:text-ink-primary'
             )}
           >
@@ -213,7 +213,7 @@ function AboutInspectBody({
           <h4 className="text-lg font-semibold text-ink-primary">
             {DEVELOPER_PROFILE.name}
           </h4>
-          <p className="text-xs font-medium text-amber-700">
+          <p className="text-xs font-medium text-amber-400">
             {DEVELOPER_PROFILE.role} · {DEVELOPER_PROFILE.university}
           </p>
           <p className="mt-1.5 text-sm text-ink-muted">{DEVELOPER_PROFILE.bio}</p>
@@ -230,7 +230,7 @@ function AboutInspectBody({
               key={edu.degree}
               className="rounded-xl border border-line-subtle bg-elevated/80 p-3"
             >
-              <div className="flex items-center gap-1.5 font-mono text-[11px] text-amber-700">
+              <div className="flex items-center gap-1.5 font-mono text-[11px] text-amber-400">
                 <GraduationCap className="h-3.5 w-3.5" />
                 {edu.duration}
               </div>
@@ -436,7 +436,7 @@ function CheckoutBody({
             className={cn(
               'rounded-lg border px-3 py-1.5 text-xs font-medium transition',
               tab === 'estimate'
-                ? 'border-amber-500 bg-amber-50 text-amber-800'
+                ? 'border-amber-500/60 bg-amber-500/15 text-amber-300'
                 : 'border-line-subtle bg-elevated text-ink-muted hover:text-ink-primary'
             )}
           >
@@ -448,7 +448,7 @@ function CheckoutBody({
             className={cn(
               'inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition',
               tab === 'receipt'
-                ? 'border-amber-500 bg-amber-50 text-amber-800'
+                ? 'border-amber-500/60 bg-amber-500/15 text-amber-300'
                 : 'border-line-subtle bg-elevated text-ink-muted hover:text-ink-primary'
             )}
           >
@@ -603,7 +603,7 @@ function CheckoutBody({
               <div className="flex flex-1 flex-col items-center justify-center py-6 text-center">
                 <p className="text-xs text-ink-muted">
                   Submit the form to validate your scope via{' '}
-                  <code className="font-mono text-amber-700">POST /api/estimate</code> and
+                  <code className="font-mono text-amber-400">POST /api/estimate</code> and
                   generate a project milestone brief.
                 </p>
               </div>
@@ -615,7 +615,7 @@ function CheckoutBody({
                     {formatCurrency(estimate.estimatedMinUsd)} –{' '}
                     {formatCurrency(estimate.estimatedMaxUsd)}
                   </p>
-                  <p className="text-xs font-medium text-amber-700">{estimate.estimatedTimeline}</p>
+                  <p className="text-xs text-amber-400">{estimate.estimatedTimeline}</p>
                 </div>
 
                 <div className="space-y-1.5 border-t border-line-subtle pt-2.5">

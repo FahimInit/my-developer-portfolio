@@ -15,7 +15,7 @@ export function Card({
   return (
     <div
       className={cn(
-        'rounded-2xl border border-line-subtle bg-canvas transition-colors duration-200',
+        'rounded-2xl border border-line-subtle bg-elevated transition-colors duration-200',
         interactive && 'hover:border-line-hover',
         className
       )}
