@@ -8,7 +8,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import { detectWebGLSupport } from '@/features/store-3d/ui/WebGLErrorBoundary';
+import { detectWebGLSupport } from '@/lib/webgl';
 import type { ViewMode } from '@/types';
 
 interface ViewModeContextValue {
@@ -22,9 +22,17 @@ const ViewModeContext = createContext<ViewModeContextValue | null>(null);
 
 const VIEW_STORAGE_KEY = 'portfolio_view_mode';
 
+function persistViewMode(mode: ViewMode): void {
+  try {
+    window.localStorage.setItem(VIEW_STORAGE_KEY, mode);
+  } catch {
+    // Ignore storage access restrictions
+  }
+}
+
 export function ViewModeProvider({ children }: { children: ReactNode }) {
-  const [viewMode, setViewModeState] = useState<ViewMode>('3d');
-  const [webglSupported, setWebglSupported] = useState(true);
+  const [viewMode, setViewModeState] = useState<ViewMode>('classic');
+  const [webglSupported, setWebglSupported] = useState(false);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -40,16 +48,24 @@ export function ViewModeProvider({ children }: { children: ReactNode }) {
     const params = new URLSearchParams(window.location.search);
     const urlView = params.get('view');
 
-    if (urlView === 'classic' || urlView === '3d') {
-      setViewModeState(urlView);
+    if (urlView === '3d') {
+      setViewModeState('3d');
+      persistViewMode('3d');
+      setReady(true);
+      return;
+    }
+
+    if (urlView === 'classic') {
+      setViewModeState('classic');
+      persistViewMode('classic');
       setReady(true);
       return;
     }
 
     try {
       const saved = window.localStorage.getItem(VIEW_STORAGE_KEY);
-      if (saved === 'classic' || saved === '3d') {
-        setViewModeState(saved);
+      if (saved === '3d') {
+        setViewModeState('3d');
       }
     } catch {
       // Ignore storage access restrictions
@@ -62,17 +78,12 @@ export function ViewModeProvider({ children }: { children: ReactNode }) {
     (nextMode: ViewMode) => {
       const resolved: ViewMode = nextMode === '3d' && !webglSupported ? 'classic' : nextMode;
       setViewModeState(resolved);
-
-      try {
-        window.localStorage.setItem(VIEW_STORAGE_KEY, resolved);
-      } catch {
-        // Ignore storage write errors
-      }
+      persistViewMode(resolved);
 
       try {
         const url = new URL(window.location.href);
-        if (resolved === 'classic') {
-          url.searchParams.set('view', 'classic');
+        if (resolved === '3d') {
+          url.searchParams.set('view', '3d');
         } else {
           url.searchParams.delete('view');
         }

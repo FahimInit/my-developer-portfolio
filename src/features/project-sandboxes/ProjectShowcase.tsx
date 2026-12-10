@@ -1,5 +1,7 @@
 'use client';
 
+import dynamic from 'next/dynamic';
+import Image from 'next/image';
 import { useState } from 'react';
 import {
   BarChart3,
@@ -19,11 +21,36 @@ import { Card } from '@/components/ui/Card';
 import { Modal } from '@/components/ui/Modal';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { PROJECTS } from '@/config/projects';
-import { AnalyticsSandbox } from '@/features/project-sandboxes/AnalyticsSandbox';
-import { EcommerceSandbox } from '@/features/project-sandboxes/EcommerceSandbox';
-import { VisualizerSandbox } from '@/features/project-sandboxes/VisualizerSandbox';
 import { cn } from '@/lib/utils';
 import type { DemoType, ProjectSpec } from '@/types';
+
+const DemoLoading = () => (
+  <div className="h-64 animate-pulse rounded-2xl border border-line-subtle bg-elevated/50" />
+);
+
+const EcommerceSandbox = dynamic(
+  () =>
+    import('@/features/project-sandboxes/EcommerceSandbox').then(
+      (mod) => mod.EcommerceSandbox
+    ),
+  { ssr: false, loading: DemoLoading }
+);
+
+const VisualizerSandbox = dynamic(
+  () =>
+    import('@/features/project-sandboxes/VisualizerSandbox').then(
+      (mod) => mod.VisualizerSandbox
+    ),
+  { ssr: false, loading: DemoLoading }
+);
+
+const AnalyticsSandbox = dynamic(
+  () =>
+    import('@/features/project-sandboxes/AnalyticsSandbox').then(
+      (mod) => mod.AnalyticsSandbox
+    ),
+  { ssr: false, loading: DemoLoading }
+);
 
 const DEMO_TABS: { id: DemoType; label: string; icon: typeof ShoppingBag }[] = [
   { id: 'ecommerce', label: 'Aura store', icon: ShoppingBag },
@@ -133,17 +160,23 @@ function ProjectPreview({
         <div className="relative flex-1 overflow-hidden bg-canvas">
           {activeSrc ? (
             <>
-              <img
+              <Image
                 src={activeSrc}
                 alt={`${project.title} live homepage preview`}
-                loading="lazy"
+                fill
+                sizes={
+                  featured
+                    ? '(max-width: 768px) 100vw, 1100px'
+                    : '(max-width: 768px) 100vw, 540px'
+                }
+                unoptimized={!project.previewImage || sourceIdx > 0}
                 onLoad={() => setLoaded(true)}
                 onError={() => {
                   setLoaded(false);
                   setSourceIdx((prev) => prev + 1);
                 }}
                 className={cn(
-                  'h-full w-full object-cover object-top transition-all duration-500 group-hover:scale-[1.03]',
+                  'object-cover object-top transition-all duration-500 group-hover:scale-[1.03]',
                   loaded ? 'opacity-100' : 'opacity-0'
                 )}
               />

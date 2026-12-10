@@ -2,7 +2,7 @@ import crypto from 'node:crypto';
 import { NextResponse } from 'next/server';
 import {
   SCOPE_ADDONS,
-  UPWORK_PACKAGES,
+  SERVICE_PACKAGES,
   estimateRequestSchema,
 } from '@/config/packages';
 import {
@@ -62,7 +62,7 @@ export async function POST(request: Request) {
   }
 
   const { packageId, addons, urgency, clientNotes, targetStack } = parsed.data;
-  const selectedPkg = UPWORK_PACKAGES.find((p) => p.id === packageId);
+  const selectedPkg = SERVICE_PACKAGES.find((p) => p.id === packageId);
   if (!selectedPkg) {
     return NextResponse.json(
       { error: 'Selected package not found.' },
@@ -129,7 +129,7 @@ export async function POST(request: Request) {
       : '- Core package scope only';
 
   const briefMarkdown = [
-    `# Upwork Project Brief (#${proposalId})`,
+    `# Project Scope Brief (#${proposalId})`,
     `Package: ${selectedPkg.title}`,
     `Estimated Fixed Range: ${formatCurrency(estimatedMinUsd)} - ${formatCurrency(estimatedMaxUsd)}`,
     `Target Timeline: ${estimatedTimeline} (${urgency === 'priority' ? 'Priority Sprint' : 'Standard'})`,

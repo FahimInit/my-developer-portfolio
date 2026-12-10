@@ -1,20 +1,7 @@
 'use client';
 
 import { Component, type ErrorInfo, type ReactNode } from 'react';
-
-export function detectWebGLSupport(): boolean {
-  if (typeof window === 'undefined') return false;
-  try {
-    const canvas = document.createElement('canvas');
-    const gl =
-      canvas.getContext('webgl2', { failIfMajorPerformanceCaveat: false }) ??
-      canvas.getContext('webgl', { failIfMajorPerformanceCaveat: false }) ??
-      canvas.getContext('experimental-webgl');
-    return Boolean(gl);
-  } catch {
-    return false;
-  }
-}
+export { detectWebGLSupport } from '@/lib/webgl';
 
 interface WebGLErrorBoundaryProps {
   onFallback: () => void;

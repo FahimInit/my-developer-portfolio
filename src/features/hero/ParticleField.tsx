@@ -50,6 +50,8 @@ export function ParticleField({ containerRef }: ParticleFieldProps) {
       hexToRgb(styles.getPropertyValue('--accent-secondary')) ?? { r: 59, g: 130, b: 246 };
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isNarrowViewport = window.innerWidth < 768;
+    if (reducedMotion || isNarrowViewport) return;
 
     let width = container.clientWidth;
     let height = container.clientHeight;

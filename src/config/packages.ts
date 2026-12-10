@@ -1,5 +1,5 @@
 export {
   SCOPE_ADDONS,
-  UPWORK_PACKAGES,
+  SERVICE_PACKAGES,
   estimateRequestSchema,
 } from '@/data/portfolio-catalog';

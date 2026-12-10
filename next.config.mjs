@@ -3,6 +3,13 @@ const nextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
   transpilePackages: ['three'],
+  images: {
+    formats: ['image/avif', 'image/webp'],
+    remotePatterns: [
+      { protocol: 'https', hostname: 's0.wp.com' },
+      { protocol: 'https', hostname: 'api.microlink.io' },
+    ],
+  },
   async headers() {
     return [
       {

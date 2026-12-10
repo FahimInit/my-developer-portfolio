@@ -411,7 +411,7 @@ export function getPosScreenTexture(): THREE.CanvasTexture {
 
   ctx.fillStyle = '#34d399';
   ctx.font = '700 24px ui-monospace, SFMono-Regular, monospace';
-  ctx.fillText('● UPWORK CHECKOUT OPEN', 30, 280);
+  ctx.fillText('● PROJECT ESTIMATOR OPEN', 30, 280);
 
   return finalizeTexture(key, canvas);
 }
