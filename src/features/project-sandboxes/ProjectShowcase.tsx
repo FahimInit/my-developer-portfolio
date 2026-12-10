@@ -15,6 +15,7 @@ import {
   ShoppingBag,
   Sliders,
   Users,
+  Wrench,
 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
@@ -59,6 +60,11 @@ const DEMO_TABS: { id: DemoType; label: string; icon: typeof ShoppingBag }[] = [
 ];
 
 const PREVIEW: Record<string, { gradient: string; icon: typeof Users; iconColor: string }> = {
+  'brightline-plumbing': {
+    gradient: 'from-amber-500/25 via-orange-500/10 to-transparent',
+    icon: Wrench,
+    iconColor: 'text-amber-300',
+  },
   'artist-portfolio': {
     gradient: 'from-rose-500/25 via-amber-500/10 to-transparent',
     icon: Palette,

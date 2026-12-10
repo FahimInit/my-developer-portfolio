@@ -46,6 +46,23 @@ export const DEVELOPER_PROFILE: DeveloperProfile = {
 // Both Classic View (ProjectShowcase + Hero CodeCard) and the 3D Concept Store read from here.
 export const PROJECTS: ProjectSpec[] = [
   {
+    id: 'brightline-plumbing',
+    sku: 'SKU-05',
+    aisleId: 'aisle-2',
+    shelfLabel: 'Brightline Plumbing',
+    title: 'Brightline Plumbing — Brisbane Trade Site',
+    category: 'React UI',
+    tags: ['Cloudflare Pages', 'Mobile-First UI', 'Local SEO', 'Tap-to-Call', 'Quote Flow'],
+    shortDesc:
+      'Demo Australian plumbing website built for Brisbane homeowners on mobile — featuring tap-to-call CTAs, 6 service cards, 50+ suburb coverage, and an online quote flow.',
+    problemSolved:
+      'Demonstrates how a fast, mobile-first trade website puts emergency phone numbers, QBCC licence trust cues, and a short quote form front and centre so urgent local searches turn into booked calls.',
+    architecture:
+      'Lightweight static multi-page build deployed on Cloudflare Pages with zero heavy assets, sticky mobile quick-action bar, suburb zone tabs, and dedicated /services, /service-areas, /reviews, and /quote routes.',
+    liveUrl: 'https://brightline-plumbing-brisbane.pages.dev/',
+    previewImage: '/images/brightline-mobile.png',
+  },
+  {
     id: 'artist-portfolio',
     sku: 'SKU-01',
     aisleId: 'aisle-2',

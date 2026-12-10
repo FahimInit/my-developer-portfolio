@@ -5,16 +5,20 @@ import {
   ExternalLink,
   Gauge,
   Github,
-  Smartphone,
 } from 'lucide-react';
 import { PROJECTS } from '@/data/portfolio-catalog';
 
 const DEMO_NOTES = [
-  'Tap-to-call button pinned upfront so emergency jobs call in one tap',
-  'Short 4-field quote request form built for thumbs on a 4G phone',
-  'Clear service list & suburbs covered to match local Google searches',
-  'Licence numbers, insurance badge, and real job photos upfront',
+  'Tap-to-call buttons pinned in the header, hero & sticky mobile bar for urgent calls',
+  'Dedicated quote request flow & 6 clear service cards built for thumbs on 4G',
+  '50+ Brisbane suburbs across 5 metro zones structured for local Google searches',
+  'QBCC licence, $20M public liability & upfront fixed-pricing cues above the fold',
 ];
+
+const BRIGHTLINE_URL = 'https://brightline-plumbing-brisbane.pages.dev/';
+const BRIGHTLINE_PAGESPEED_URL = `https://pagespeed.web.dev/analysis?url=${encodeURIComponent(
+  BRIGHTLINE_URL
+)}`;
 
 function getHostname(url?: string): string | null {
   if (!url) return null;
@@ -26,6 +30,8 @@ function getHostname(url?: string): string | null {
 }
 
 export function WorkSection() {
+  const otherProjects = PROJECTS.filter((p) => p.id !== 'brightline-plumbing');
+
   return (
     <section
       id="work"
@@ -52,25 +58,36 @@ export function WorkSection() {
         >
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
             <div className="flex justify-center lg:col-span-5">
-              <div className="w-full max-w-[248px] rounded-[28px] border border-line-subtle bg-elevated p-3">
+              <a
+                href={BRIGHTLINE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open live Brightline Plumbing Brisbane mobile demo"
+                className="group/phone block w-full max-w-[248px] rounded-[28px] border border-line-subtle bg-elevated p-3 transition-colors hover:border-[#c9f31d]/45"
+              >
                 <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-white/15" />
-                <div className="flex aspect-[9/16] flex-col items-center justify-center rounded-2xl border border-dashed border-[#c9f31d]/45 bg-darker p-5 text-center">
-                  <Smartphone className="h-7 w-7 text-accent-primary" />
-                  <p className="mt-3 text-sm font-semibold text-ink-primary">
-                    Brightline Plumbing
-                  </p>
-                  <p className="mt-2 text-xs leading-relaxed text-ink-muted">
-                    TODO: Replace with real mobile screenshot (/images/brightline-mobile.png).
-                  </p>
+                <div className="relative aspect-[390/844] overflow-hidden rounded-2xl border border-line-subtle bg-darker">
+                  <Image
+                    src="/images/brightline-mobile.png"
+                    alt="Brightline Plumbing Brisbane mobile homepage"
+                    fill
+                    sizes="240px"
+                    className="object-cover object-top transition-transform duration-300 group-hover/phone:scale-[1.02]"
+                  />
                 </div>
-              </div>
+              </a>
             </div>
 
             <div className="space-y-6 lg:col-span-7">
               <div>
-                <span className="font-mono text-xs uppercase tracking-wider text-accent-primary">
-                  Demo Case Study · Australian Plumbing
-                </span>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="font-mono text-xs uppercase tracking-wider text-accent-primary">
+                    Demo Case Study · Brisbane Plumbing
+                  </span>
+                  <span className="rounded bg-accent-primary px-2 py-0.5 font-mono text-[11px] font-semibold text-darker">
+                    Latest
+                  </span>
+                </div>
                 <h3 className="mt-2 text-xl font-bold text-ink-primary sm:text-2xl">
                   Brightline Plumbing — Designed for urgent local calls
                 </h3>
@@ -79,6 +96,17 @@ export function WorkSection() {
                   site that loads quickly, proves they are licensed, and puts the phone button
                   front and centre.
                 </p>
+                <div className="mt-4">
+                  <a
+                    href={BRIGHTLINE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-lg bg-accent-primary px-4 py-2 text-xs font-semibold text-darker transition-colors hover:bg-accent-secondary"
+                  >
+                    <span>Open Live Demo</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                </div>
               </div>
 
               <ul className="space-y-2.5 border-t border-line-subtle pt-5">
@@ -94,33 +122,49 @@ export function WorkSection() {
               </ul>
 
               <div className="grid grid-cols-1 gap-3 border-t border-line-subtle pt-5 sm:grid-cols-2">
-                <div className="rounded-lg border border-amber-500/30 bg-elevated p-3.5">
-                  <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wide text-amber-300">
-                    <Gauge className="h-3.5 w-3.5" />
-                    Lighthouse Mobile
+                <a
+                  href={BRIGHTLINE_PAGESPEED_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group/card rounded-lg border border-line-subtle bg-elevated p-3.5 transition-colors hover:border-line-hover"
+                >
+                  <div className="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wide text-accent-primary">
+                    <span className="flex items-center gap-2">
+                      <Gauge className="h-3.5 w-3.5" />
+                      Mobile Speed Audit
+                    </span>
+                    <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover/card:translate-x-0.5 group-hover/card:-translate-y-0.5" />
                   </div>
-                  <p className="mt-1.5 text-xs text-ink-muted">
-                    TODO: Add verified mobile PageSpeed score after deploy.
+                  <p className="mt-1.5 text-xs text-ink-primary">
+                    Run live Google PageSpeed Mobile check
                   </p>
-                </div>
+                </a>
 
-                <div className="rounded-lg border border-amber-500/30 bg-elevated p-3.5">
-                  <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wide text-amber-300">
-                    <ExternalLink className="h-3.5 w-3.5" />
-                    Live Demo URL
+                <a
+                  href={BRIGHTLINE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group/card rounded-lg border border-line-subtle bg-elevated p-3.5 transition-colors hover:border-line-hover"
+                >
+                  <div className="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wide text-accent-primary">
+                    <span className="flex items-center gap-2">
+                      <ExternalLink className="h-3.5 w-3.5" />
+                      Live Demo URL
+                    </span>
+                    <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover/card:translate-x-0.5 group-hover/card:-translate-y-0.5" />
                   </div>
-                  <p className="mt-1.5 text-xs text-ink-muted">
-                    TODO: Add Brightline Plumbing live demo link.
+                  <p className="mt-1.5 truncate font-mono text-xs text-ink-primary">
+                    brightline-plumbing-brisbane.pages.dev
                   </p>
-                </div>
+                </a>
               </div>
             </div>
           </div>
         </div>
 
-        {/* 4 Real Shipped Portfolio Projects */}
+        {/* 4 Other Shipped Portfolio Projects */}
         <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
-          {PROJECTS.map((project, index) => {
+          {otherProjects.map((project) => {
             const fallbackShot = project.liveUrl
               ? `https://s0.wp.com/mshots/v1/${encodeURIComponent(project.liveUrl)}?w=1200&h=750`
               : null;
@@ -148,11 +192,6 @@ export function WorkSection() {
                       <span className="rounded border border-white/20 bg-darker px-2 py-0.5 font-mono text-[11px] font-medium text-ink-primary shadow-sm">
                         {project.sku}
                       </span>
-                      {index === 0 && (
-                        <span className="rounded bg-accent-primary px-2 py-0.5 font-mono text-[11px] font-semibold text-darker shadow-sm">
-                          Latest
-                        </span>
-                      )}
                     </div>
                     {hostname && (
                       <span className="absolute bottom-2.5 right-2.5 rounded border border-white/20 bg-darker px-2 py-0.5 font-mono text-[11px] text-ink-primary shadow-sm">

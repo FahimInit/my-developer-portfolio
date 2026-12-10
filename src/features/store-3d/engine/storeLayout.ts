@@ -83,7 +83,7 @@ function buildProjectStations(): InteractableStation[] {
     zoneName: string
   ): InteractableStation[] => {
     const count = Math.max(1, items.length);
-    const span = count > 1 ? 2.0 : 0;
+    const span = count <= 1 ? 0 : count === 2 ? 2.0 : 2.7;
     return items.map((project, idx) => {
       const offset = count > 1 ? -span / 2 + (span * idx) / (count - 1) : 0;
       const x = Number((centerX + offset).toFixed(2));
