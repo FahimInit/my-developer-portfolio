@@ -38,6 +38,10 @@ export function PlayerAvatar({
   const leftLegPivotRef = useRef<THREE.Group>(null);
   const rightLegPivotRef = useRef<THREE.Group>(null);
   const shadowTex = useMemo(() => getContactShadowTexture(), []);
+  const initialSim = useMemo(() => {
+    const { sim } = useStore3D.getState();
+    return { x: sim.x, z: sim.z, rotY: sim.rotY };
+  }, []);
 
   useFrame((state, delta) => {
     const dt = Math.min(delta, 0.05);
@@ -153,7 +157,7 @@ export function PlayerAvatar({
   });
 
   return (
-    <group ref={rootRef} position={[0, 0, 6.8]}>
+    <group ref={rootRef} position={[initialSim.x, 0, initialSim.z]}>
       {/* Soft ground contact shadow */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.015, 0]}>
         <planeGeometry args={[1.25, 1.25]} />
@@ -161,7 +165,7 @@ export function PlayerAvatar({
       </mesh>
 
       {/* Stylized humanoid shopper (Roblox-inspired clean proportions, muted everyday wardrobe) */}
-      <group ref={bodyRef}>
+      <group ref={bodyRef} rotation={[0, initialSim.rotY, 0]}>
         {/* Left Leg (hip-pivoted at y=0.56) */}
         <group ref={leftLegPivotRef} position={[-0.12, 0.56, 0]}>
           <mesh position={[0, -0.23, 0]}>

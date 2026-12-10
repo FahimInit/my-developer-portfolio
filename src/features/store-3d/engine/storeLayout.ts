@@ -90,11 +90,11 @@ function buildProjectStations(): InteractableStation[] {
       return {
         id: `project:${project.id}`,
         type: 'project',
-        label: project.shelfLabel,
+        label: project.title,
         zone: zoneName,
         position: { x, y: 1.32, z: 0.3 },
         standPoint: { x, z: 1.55 },
-        interactRadius: 2.15,
+        interactRadius: 2.25,
         projectId: project.id,
       };
     });

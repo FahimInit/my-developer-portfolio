@@ -195,16 +195,27 @@ export function StoreHUD() {
   const openStationModal = useStore3D((s) => s.openStationModal);
   const openCheckout = useStore3D((s) => s.openCheckout);
 
-  const [isTouchDevice, setIsTouchDevice] = useState(false);
+  const [isMobileLayout, setIsMobileLayout] = useState(false);
 
   useEffect(() => {
-    const coarse =
-      window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
-    const narrow = window.innerWidth < 768;
-    setIsTouchDevice(coarse);
-    if (coarse || narrow) {
+    const checkViewport = () => {
+      const coarse =
+        window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
+      const narrow = window.innerWidth < 768;
+      return coarse || narrow;
+    };
+
+    const mobile = checkViewport();
+    setIsMobileLayout(mobile);
+    if (mobile) {
       setShowThumbstick(true);
     }
+
+    const onResize = () => {
+      setIsMobileLayout(checkViewport());
+    };
+    window.addEventListener('resize', onResize, { passive: true });
+    return () => window.removeEventListener('resize', onResize);
   }, [setShowThumbstick]);
 
   const nearbyStation = nearbyStationId
@@ -277,19 +288,27 @@ export function StoreHUD() {
 
         {/* Contextual Proximity Prompt */}
         {nearbyStation && !activeModal && (
-          <div className="pointer-events-auto absolute bottom-0 left-0 max-w-[calc(100vw-8.5rem)] md:left-1/2 md:max-w-none md:-translate-x-1/2">
+          <div className="pointer-events-auto absolute bottom-0 left-0 max-w-[calc(100vw-8.75rem)] md:left-1/2 md:max-w-lg md:-translate-x-1/2">
             <button
               type="button"
+              data-testid="proximity-inspect-pill"
               onClick={() => openStationModal(nearbyStation.id)}
-              className="flex max-w-full items-center gap-2 rounded-full border border-amber-500 bg-slate-900 px-4 py-2 text-xs font-semibold text-white shadow-xl transition hover:bg-amber-600"
+              className={cn(
+                'flex max-w-full items-center gap-2 rounded-full border border-amber-500 bg-slate-900 px-4 text-xs font-semibold text-white shadow-xl transition hover:bg-amber-600 active:scale-[0.98]',
+                isMobileLayout ? 'min-h-[44px] py-2' : 'py-2'
+              )}
             >
-              {!isTouchDevice && (
+              {isMobileLayout ? (
+                <span className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-amber-400" />
+              ) : (
                 <kbd className="shrink-0 rounded border border-slate-600 bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] text-amber-400">
                   E
                 </kbd>
               )}
               <span className="truncate">
-                {isTouchDevice ? 'Tap to Inspect' : 'Inspect'} {nearbyStation.label}
+                {isMobileLayout
+                  ? `Tap to Inspect · ${nearbyStation.label}`
+                  : `Inspect · ${nearbyStation.label}`}
               </span>
             </button>
           </div>
