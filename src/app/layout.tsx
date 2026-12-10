@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import { Inter, JetBrains_Mono } from 'next/font/google';
 import type { ReactNode } from 'react';
-import { ThemeProvider } from '@/components/layout/ThemeProvider';
 import { ViewModeProvider } from '@/components/layout/ViewModeProvider';
 import { env } from '@/lib/env';
 import './globals.css';
@@ -58,9 +57,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
       <body className="min-h-screen bg-canvas font-sans text-ink-primary antialiased">
-        <ThemeProvider>
-          <ViewModeProvider>{children}</ViewModeProvider>
-        </ThemeProvider>
+        <ViewModeProvider>{children}</ViewModeProvider>
       </body>
     </html>
   );

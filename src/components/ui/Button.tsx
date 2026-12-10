@@ -13,19 +13,19 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantClasses: Record<ButtonVariant, string> = {
   primary:
-    'bg-accent-primary text-[#05080D] font-semibold hover:brightness-110 shadow-glow-sm hover:shadow-glow border border-transparent',
+    'bg-accent-primary text-white font-semibold hover:bg-accent-secondary border border-transparent',
   secondary:
-    'bg-elevated text-ink-primary border border-line-subtle hover:border-line-hover hover:bg-glass',
+    'bg-canvas text-ink-primary font-semibold border border-line-subtle hover:border-line-hover hover:bg-elevated',
   outline:
-    'bg-transparent text-ink-primary border border-line-subtle hover:border-accent-primary/60 hover:text-accent-primary',
+    'bg-transparent text-ink-primary font-medium border border-line-subtle hover:border-accent-primary hover:text-accent-primary',
   ghost:
-    'bg-transparent text-ink-muted hover:text-ink-primary hover:bg-white/5 border border-transparent',
+    'bg-transparent text-ink-muted hover:text-ink-primary hover:bg-elevated border border-transparent',
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
   sm: 'px-3 py-1.5 text-xs rounded-lg gap-1.5',
   md: 'px-4 py-2 text-sm rounded-lg gap-2',
-  lg: 'px-5 py-2.5 text-sm rounded-xl gap-2',
+  lg: 'px-5 py-3 text-sm rounded-xl gap-2',
 };
 
 export function Button({
@@ -43,7 +43,7 @@ export function Button({
       type={type}
       disabled={disabled || isLoading}
       className={cn(
-        'inline-flex items-center justify-center font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary/60 disabled:opacity-50 disabled:pointer-events-none active:scale-[0.99]',
+        'inline-flex items-center justify-center font-medium transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary/40 disabled:pointer-events-none disabled:opacity-50',
         variantClasses[variant],
         sizeClasses[size],
         className

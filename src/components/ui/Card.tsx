@@ -3,13 +3,11 @@ import { cn } from '@/lib/utils';
 
 interface CardProps extends HTMLAttributes<HTMLDivElement> {
   interactive?: boolean;
-  glass?: boolean;
   children: ReactNode;
 }
 
 export function Card({
   interactive = false,
-  glass = true,
   className,
   children,
   ...props
@@ -17,10 +15,8 @@ export function Card({
   return (
     <div
       className={cn(
-        'rounded-2xl border border-line-subtle transition-all duration-300 ease-out will-change-transform',
-        glass ? 'bg-glass backdrop-blur-md' : 'bg-elevated',
-        interactive &&
-          'hover:-translate-y-1 hover:scale-[1.015] hover:border-line-hover hover:shadow-glow-sm',
+        'rounded-2xl border border-line-subtle bg-canvas transition-colors duration-200',
+        interactive && 'hover:border-line-hover',
         className
       )}
       {...props}

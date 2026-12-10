@@ -49,25 +49,23 @@ export function Modal({
       aria-modal="true"
       aria-labelledby="modal-title"
     >
-      {/* Backdrop */}
       <button
         type="button"
         aria-label="Close modal overlay"
         onClick={onClose}
-        className="fixed inset-0 bg-black/75 backdrop-blur-sm transition-opacity"
+        className="fixed inset-0 bg-slate-900/50 transition-opacity"
       />
 
-      {/* Dialog surface */}
       <div
         className={cn(
-          'relative z-10 flex max-h-[90vh] w-full flex-col overflow-hidden rounded-2xl border border-line-hover bg-canvas shadow-2xl shadow-black/70',
+          'relative z-10 flex max-h-[90vh] w-full flex-col overflow-hidden rounded-2xl border border-line-subtle bg-canvas shadow-xl',
           maxWidthClass
         )}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-line-subtle bg-elevated/90 px-5 py-4">
+        <div className="flex items-start justify-between gap-4 border-b border-line-subtle bg-elevated px-5 py-4">
           <div>
             {subtitle && (
-              <p className="font-mono text-[11px] uppercase tracking-wider text-accent-primary">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-accent-primary">
                 {subtitle}
               </p>
             )}
@@ -79,7 +77,7 @@ export function Modal({
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="rounded-lg border border-line-subtle bg-canvas/80 p-1.5 text-ink-muted transition hover:border-line-hover hover:text-ink-primary"
+            className="rounded-lg border border-line-subtle bg-canvas p-1.5 text-ink-muted transition hover:border-line-hover hover:text-ink-primary"
           >
             <X className="h-4 w-4" />
           </button>

@@ -3,102 +3,40 @@
 @tailwind utilities;
 
 :root {
-  /* ==========================================
-     THEME 1: VERCEL OBSIDIAN & ELECTRIC CYAN (Default)
-     ========================================== */
-  --bg-primary: #090A0F;
-  --bg-elevated: #12151E;
-  --bg-glass: rgba(18, 21, 30, 0.75);
+  --bg-primary: #ffffff;
+  --bg-elevated: #f8fafc;
+  --bg-glass: #ffffff;
 
-  --accent-primary: #00F0FF;
-  --accent-secondary: #3B82F6;
-  --accent-glow: rgba(0, 240, 255, 0.18);
+  --accent-primary: #1d4ed8;
+  --accent-secondary: #1e40af;
+  --accent-glow: #eff6ff;
 
-  --text-primary: #F8FAFC;
-  --text-muted: #94A3B8;
+  --text-primary: #0f172a;
+  --text-muted: #475569;
 
-  --border-subtle: #1E293B;
-  --border-glass: rgba(255, 255, 255, 0.08);
-  --border-hover: rgba(0, 240, 255, 0.4);
-}
-
-/* ==========================================
-   THEME 2: LINEAR INDIGO (SaaS & AI Vibe)
-   Add class="theme-linear" to <body> to activate
-   ========================================== */
-.theme-linear {
-  --bg-primary: #0B0F19;
-  --bg-elevated: #111827;
-  --bg-glass: rgba(17, 24, 39, 0.75);
-
-  --accent-primary: #6366F1;
-  --accent-secondary: #A855F7;
-  --accent-glow: rgba(99, 102, 241, 0.2);
-
-  --text-primary: #F9FAFB;
-  --text-muted: #9CA3AF;
-
-  --border-subtle: #1F2937;
-  --border-glass: rgba(255, 255, 255, 0.08);
-  --border-hover: rgba(99, 102, 241, 0.45);
-}
-
-/* ==========================================
-   THEME 3: TERMINAL EMERALD (Backend & Systems)
-   Add class="theme-emerald" to <body> to activate
-   ========================================== */
-.theme-emerald {
-  --bg-primary: #050505;
-  --bg-elevated: #121212;
-  --bg-glass: rgba(18, 18, 18, 0.8);
-
-  --accent-primary: #10B981;
-  --accent-secondary: #06B6D4;
-  --accent-glow: rgba(16, 185, 129, 0.18);
-
-  --text-primary: #F4F4F5;
-  --text-muted: #A1A1AA;
-
-  --border-subtle: #27272A;
-  --border-glass: rgba(255, 255, 255, 0.08);
-  --border-hover: rgba(16, 185, 129, 0.4);
+  --border-subtle: #e2e8f0;
+  --border-glass: #e2e8f0;
+  --border-hover: #94a3b8;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    color-scheme: dark;
+    color-scheme: light;
   }
 
   body {
     background-color: var(--bg-primary);
     color: var(--text-primary);
     font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
-    transition: background-color 220ms ease, color 220ms ease;
   }
 
   ::selection {
-    background-color: var(--accent-glow);
-    color: var(--text-primary);
+    background-color: #dbeafe;
+    color: #0f172a;
   }
 }
 
-.bg-tech-grid {
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: 40px 40px;
-}
-
-.bg-radial-glow {
-  background: radial-gradient(
-    ellipse 70% 50% at 50% -10%,
-    var(--accent-glow),
-    transparent 70%
-  );
-}
-
-/* Subtle dark scrollbar for interactive log/cart drawers */
 .custom-scrollbar::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -115,36 +53,6 @@
 
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
   background: var(--border-hover);
-}
-
-/* Infinite tech strip under the hero */
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
-@keyframes float-slow {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-}
-
-.animate-marquee {
-  animation: marquee 35s linear infinite;
-}
-
-.animate-float-slow {
-  animation: float-slow 6s ease-in-out infinite;
-}
-
-.mask-fade-x {
-  mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .animate-marquee,
-  .animate-float-slow {
-    animation: none;
-  }
 }
 
 @media print {

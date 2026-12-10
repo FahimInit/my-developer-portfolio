@@ -8,8 +8,7 @@ export function SectionHeading({ title, eyebrow, description }: SectionHeadingPr
   return (
     <div className="max-w-2xl">
       {eyebrow && (
-        <p className="mb-3 flex items-center gap-2 font-mono text-xs text-accent-primary">
-          <span className="h-px w-6 bg-accent-primary" />
+        <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-accent-primary">
           {eyebrow}
         </p>
       )}
@@ -17,7 +16,7 @@ export function SectionHeading({ title, eyebrow, description }: SectionHeadingPr
         {title}
       </h2>
       {description && (
-        <p className="mt-2 text-sm text-ink-muted sm:text-base">{description}</p>
+        <p className="mt-3 text-base leading-relaxed text-ink-muted">{description}</p>
       )}
     </div>
   );

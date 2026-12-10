@@ -32,13 +32,6 @@ const config: Config = {
         sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
         mono: ['var(--font-jetbrains-mono)', 'ui-monospace', 'monospace'],
       },
-      boxShadow: {
-        glow: '0 0 28px -4px var(--accent-glow)',
-        'glow-sm': '0 0 14px -2px var(--accent-glow)',
-      },
-      animation: {
-        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-      },
     },
   },
   plugins: [],
