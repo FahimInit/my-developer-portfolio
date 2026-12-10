@@ -45,6 +45,18 @@ export interface ProcessStep {
   text: string;
 }
 
+export interface CaseStudySpec {
+  id: string;
+  projectId: string;
+  title: string;
+  problem: string;
+  built: string;
+  result: string;
+  stack: string[];
+  liveUrl: string;
+  githubUrl?: string;
+}
+
 export interface DeveloperProfile {
   name: string;
   shortName: string;
@@ -66,7 +78,7 @@ export type AddonId =
 
 export type UrgencyLevel = 'standard' | 'priority';
 
-export interface UpworkPackage {
+export interface ServicePackage {
   id: PackageId;
   title: string;
   priceRange: string;

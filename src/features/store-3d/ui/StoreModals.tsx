@@ -1,13 +1,15 @@
 'use client';
 
+import Image from 'next/image';
 import { useEffect, useState, type FormEvent } from 'react';
 import {
-  ArrowUpRight,
   Check,
   Copy,
   ExternalLink,
   Github,
   GraduationCap,
+  Linkedin,
+  Mail,
   MapPin,
   Printer,
   Receipt,
@@ -21,8 +23,8 @@ import {
   PROCESS_STEPS,
   PROJECTS,
   SCOPE_ADDONS,
+  SERVICE_PACKAGES,
   TECH_STACK,
-  UPWORK_PACKAGES,
   estimateRequestSchema,
 } from '@/data/portfolio-catalog';
 import { FAST_TRAVEL_ZONES } from '@/features/store-3d/engine/storeLayout';
@@ -36,7 +38,8 @@ import type {
 } from '@/types';
 
 interface StoreModalsProps {
-  upworkUrl: string;
+  contactEmail: string;
+  linkedinUrl: string;
   githubUrl: string;
 }
 
@@ -52,11 +55,14 @@ function ProjectInspectBody({ projectId }: { projectId: string }) {
   return (
     <div className="space-y-5">
       {imgSrc && (
-        <div className="overflow-hidden rounded-xl border border-line-subtle bg-canvas">
-          <img
+        <div className="relative h-56 overflow-hidden rounded-xl border border-line-subtle bg-canvas">
+          <Image
             src={imgSrc}
             alt={`${project.title} preview`}
-            className="max-h-64 w-full object-cover object-top"
+            fill
+            sizes="(max-width: 768px) 100vw, 640px"
+            unoptimized={!project.previewImage}
+            className="object-cover object-top"
           />
         </div>
       )}
@@ -166,7 +172,7 @@ function SkillsInspectBody({ initialIndex }: { initialIndex: number }) {
       {activeGroup && (
         <div className="rounded-xl border border-line-subtle bg-elevated/70 p-4">
           <p className="font-mono text-xs uppercase tracking-wider text-ink-muted">
-            Bay 0{tab + 1} // {activeGroup.label}
+            Bay 0{tab + 1} {'//'} {activeGroup.label}
           </p>
           <div className="mt-3 flex flex-wrap gap-2">
             {activeGroup.items.map((item) => (
@@ -185,18 +191,22 @@ function SkillsInspectBody({ initialIndex }: { initialIndex: number }) {
 }
 
 function AboutInspectBody({
-  upworkUrl,
+  contactEmail,
+  linkedinUrl,
   githubUrl,
 }: {
-  upworkUrl: string;
+  contactEmail: string;
+  linkedinUrl: string;
   githubUrl: string;
 }) {
   return (
     <div className="space-y-5">
       <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-        <img
+        <Image
           src={DEVELOPER_PROFILE.avatar}
           alt={DEVELOPER_PROFILE.name}
+          width={64}
+          height={64}
           className="h-16 w-16 rounded-2xl border border-line-hover object-cover"
         />
         <div>
@@ -253,13 +263,22 @@ function AboutInspectBody({
 
       <div className="flex flex-wrap gap-3 border-t border-line-subtle pt-4">
         <a
-          href={upworkUrl}
-          target="_blank"
-          rel="noopener noreferrer"
+          href={`mailto:${contactEmail}?subject=${encodeURIComponent(
+            'Project inquiry — Fahim.dev'
+          )}`}
           className="inline-flex items-center gap-2 rounded-lg bg-amber-500 px-4 py-2 text-xs font-semibold text-[#0f1217] transition hover:brightness-110"
         >
-          Hire on Upwork
-          <ArrowUpRight className="h-3.5 w-3.5" />
+          <Mail className="h-3.5 w-3.5" />
+          Email Me
+        </a>
+        <a
+          href={linkedinUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 rounded-lg border border-line-subtle bg-elevated px-4 py-2 text-xs font-medium text-ink-primary transition hover:border-line-hover"
+        >
+          <Linkedin className="h-3.5 w-3.5" />
+          LinkedIn
         </a>
         <a
           href={githubUrl}
@@ -307,11 +326,13 @@ function DirectoryBody() {
 
 function CheckoutBody({
   initialTab,
-  upworkUrl,
+  contactEmail,
+  linkedinUrl,
   githubUrl,
 }: {
   initialTab: 'estimate' | 'receipt';
-  upworkUrl: string;
+  contactEmail: string;
+  linkedinUrl: string;
   githubUrl: string;
 }) {
   const [tab, setTab] = useState<'estimate' | 'receipt'>(initialTab);
@@ -390,7 +411,8 @@ function CheckoutBody({
     `SKILLS:`,
     ...TECH_STACK.map((g) => `- ${g.label}: ${g.items.join(', ')}`),
     ``,
-    `Upwork: ${upworkUrl}`,
+    `Email: ${contactEmail}`,
+    `LinkedIn: ${linkedinUrl}`,
     `GitHub: ${githubUrl}`,
   ].join('\n');
 
@@ -436,7 +458,7 @@ function CheckoutBody({
         </div>
 
         <span className="font-mono text-[11px] text-ink-muted">
-          Contracts via Upwork
+          Direct &amp; White-Label
         </span>
       </div>
 
@@ -448,7 +470,7 @@ function CheckoutBody({
                 Package
               </label>
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-                {UPWORK_PACKAGES.map((pkg) => (
+                {SERVICE_PACKAGES.map((pkg) => (
                   <button
                     key={pkg.id}
                     type="button"
@@ -582,7 +604,7 @@ function CheckoutBody({
                 <p className="text-xs text-ink-muted">
                   Submit the form to validate your scope via{' '}
                   <code className="font-mono text-amber-400">POST /api/estimate</code> and
-                  generate an Upwork milestone brief.
+                  generate a project milestone brief.
                 </p>
               </div>
             ) : (
@@ -612,7 +634,7 @@ function CheckoutBody({
 
                 <div className="flex items-center justify-between pt-1">
                   <span className="font-mono text-[10px] uppercase text-ink-muted">
-                    Upwork Brief
+                    Project Brief
                   </span>
                   <button
                     type="button"
@@ -636,13 +658,13 @@ function CheckoutBody({
                 </pre>
 
                 <a
-                  href={upworkUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href={`mailto:${contactEmail}?subject=${encodeURIComponent(
+                    `Project Inquiry: ${estimate.packageTitle}`
+                  )}&body=${encodeURIComponent(estimate.briefMarkdown)}`}
                   className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-amber-500 px-3 py-2 text-xs font-semibold text-[#0f1217] transition hover:brightness-110"
                 >
-                  Message me on Upwork
-                  <ArrowUpRight className="h-3.5 w-3.5" />
+                  <Mail className="h-3.5 w-3.5" />
+                  Send Brief by Email
                 </a>
               </div>
             )}
@@ -692,7 +714,7 @@ function CheckoutBody({
             </div>
 
             <div className="pt-3 text-center text-[11px] text-slate-400">
-              <p>HIRING &amp; CONTRACTS: UPWORK PLATFORM</p>
+              <p>DIRECT &amp; WHITE-LABEL ENGAGEMENTS</p>
               <p className="mt-1 text-slate-500">*** THANK YOU FOR VISITING ***</p>
             </div>
           </div>
@@ -724,13 +746,13 @@ function CheckoutBody({
               )}
             </button>
             <a
-              href={upworkUrl}
+              href={linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-lg border border-line-subtle bg-elevated px-4 py-2 text-xs font-medium text-ink-primary transition hover:border-line-hover"
             >
-              Upwork Profile
-              <ArrowUpRight className="h-3.5 w-3.5" />
+              <Linkedin className="h-3.5 w-3.5" />
+              LinkedIn Profile
             </a>
           </div>
         </div>
@@ -739,7 +761,11 @@ function CheckoutBody({
   );
 }
 
-export function StoreModals({ upworkUrl, githubUrl }: StoreModalsProps) {
+export function StoreModals({
+  contactEmail,
+  linkedinUrl,
+  githubUrl,
+}: StoreModalsProps) {
   const activeModal = useStore3D((s) => s.activeModal);
   const closeModal = useStore3D((s) => s.closeModal);
 
@@ -788,13 +814,18 @@ export function StoreModals({ upworkUrl, githubUrl }: StoreModalsProps) {
         <SkillsInspectBody initialIndex={activeModal.groupIndex} />
       )}
       {activeModal.type === 'about' && (
-        <AboutInspectBody upworkUrl={upworkUrl} githubUrl={githubUrl} />
+        <AboutInspectBody
+          contactEmail={contactEmail}
+          linkedinUrl={linkedinUrl}
+          githubUrl={githubUrl}
+        />
       )}
       {activeModal.type === 'directory' && <DirectoryBody />}
       {activeModal.type === 'checkout' && (
         <CheckoutBody
           initialTab={activeModal.tab}
-          upworkUrl={upworkUrl}
+          contactEmail={contactEmail}
+          linkedinUrl={linkedinUrl}
           githubUrl={githubUrl}
         />
       )}

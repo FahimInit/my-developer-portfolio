@@ -1,12 +1,13 @@
 import { z } from 'zod';
 import type {
+  CaseStudySpec,
   DeveloperProfile,
   EducationItem,
   ProcessStep,
   ProjectSpec,
   ScopeAddon,
+  ServicePackage,
   SkillGroup,
-  UpworkPackage,
 } from '@/types';
 
 export const estimateRequestSchema = z.object({
@@ -37,7 +38,7 @@ export const DEVELOPER_PROFILE: DeveloperProfile = {
   role: 'Full-Stack Web Developer',
   degree: 'BSc. in Computer Science & Engineering',
   university: 'AIUB',
-  bio: 'CS senior and full-stack developer. I turn ideas and Figma designs into fast, clean web applications and build the backends behind them.',
+  bio: 'Full-stack Next.js, React, and Node.js developer partnering with small web agencies and growing businesses in the UK, US, Canada, and Australia.',
   avatar: '/me.jpeg',
 };
 
@@ -150,6 +151,52 @@ export const EDUCATION: EducationItem[] = [
   },
 ];
 
+export const CASE_STUDIES: CaseStudySpec[] = [
+  {
+    id: 'cs-artist-portfolio',
+    projectId: 'artist-portfolio',
+    title: '2D Illustration & Artist Portfolio',
+    problem:
+      'A commercial 2D illustrator needed an editorial-grade showcase and commission storefront that stayed quick to load across desktop and mobile without heavy template bloat.',
+    built:
+      'Built a Next.js App Router storefront with TypeScript, structured Tailwind layout tokens, responsive gallery views, and hardware-accelerated transitions deployed on Vercel.',
+    result:
+      'TODO: Add verified client launch outcome, page speed metrics, or commission conversion notes.',
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Vercel'],
+    liveUrl: 'https://artist-portfolio-bice-gamma.vercel.app/',
+    githubUrl: 'https://github.com/FahimInit/Artist_Portfolio',
+  },
+  {
+    id: 'cs-inventory-order-manager',
+    projectId: 'inventory-order-manager',
+    title: 'Inventory & Order Management SaaS',
+    problem:
+      'Manual spreadsheets left multi-warehouse stock counts and incoming order statuses out of sync across fulfillment steps.',
+    built:
+      'Built a Next.js 15 multi-tenant dashboard integrated with a typed backend API and PostgreSQL to centralize SKU levels, orders, and replenishment tracking.',
+    result:
+      'TODO: Add real business impact metrics, user count, or time-saved outcomes once confirmed.',
+    stack: ['Next.js 15', 'TypeScript', 'ASP.NET Core', 'PostgreSQL', 'Tailwind CSS'],
+    liveUrl: 'https://enterprise-inventory-and-order-mana.vercel.app/',
+    githubUrl:
+      'https://github.com/FahimInit/Enterprise-Inventory-and-Order-Management-SaaS',
+  },
+  {
+    id: 'cs-multi-tenant-saas',
+    projectId: 'multi-tenant-saas',
+    title: 'MultiTenantSaaS Workspace Platform',
+    problem:
+      'Growing teams needed a shared SaaS deployment where each organization kept strict workspace isolation, member invites, and role-based permissions.',
+    built:
+      'Engineered an App Router React/Next.js frontend connected to an API with tenant-scoped RBAC checks, seat tracking, and organization overview controls.',
+    result:
+      'TODO: Add production adoption metrics, agency/client feedback, or Lighthouse audit numbers.',
+    stack: ['Next.js', 'TypeScript', 'ASP.NET Core', 'RBAC', 'Tailwind CSS'],
+    liveUrl: 'https://multi-tenant-saa-s-seven.vercel.app/',
+    githubUrl: 'https://github.com/FahimInit/MultiTenantSaaS',
+  },
+];
+
 export const PROCESS_STEPS: ProcessStep[] = [
   {
     title: 'Talk',
@@ -165,7 +212,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
   },
 ];
 
-export const UPWORK_PACKAGES: UpworkPackage[] = [
+export const SERVICE_PACKAGES: ServicePackage[] = [
   {
     id: 'figma-ui',
     title: 'Figma to React',
@@ -256,6 +303,7 @@ export const PORTFOLIO_CATALOG = {
   skills: TECH_STACK,
   education: EDUCATION,
   processSteps: PROCESS_STEPS,
-  packages: UPWORK_PACKAGES,
+  packages: SERVICE_PACKAGES,
   addons: SCOPE_ADDONS,
+  caseStudies: CASE_STUDIES,
 } as const;

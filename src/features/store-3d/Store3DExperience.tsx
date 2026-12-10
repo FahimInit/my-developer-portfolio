@@ -13,12 +13,14 @@ import {
 } from '@/features/store-3d/ui/WebGLErrorBoundary';
 
 interface Store3DExperienceProps {
-  upworkUrl: string;
+  contactEmail: string;
+  linkedinUrl: string;
   githubUrl: string;
 }
 
 export default function Store3DExperience({
-  upworkUrl,
+  contactEmail,
+  linkedinUrl,
   githubUrl,
 }: Store3DExperienceProps) {
   const { setViewMode } = useViewMode();
@@ -69,7 +71,11 @@ export default function Store3DExperience({
           onContextLost={fallbackToClassic}
         />
         <StoreHUD />
-        <StoreModals upworkUrl={upworkUrl} githubUrl={githubUrl} />
+        <StoreModals
+          contactEmail={contactEmail}
+          linkedinUrl={linkedinUrl}
+          githubUrl={githubUrl}
+        />
       </div>
     </WebGLErrorBoundary>
   );

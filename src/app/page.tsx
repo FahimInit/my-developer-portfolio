@@ -1,7 +1,8 @@
 import {
-  ArrowUpRight,
   Code2,
   GraduationCap,
+  Linkedin,
+  Mail,
   MessageSquare,
   Monitor,
   Rocket,
@@ -12,6 +13,8 @@ import { PortfolioShell } from '@/components/layout/PortfolioShell';
 import { Card } from '@/components/ui/Card';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { EDUCATION, PROCESS_STEPS, TECH_STACK } from '@/data/portfolio-catalog';
+import { ForAgencies } from '@/features/agencies/ForAgencies';
+import { CaseStudies } from '@/features/case-studies/CaseStudies';
 import { Hero } from '@/features/hero/Hero';
 import { TechMarquee } from '@/features/hero/TechMarquee';
 import { ProjectShowcase } from '@/features/project-sandboxes/ProjectShowcase';
@@ -34,6 +37,13 @@ export default function HomePage() {
         githubUrl={env.NEXT_PUBLIC_GITHUB_URL}
       />
       <TechMarquee />
+
+      <ForAgencies
+        contactEmail={env.NEXT_PUBLIC_CONTACT_EMAIL}
+        linkedinUrl={env.NEXT_PUBLIC_LINKEDIN_URL}
+      />
+
+      <CaseStudies />
 
       <ProjectShowcase />
 
@@ -108,27 +118,42 @@ export default function HomePage() {
         </div>
       </section>
 
-      <ScopeCalculator upworkUrl={env.NEXT_PUBLIC_UPWORK_PROFILE_URL} />
+      <ScopeCalculator
+        contactEmail={env.NEXT_PUBLIC_CONTACT_EMAIL}
+        linkedinUrl={env.NEXT_PUBLIC_LINKEDIN_URL}
+      />
 
-      <section className="border-t border-line-subtle bg-elevated/30">
-        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 py-12 sm:px-6 md:flex-row md:items-center lg:px-8">
+      <section id="contact" className="scroll-mt-20 border-t border-line-subtle bg-elevated/30">
+        <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 py-14 sm:px-6 md:flex-row md:items-center lg:px-8">
           <div>
-            <h3 className="text-lg font-semibold text-ink-primary">
-              Ready to start a project?
+            <h3 className="text-xl font-semibold text-ink-primary">
+              Ready to ship your next build?
             </h3>
-            <p className="mt-1 text-sm text-ink-muted">
-              All communication, milestones, and contracts are handled securely on Upwork.
+            <p className="mt-1.5 max-w-xl text-sm text-ink-muted">
+              Available for white-label agency overflow and direct fixed-price projects across the
+              UK, US, Canada, and Australia. Small paid test projects welcome.
             </p>
           </div>
-          <a
-            href={env.NEXT_PUBLIC_UPWORK_PROFILE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-xl bg-accent-primary px-5 py-2.5 text-sm font-semibold text-[#05080D] shadow-glow-sm transition hover:shadow-glow hover:brightness-110"
-          >
-            Hire me on Upwork
-            <ArrowUpRight className="h-4 w-4" />
-          </a>
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href={`mailto:${env.NEXT_PUBLIC_CONTACT_EMAIL}?subject=${encodeURIComponent(
+                'Project inquiry — Next.js development'
+              )}`}
+              className="inline-flex items-center gap-2 rounded-xl bg-accent-primary px-5 py-2.5 text-sm font-semibold text-[#05080D] shadow-glow-sm transition hover:shadow-glow hover:brightness-110"
+            >
+              <Mail className="h-4 w-4" />
+              Hire me (Email)
+            </a>
+            <a
+              href={env.NEXT_PUBLIC_LINKEDIN_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-xl border border-line-subtle bg-elevated px-4 py-2.5 text-sm font-medium text-ink-primary transition hover:border-line-hover"
+            >
+              <Linkedin className="h-4 w-4 text-accent-primary" />
+              LinkedIn
+            </a>
+          </div>
         </div>
       </section>
     </>
@@ -136,7 +161,8 @@ export default function HomePage() {
 
   return (
     <PortfolioShell
-      upworkUrl={env.NEXT_PUBLIC_UPWORK_PROFILE_URL}
+      contactEmail={env.NEXT_PUBLIC_CONTACT_EMAIL}
+      linkedinUrl={env.NEXT_PUBLIC_LINKEDIN_URL}
       githubUrl={env.NEXT_PUBLIC_GITHUB_URL}
       classicView={classicView}
     />

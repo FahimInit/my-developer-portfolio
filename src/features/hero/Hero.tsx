@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Github } from 'lucide-react';
+import { ArrowRight, Box, Github } from 'lucide-react';
+import { useViewMode } from '@/components/layout/ViewModeProvider';
 import { CodeCard } from '@/features/hero/CodeCard';
 import { ParticleField } from '@/features/hero/ParticleField';
 
@@ -11,13 +12,14 @@ interface HeroProps {
 }
 
 const TYPED_PHRASES = [
-  'React, Next.js & Node.',
-  'Full-Stack SaaS Apps.',
-  'Fast UI & Solid APIs.',
-  'Clean TypeScript Code.',
+  'fast Next.js sites.',
+  'white-label builds.',
+  'React UIs & Node APIs.',
+  'speed & SEO fixes.',
 ];
 
 export function Hero({ availability, githubUrl }: HeroProps) {
+  const { setViewMode, webglSupported } = useViewMode();
   const sectionRef = useRef<HTMLElement | null>(null);
   const [phraseIndex, setPhraseIndex] = useState(0);
   const [displayText, setDisplayText] = useState(TYPED_PHRASES[0] ?? '');
@@ -89,27 +91,44 @@ export function Hero({ availability, githubUrl }: HeroProps) {
           </h1>
 
           <p className="mx-auto mt-5 max-w-lg text-base text-ink-muted lg:mx-0">
-            CS senior and full-stack developer. I turn ideas and Figma designs into fast,
-            clean web applications and build the backends behind them.
+            Full-stack Next.js, React, and Node.js developer helping small web agencies and
+            businesses in the UK, US, Canada, and Australia ship fast sites and reliable apps.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
             <a
-              href="#work"
+              href="#contact"
               className="inline-flex items-center gap-2 rounded-xl bg-accent-primary px-5 py-2.5 text-sm font-semibold text-[#05080D] shadow-glow-sm transition hover:shadow-glow hover:brightness-110"
             >
-              See my work
+              Hire me
               <ArrowRight className="h-4 w-4" />
             </a>
             <a
-              href={githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              href="#case-studies"
               className="inline-flex items-center gap-2 rounded-xl border border-line-subtle bg-elevated/70 px-5 py-2.5 text-sm font-medium text-ink-primary transition hover:border-line-hover"
             >
-              <Github className="h-4 w-4" />
-              GitHub
+              See case studies
             </a>
+            {webglSupported ? (
+              <button
+                type="button"
+                onClick={() => setViewMode('3d')}
+                className="inline-flex items-center gap-2 rounded-xl border border-line-subtle bg-elevated/70 px-4 py-2.5 text-sm font-medium text-ink-muted transition hover:border-line-hover hover:text-ink-primary"
+              >
+                <Box className="h-4 w-4 text-accent-primary" />
+                Explore 3D view
+              </button>
+            ) : (
+              <a
+                href={githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-xl border border-line-subtle bg-elevated/70 px-4 py-2.5 text-sm font-medium text-ink-muted transition hover:border-line-hover hover:text-ink-primary"
+              >
+                <Github className="h-4 w-4" />
+                GitHub
+              </a>
+            )}
           </div>
         </div>
 

@@ -1,21 +1,21 @@
 'use client';
 
 import { useState, type FormEvent, type ReactNode } from 'react';
-import { Check, Copy, Cpu, Laptop, Send, Server } from 'lucide-react';
+import { Check, Copy, Cpu, Laptop, Linkedin, Mail, Send, Server } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { SCOPE_ADDONS, UPWORK_PACKAGES, estimateRequestSchema } from '@/config/packages';
+import { SCOPE_ADDONS, SERVICE_PACKAGES, estimateRequestSchema } from '@/config/packages';
 import { cn, formatCurrency } from '@/lib/utils';
 import type {
   AddonId,
   EstimateResponsePayload,
   PackageId,
-  UpworkPackage,
+  ServicePackage,
   UrgencyLevel,
 } from '@/types';
 
-const PACKAGE_ICONS: Record<UpworkPackage['iconName'], typeof Laptop> = {
+const PACKAGE_ICONS: Record<ServicePackage['iconName'], typeof Laptop> = {
   laptop: Laptop,
   server: Server,
   cpu: Cpu,
@@ -42,10 +42,11 @@ function Field({ label, htmlFor, children }: { label: string; htmlFor?: string; 
 }
 
 interface ScopeCalculatorProps {
-  upworkUrl: string;
+  contactEmail: string;
+  linkedinUrl: string;
 }
 
-export function ScopeCalculator({ upworkUrl }: ScopeCalculatorProps) {
+export function ScopeCalculator({ contactEmail, linkedinUrl }: ScopeCalculatorProps) {
   const [selectedPkg, setSelectedPkg] = useState<PackageId>('fullstack-mvp');
   const [selectedAddons, setSelectedAddons] = useState<AddonId[]>([]);
   const [urgency, setUrgency] = useState<UrgencyLevel>('standard');
@@ -124,13 +125,13 @@ export function ScopeCalculator({ upworkUrl }: ScopeCalculatorProps) {
     <section id="services" className="scroll-mt-20 border-t border-line-subtle">
       <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:px-8">
         <SectionHeading
-          eyebrow="04 — Services"
-          title="Services"
-          description="Fixed prices, so you know the cost upfront. Need something different? Just ask."
+          eyebrow="04 — Services & Estimator"
+          title="Fixed-price services"
+          description="Transparent upfront pricing for agency white-label partners and small businesses. Need a custom sprint? Just email."
         />
 
         <div className="mt-10 grid grid-cols-1 gap-5 lg:grid-cols-3">
-          {UPWORK_PACKAGES.map((pkg) => {
+          {SERVICE_PACKAGES.map((pkg) => {
             const Icon = PACKAGE_ICONS[pkg.iconName];
             const isSelected = selectedPkg === pkg.id;
 
@@ -172,13 +173,13 @@ export function ScopeCalculator({ upworkUrl }: ScopeCalculatorProps) {
 
         <div id="estimate" className="mt-16 grid scroll-mt-24 grid-cols-1 gap-5 lg:grid-cols-5">
           <Card className="p-6 lg:col-span-3">
-            <h3 className="text-lg font-semibold text-ink-primary">Quick estimate</h3>
-            <p className="mt-1 text-sm text-ink-muted">Rough numbers in a few clicks.</p>
+            <h3 className="text-lg font-semibold text-ink-primary">Project estimator</h3>
+            <p className="mt-1 text-sm text-ink-muted">Ballpark budget and milestones in a few clicks.</p>
 
             <form onSubmit={handleSubmit} className="mt-6 space-y-5">
               <Field label="Package">
                 <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-                  {UPWORK_PACKAGES.map((pkg) => (
+                  {SERVICE_PACKAGES.map((pkg) => (
                     <button
                       key={pkg.id}
                       type="button"
@@ -271,8 +272,8 @@ export function ScopeCalculator({ upworkUrl }: ScopeCalculatorProps) {
             {!estimate ? (
               <div className="flex flex-1 items-center justify-center text-center">
                 <p className="max-w-xs text-sm text-ink-muted">
-                  Your estimate will show up here, along with a short brief you can paste
-                  into an Upwork message.
+                  Your estimate will show up here, along with a short scope brief you can send
+                  directly by email.
                 </p>
               </div>
             ) : (
@@ -319,14 +320,26 @@ export function ScopeCalculator({ upworkUrl }: ScopeCalculatorProps) {
                   {estimate.briefMarkdown}
                 </pre>
 
-                <a
-                  href={upworkUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-6 inline-flex items-center justify-center rounded-lg bg-accent-primary px-4 py-2.5 text-sm font-semibold text-[#05080D] transition hover:brightness-110"
-                >
-                  Message me on Upwork
-                </a>
+                <div className="mt-6 flex flex-wrap gap-2">
+                  <a
+                    href={`mailto:${contactEmail}?subject=${encodeURIComponent(
+                      `Project Inquiry: ${estimate.packageTitle}`
+                    )}&body=${encodeURIComponent(estimate.briefMarkdown)}`}
+                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-accent-primary px-4 py-2.5 text-sm font-semibold text-[#05080D] transition hover:brightness-110"
+                  >
+                    <Mail className="h-4 w-4" />
+                    Email this brief
+                  </a>
+                  <a
+                    href={linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-line-subtle bg-canvas px-4 py-2.5 text-sm font-medium text-ink-primary transition hover:border-line-hover"
+                  >
+                    <Linkedin className="h-4 w-4 text-accent-primary" />
+                    LinkedIn
+                  </a>
+                </div>
               </div>
             )}
           </Card>

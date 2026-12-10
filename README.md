@@ -11,7 +11,7 @@
 
 *Interactive 3D developer storefront built with procedural Three.js geometry paired with an instant Classic View, both driven from one typed project catalog.*
 
-[Live Site](https://fahim-portfolio-19.vercel.app) · [Classic View](https://fahim-portfolio-19.vercel.app/?view=classic) · [Upwork Profile](https://www.upwork.com) · [GitHub Repo](https://github.com/FahimInit/my-developer-portfolio)
+[Live Site](https://fahim-portfolio-19.vercel.app) · [3D Store](https://fahim-portfolio-19.vercel.app/?view=3d) · [GitHub Repo](https://github.com/FahimInit/my-developer-portfolio)
 
 </div>
 
@@ -21,8 +21,8 @@
 
 This repository powers [fahim-portfolio-19.vercel.app](https://fahim-portfolio-19.vercel.app) using a dual-mode architecture:
 
-1. **3D Concept Market (Default on WebGL devices):** A walkable daylight concept store where visitors walk between numbered aisles, inspect shipped project cartons, browse the rear Tech Stack wall, review background & education at the West Counter, or open a project estimator and thermal receipt at the East Cash Counter.
-2. **Classic View (`/?view=classic`):** A scannable traditional Next.js portfolio with live site previews, interactive sandboxes, and direct `Live Demo` / `GitHub` links for recruiters and clients who want an immediate overview.
+1. **Classic View (Default):** A fast, conversion-focused portfolio built for small web agencies and small business owners (featuring white-label services, case studies, live site previews, interactive sandboxes, and a project scope estimator).
+2. **3D Concept Market (Opt-in via `Explore 3D view` or `/?view=3d`):** A walkable daylight concept store where visitors explore numbered aisles, inspect shipped project cartons, browse the rear Tech Stack wall, review background & education at the West Counter, or open the scope estimator and thermal receipt at the East Cash Counter.
 
 Both modes read from a single source of truth in [`src/data/portfolio-catalog.ts`](src/data/portfolio-catalog.ts) and switch instantaneously via client state (`ViewModeProvider`) while preserving the shopper's in-store coordinates and zone. Devices without WebGL automatically fall back to Classic View through `WebGLErrorBoundary`.
 
@@ -35,7 +35,7 @@ Both modes read from a single source of truth in [`src/data/portfolio-catalog.ts
 - **Project Aisles (`Aisle 01` & `Aisle 02`):** Double-sided gondolas (`SaaS & Platforms`, `Web & LMS Apps`) holding inspectable project cartons with hover/proximity indicators and modal case studies.
 - **Tech Stack Wall (`Bay 01`–`03`):** Rear display panels covering Frontend, Backend & Languages, and Tools & Workflow.
 - **About & Experience Counter (West):** Developer profile, academic timeline, and delivery workflow.
-- **Cash Counter & POS (East):** Interactive Upwork scope estimator backed by `POST /api/estimate` (Zod validation + sliding-window rate limiting) plus a printable thermal receipt resume summary.
+- **Cash Counter & POS (East):** Interactive project scope estimator backed by `POST /api/estimate` (Zod validation + sliding-window rate limiting) plus a printable thermal receipt resume summary.
 
 ### Controls & Cross-Device UX
 - **Desktop:** `WASD` or Arrow keys for 8-directional movement, click-to-move floor pathfinding (grid A* around obstacles), `E` or `Enter` to inspect the active station, `Esc` to close modals/mini-map, and overhead aisle beams that clear camera lines when walking inside aisles.
