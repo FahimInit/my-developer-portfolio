@@ -6,9 +6,9 @@ export const OG_IMAGE_SIZE = {
 };
 
 export const OG_IMAGE_ALT =
-  'Fahim — Full-Stack Next.js Developer for Agencies & Small Businesses';
+  'Fahim — Fast, Mobile-Friendly Websites for Australian Trades Businesses';
 
-const STACK_PILLS = ['Next.js 15', 'React', 'TypeScript', 'Node.js', 'White-Label'];
+const STACK_PILLS = ['Mobile-First', 'Fast Load Times', 'Local SEO', 'Next.js', 'Quote Forms'];
 
 export function renderPortfolioOgImage(): ImageResponse {
   return new ImageResponse(
@@ -69,7 +69,7 @@ export function renderPortfolioOgImage(): ImageResponse {
               color: '#94A3B8',
             }}
           >
-            UK · US · Canada · Australia
+            Australian Trades Businesses
           </div>
         </div>
 
@@ -83,7 +83,7 @@ export function renderPortfolioOgImage(): ImageResponse {
               color: '#00F0FF',
             }}
           >
-            Full-Stack Next.js &amp; React Partner
+            Fast, Mobile-Friendly Websites
           </span>
 
           <h1
@@ -97,7 +97,7 @@ export function renderPortfolioOgImage(): ImageResponse {
               maxWidth: '980px',
             }}
           >
-            Full-Stack Next.js Developer for Agencies &amp; Small Businesses
+            Fast, Mobile-Friendly Websites for Australian Trades Businesses
           </h1>
 
           <p
@@ -109,8 +109,8 @@ export function renderPortfolioOgImage(): ImageResponse {
               maxWidth: '900px',
             }}
           >
-            Fixed-price overflow builds, landing pages, Node APIs, speed/SEO fixes, and
-            fast web apps delivered overnight.
+            Built for plumbers, electricians, builders, and local tradies who want more calls
+            and fast, reliable pages on mobile.
           </p>
         </div>
 

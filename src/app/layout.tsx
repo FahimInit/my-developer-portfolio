@@ -20,9 +20,9 @@ const jetbrainsMono = JetBrains_Mono({
 
 const siteUrl = env.NEXT_PUBLIC_SITE_URL.replace(/\/+$/, '');
 const siteTitle =
-  'Fahim | Full-Stack Next.js Developer for Agencies & Small Businesses';
+  'Fahim | Fast, Mobile-Friendly Websites for Australian Trades Businesses';
 const siteDescription =
-  'White-label overflow development and direct Next.js, React, and Node.js builds for small web agencies and small businesses in the UK, US, Canada, and Australia.';
+  'Fast, mobile-friendly websites built for Australian trades businesses — plumbers, electricians, builders, and local tradies. Quick mobile load times, local SEO fundamentals, and clear quote forms.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

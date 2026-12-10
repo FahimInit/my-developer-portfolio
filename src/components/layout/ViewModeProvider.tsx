@@ -62,15 +62,7 @@ export function ViewModeProvider({ children }: { children: ReactNode }) {
       return;
     }
 
-    try {
-      const saved = window.localStorage.getItem(VIEW_STORAGE_KEY);
-      if (saved === '3d') {
-        setViewModeState('3d');
-      }
-    } catch {
-      // Ignore storage access restrictions
-    }
-
+    // Default "/" always opens in Classic View unless ?view=3d is requested or "Explore 3D view" is clicked.
     setReady(true);
   }, []);
 
