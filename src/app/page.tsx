@@ -1,29 +1,23 @@
 import { PortfolioShell } from '@/components/layout/PortfolioShell';
-import { WeblanceAbout } from '@/features/weblance/WeblanceAbout';
-import { WeblanceContact } from '@/features/weblance/WeblanceContact';
-import { WeblanceFaq } from '@/features/weblance/WeblanceFaq';
-import { WeblanceHero } from '@/features/weblance/WeblanceHero';
-import { WeblancePricing } from '@/features/weblance/WeblancePricing';
-import { WeblanceProcessTabs } from '@/features/weblance/WeblanceProcessTabs';
-import { WeblanceToolkit } from '@/features/weblance/WeblanceToolkit';
-import { WeblanceWork } from '@/features/weblance/WeblanceWork';
+import { BenefitsSection } from '@/features/portfolio/BenefitsSection';
+import { ContactSection } from '@/features/portfolio/ContactSection';
+import { FaqSection } from '@/features/portfolio/FaqSection';
+import { HeroSection } from '@/features/portfolio/HeroSection';
+import { PricingSection } from '@/features/portfolio/PricingSection';
+import { ProcessAboutSection } from '@/features/portfolio/ProcessAboutSection';
+import { WorkSection } from '@/features/portfolio/WorkSection';
 import { env } from '@/lib/env';
 
 export default function HomePage() {
   const classicView = (
     <>
-      <WeblanceHero
-        contactEmail={env.NEXT_PUBLIC_CONTACT_EMAIL}
-        linkedinUrl={env.NEXT_PUBLIC_LINKEDIN_URL}
-        githubUrl={env.NEXT_PUBLIC_GITHUB_URL}
-      />
-      <WeblanceAbout />
-      <WeblanceWork />
-      <WeblanceToolkit />
-      <WeblancePricing />
-      <WeblanceProcessTabs />
-      <WeblanceFaq />
-      <WeblanceContact
+      <HeroSection />
+      <WorkSection />
+      <BenefitsSection />
+      <PricingSection />
+      <ProcessAboutSection />
+      <FaqSection />
+      <ContactSection
         contactEmail={env.NEXT_PUBLIC_CONTACT_EMAIL}
         linkedinUrl={env.NEXT_PUBLIC_LINKEDIN_URL}
         githubUrl={env.NEXT_PUBLIC_GITHUB_URL}
