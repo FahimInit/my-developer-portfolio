@@ -8,10 +8,9 @@ import { cn } from '@/lib/utils';
 import type { ThemeId } from '@/types';
 
 const NAV_LINKS = [
+  { href: '#agencies', label: 'For Agencies' },
+  { href: '#case-studies', label: 'Case Studies' },
   { href: '#work', label: 'Work' },
-  { href: '#demos', label: 'Demos' },
-  { href: '#skills', label: 'Skills' },
-  { href: '#process', label: 'Process' },
   { href: '#services', label: 'Services' },
 ];
 
@@ -70,7 +69,7 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-4 md:flex">
+        <div className="hidden items-center gap-3.5 md:flex">
           <ThemeDots />
           {webglSupported && (
             <button
@@ -79,28 +78,24 @@ export function Navbar() {
               className="inline-flex items-center gap-1.5 rounded-lg border border-line-subtle bg-elevated/80 px-3 py-1.5 text-xs font-medium text-ink-primary transition hover:border-line-hover"
             >
               <Box className="h-3.5 w-3.5 text-accent-primary" />
-              3D Store
+              Explore 3D view
             </button>
           )}
           <a
-            href="#estimate"
+            href="#contact"
             className="rounded-lg bg-accent-primary px-3.5 py-1.5 text-xs font-semibold text-[#05080D] transition hover:brightness-110"
           >
-            Get a quote
+            Hire me
           </a>
         </div>
 
         <div className="flex items-center gap-2 md:hidden">
-          {webglSupported && (
-            <button
-              type="button"
-              onClick={() => setViewMode('3d')}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-line-subtle bg-elevated/80 px-2.5 py-1.5 text-xs font-medium text-ink-primary transition hover:border-line-hover"
-            >
-              <Box className="h-3.5 w-3.5 text-accent-primary" />
-              3D Store
-            </button>
-          )}
+          <a
+            href="#contact"
+            className="rounded-lg bg-accent-primary px-3 py-1.5 text-xs font-semibold text-[#05080D] transition hover:brightness-110"
+          >
+            Hire me
+          </a>
           <button
             type="button"
             onClick={() => setOpen((prev) => !prev)}
@@ -127,7 +122,7 @@ export function Navbar() {
               </a>
             ))}
           </div>
-          <div className="mt-4 flex items-center justify-between border-t border-line-subtle pt-4">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-line-subtle pt-4">
             <ThemeDots />
             <div className="flex items-center gap-2">
               {webglSupported && (
@@ -140,15 +135,15 @@ export function Navbar() {
                   className="inline-flex items-center gap-1.5 rounded-lg border border-line-subtle bg-elevated px-3 py-1.5 text-xs font-medium text-ink-primary"
                 >
                   <Box className="h-3.5 w-3.5 text-accent-primary" />
-                  3D Store
+                  Explore 3D view
                 </button>
               )}
               <a
-                href="#estimate"
+                href="#contact"
                 onClick={() => setOpen(false)}
                 className="rounded-lg bg-accent-primary px-3.5 py-1.5 text-xs font-semibold text-[#05080D]"
               >
-                Get a quote
+                Hire me
               </a>
             </div>
           </div>

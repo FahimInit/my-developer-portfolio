@@ -51,13 +51,15 @@ const Store3DExperience = dynamic(
 );
 
 interface PortfolioShellProps {
-  upworkUrl: string;
+  contactEmail: string;
+  linkedinUrl: string;
   githubUrl: string;
   classicView: ReactNode;
 }
 
 export function PortfolioShell({
-  upworkUrl,
+  contactEmail,
+  linkedinUrl,
   githubUrl,
   classicView,
 }: PortfolioShellProps) {
@@ -69,19 +71,25 @@ export function PortfolioShell({
     }
   }, [ready, viewMode]);
 
-  if (!ready) {
-    return <StoreLoadingShell />;
-  }
-
-  if (viewMode === 'classic') {
+  if (viewMode === '3d') {
     return (
-      <div className="flex min-h-screen flex-col">
-        <Navbar />
-        <main className="flex-1">{classicView}</main>
-        <Footer upworkUrl={upworkUrl} githubUrl={githubUrl} />
-      </div>
+      <Store3DExperience
+        contactEmail={contactEmail}
+        linkedinUrl={linkedinUrl}
+        githubUrl={githubUrl}
+      />
     );
   }
 
-  return <Store3DExperience upworkUrl={upworkUrl} githubUrl={githubUrl} />;
+  return (
+    <div className="flex min-h-screen flex-col">
+      <Navbar />
+      <main className="flex-1">{classicView}</main>
+      <Footer
+        contactEmail={contactEmail}
+        linkedinUrl={linkedinUrl}
+        githubUrl={githubUrl}
+      />
+    </div>
+  );
 }
