@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import { ArrowUpRight } from 'lucide-react';
 import { PROJECTS } from '@/config/projects';
 
@@ -12,7 +13,7 @@ export function CodeCard() {
   const latestHref = latest?.liveUrl ?? latest?.githubUrl;
 
   return (
-    <div className="relative mx-auto w-full max-w-md animate-float-slow">
+    <div className="relative mx-auto mb-8 w-full max-w-md animate-float-slow sm:mb-0">
       <div className="overflow-hidden rounded-2xl border border-line-glass bg-elevated/90 shadow-2xl shadow-black/50 backdrop-blur-md">
         <div className="flex items-center justify-between border-b border-line-subtle px-4 py-3">
           <div className="flex items-center gap-2">
@@ -22,9 +23,11 @@ export function CodeCard() {
             <span className="ml-2 font-mono text-xs text-ink-muted">about.ts</span>
           </div>
           <div className="flex items-center gap-2">
-            <img
+            <Image
               src="/me.jpeg"
               alt="Md. Fahim Muhtashim"
+              width={24}
+              height={24}
               className="h-6 w-6 rounded-full border border-line-hover object-cover"
             />
             <span className="font-mono text-[11px] text-ink-muted">AIUB · CSE</span>
