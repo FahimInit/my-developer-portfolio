@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef } from 'react';
-import type { ThreeEvent } from '@react-three/fiber';
+import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber';
 import * as THREE from 'three';
 import {
   getFloorMatTexture,
@@ -56,6 +56,7 @@ const STOCK_PALETTE = [
 
 export function InstancedShelves() {
   const walkTo = useStore3D((s) => s.walkTo);
+  const isMobile = useThree((s) => s.size.width < 768);
   const pointerDownPos = useRef<{ x: number; y: number } | null>(null);
 
   const uprightsRef = useRef<THREE.InstancedMesh>(null);
@@ -105,9 +106,13 @@ export function InstancedShelves() {
       color: '#cbd5e1',
       roughness: 0.45,
       metalness: 0.45,
+      transparent: true,
+      opacity: 1,
     });
     const lightMat = new THREE.MeshBasicMaterial({
       color: '#ffffff',
+      transparent: true,
+      opacity: 1,
     });
 
     return {
@@ -223,24 +228,39 @@ export function InstancedShelves() {
 
   const beams = useMemo<TransformSpec[]>(
     () => [
-      { pos: [0, 5.25, -4.2] },
-      { pos: [0, 5.25, 0.8] },
-      { pos: [0, 5.25, 5.2] },
+      { pos: [0, 6.95, -4.2] },
+      { pos: [0, 6.95, 0.8] },
+      { pos: [0, 6.95, 5.2] },
     ],
     []
   );
 
   const lightStrips = useMemo<TransformSpec[]>(
     () => [
-      { pos: [-5.5, 5.12, -4.2] },
-      { pos: [0, 5.12, -4.2] },
-      { pos: [5.5, 5.12, -4.2] },
-      { pos: [-4.2, 5.12, 0.8] },
-      { pos: [4.2, 5.12, 0.8] },
-      { pos: [0, 5.12, 5.2] },
+      { pos: [-5.5, 6.82, -4.2] },
+      { pos: [0, 6.82, -4.2] },
+      { pos: [5.5, 6.82, -4.2] },
+      { pos: [-4.2, 6.82, 0.8] },
+      { pos: [4.2, 6.82, 0.8] },
+      { pos: [0, 6.82, 5.2] },
     ],
     []
   );
+
+  useFrame((_, delta) => {
+    const dt = Math.min(delta, 0.05);
+    const simZ = useStore3D.getState().sim.z;
+    const targetOpacity = simZ < 4.6 ? 0.15 : 1.0;
+    const smooth = Math.min(1, dt * 10);
+
+    const nextOpacity =
+      resources.beamMat.opacity +
+      (targetOpacity - resources.beamMat.opacity) * smooth;
+    resources.beamMat.opacity = nextOpacity;
+    resources.beamMat.depthWrite = nextOpacity > 0.5;
+    resources.lightMat.opacity = nextOpacity;
+    resources.lightMat.depthWrite = nextOpacity > 0.5;
+  });
 
   useEffect(() => {
     applyTransforms(uprightsRef.current, uprights);
@@ -345,7 +365,10 @@ export function InstancedShelves() {
       </mesh>
 
       {/* Entrance Welcome Archway Header on North Wall */}
-      <mesh position={[0, 3.45, -8.82]}>
+      <mesh
+        position={[0, 3.45, -8.82]}
+        scale={isMobile ? [0.78, 0.82, 1] : [1, 1, 1]}
+      >
         <planeGeometry args={[6.4, 1.35]} />
         <meshBasicMaterial map={entranceBannerTex} />
       </mesh>

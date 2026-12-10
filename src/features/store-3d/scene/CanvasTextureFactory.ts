@@ -176,7 +176,7 @@ export function getSignTexture(
 
   ctx.fillStyle = '#0f172a';
   ctx.font = '800 54px system-ui, -apple-system, sans-serif';
-  ctx.fillText(title, 60, 156);
+  ctx.fillText(title, 60, 156, 676);
 
   return finalizeTexture(key, canvas);
 }

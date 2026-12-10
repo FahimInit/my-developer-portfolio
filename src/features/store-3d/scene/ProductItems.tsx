@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef } from 'react';
-import { useFrame, type ThreeEvent } from '@react-three/fiber';
+import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber';
 import * as THREE from 'three';
 import { PROJECTS, TECH_STACK } from '@/data/portfolio-catalog';
 import {
@@ -175,6 +175,7 @@ function TechBayCabinet({ station }: { station: InteractableStation }) {
 export function ProductItems() {
   const walkRingRef = useRef<THREE.Mesh>(null);
   const setHoveredStation = useStore3D((s) => s.setHoveredStation);
+  const isMobile = useThree((s) => s.size.width < 768);
 
   const aisle1Sign = useMemo(
     () => getSignTexture('AISLE 01', 'SAAS & PLATFORMS', '#334155'),
@@ -249,23 +250,33 @@ export function ProductItems() {
   return (
     <group>
       {/* Overhead Aisle Signs */}
-      <mesh position={[-4.2, 2.78, -0.5]}>
-        <boxGeometry args={[3.5, 0.9, 0.08]} />
-        <meshStandardMaterial color="#e2e8f0" roughness={0.4} metalness={0.2} />
-      </mesh>
-      <mesh position={[-4.2, 2.78, -0.45]}>
-        <planeGeometry args={[3.35, 0.82]} />
-        <meshBasicMaterial map={aisle1Sign} />
-      </mesh>
+      <group
+        position={[-4.2, 2.76, -0.5]}
+        scale={isMobile ? [0.76, 0.84, 1] : [0.92, 0.94, 1]}
+      >
+        <mesh position={[0, 0, 0]}>
+          <boxGeometry args={[3.5, 0.9, 0.08]} />
+          <meshStandardMaterial color="#e2e8f0" roughness={0.4} metalness={0.2} />
+        </mesh>
+        <mesh position={[0, 0, 0.05]}>
+          <planeGeometry args={[3.35, 0.82]} />
+          <meshBasicMaterial map={aisle1Sign} />
+        </mesh>
+      </group>
 
-      <mesh position={[4.2, 2.78, -0.5]}>
-        <boxGeometry args={[3.5, 0.9, 0.08]} />
-        <meshStandardMaterial color="#e2e8f0" roughness={0.4} metalness={0.2} />
-      </mesh>
-      <mesh position={[4.2, 2.78, -0.45]}>
-        <planeGeometry args={[3.35, 0.82]} />
-        <meshBasicMaterial map={aisle2Sign} />
-      </mesh>
+      <group
+        position={[4.2, 2.76, -0.5]}
+        scale={isMobile ? [0.76, 0.84, 1] : [0.92, 0.94, 1]}
+      >
+        <mesh position={[0, 0, 0]}>
+          <boxGeometry args={[3.5, 0.9, 0.08]} />
+          <meshStandardMaterial color="#e2e8f0" roughness={0.4} metalness={0.2} />
+        </mesh>
+        <mesh position={[0, 0, 0.05]}>
+          <planeGeometry args={[3.35, 0.82]} />
+          <meshBasicMaterial map={aisle2Sign} />
+        </mesh>
+      </group>
 
       {/* Project Product Boxes */}
       {projectStations.map((station) => (
