@@ -85,11 +85,7 @@ export function PortfolioShell({
     <div className="flex min-h-screen flex-col">
       <Navbar />
       <main className="flex-1">{classicView}</main>
-      <Footer
-        contactEmail={contactEmail}
-        linkedinUrl={linkedinUrl}
-        githubUrl={githubUrl}
-      />
+      <Footer contactEmail={contactEmail} />
     </div>
   );
 }
