@@ -90,15 +90,27 @@ export function Navbar() {
           </a>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setOpen((prev) => !prev)}
-          aria-label="Toggle menu"
-          aria-expanded={open}
-          className="rounded-lg p-2 text-ink-primary md:hidden"
-        >
-          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+        <div className="flex items-center gap-2 md:hidden">
+          {webglSupported && (
+            <button
+              type="button"
+              onClick={() => setViewMode('3d')}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-line-subtle bg-elevated/80 px-2.5 py-1.5 text-xs font-medium text-ink-primary transition hover:border-line-hover"
+            >
+              <Box className="h-3.5 w-3.5 text-accent-primary" />
+              3D Store
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={() => setOpen((prev) => !prev)}
+            aria-label="Toggle menu"
+            aria-expanded={open}
+            className="rounded-lg p-2 text-ink-primary"
+          >
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
       </div>
 
       {open && (

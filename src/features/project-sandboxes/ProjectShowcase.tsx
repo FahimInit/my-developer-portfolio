@@ -210,7 +210,14 @@ export function ProjectShowcase() {
               <div className="flex flex-1 flex-col p-6">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <p className="text-xs text-ink-muted">{project.category}</p>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <p className="text-xs text-ink-muted">{project.category}</p>
+                      {index === 0 && (
+                        <span className="rounded-full border border-amber-400/30 bg-amber-500/10 px-2 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-amber-300">
+                          Latest
+                        </span>
+                      )}
+                    </div>
                     <h3 className="mt-1 text-lg font-semibold text-ink-primary">
                       {project.title}
                     </h3>
@@ -275,7 +282,18 @@ export function ProjectShowcase() {
                         className="inline-flex items-center gap-1.5 rounded-lg bg-accent-primary px-3.5 py-1.5 text-xs font-semibold text-[#05080D] transition hover:brightness-110"
                       >
                         <ExternalLink className="h-3.5 w-3.5" />
-                        Visit site
+                        Live Demo
+                      </a>
+                    )}
+                    {project.githubUrl && (
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-line-subtle bg-elevated px-3.5 py-1.5 text-xs font-medium text-ink-primary transition hover:border-line-hover"
+                      >
+                        <Github className="h-3.5 w-3.5" />
+                        GitHub
                       </a>
                     )}
                     {project.demoType && (
