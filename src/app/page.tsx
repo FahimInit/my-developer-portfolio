@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import {
   Code2,
   GraduationCap,
@@ -12,7 +13,12 @@ import {
 import { PortfolioShell } from '@/components/layout/PortfolioShell';
 import { Card } from '@/components/ui/Card';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { EDUCATION, PROCESS_STEPS, TECH_STACK } from '@/data/portfolio-catalog';
+import {
+  DEVELOPER_PROFILE,
+  EDUCATION,
+  PROCESS_STEPS,
+  TECH_STACK,
+} from '@/data/portfolio-catalog';
 import { ForAgencies } from '@/features/agencies/ForAgencies';
 import { CaseStudies } from '@/features/case-studies/CaseStudies';
 import { Hero } from '@/features/hero/Hero';
@@ -125,14 +131,24 @@ export default function HomePage() {
 
       <section id="contact" className="scroll-mt-20 border-t border-line-subtle bg-elevated/30">
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-4 py-14 sm:px-6 md:flex-row md:items-center lg:px-8">
-          <div>
-            <h3 className="text-xl font-semibold text-ink-primary">
-              Ready to ship your next build?
-            </h3>
-            <p className="mt-1.5 max-w-xl text-sm text-ink-muted">
-              Available for white-label agency overflow and direct fixed-price projects across the
-              UK, US, Canada, and Australia. Small paid test projects welcome.
-            </p>
+          <div className="flex items-start gap-4 sm:items-center">
+            <Image
+              src={DEVELOPER_PROFILE.avatar}
+              alt={DEVELOPER_PROFILE.name}
+              width={64}
+              height={64}
+              sizes="64px"
+              className="h-16 w-16 shrink-0 rounded-2xl border border-line-hover object-cover object-top shadow-lg shadow-black/40"
+            />
+            <div>
+              <h3 className="text-xl font-semibold text-ink-primary">
+                Ready to ship your next build?
+              </h3>
+              <p className="mt-1.5 max-w-xl text-sm text-ink-muted">
+                Available for white-label agency overflow and direct fixed-price projects across the
+                UK, US, Canada, and Australia. Small paid test projects welcome.
+              </p>
+            </div>
           </div>
           <div className="flex flex-wrap items-center gap-3">
             <a

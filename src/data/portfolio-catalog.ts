@@ -39,7 +39,7 @@ export const DEVELOPER_PROFILE: DeveloperProfile = {
   degree: 'BSc. in Computer Science & Engineering',
   university: 'AIUB',
   bio: 'Full-stack Next.js, React, and Node.js developer partnering with small web agencies and growing businesses in the UK, US, Canada, and Australia.',
-  avatar: '/me.jpeg',
+  avatar: '/images/fahim-portrait.jpeg',
 };
 
 // Ordered newest-first: always prepend new projects at index 0.

@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { ArrowUpRight } from 'lucide-react';
 import { PROJECTS } from '@/config/projects';
+import { DEVELOPER_PROFILE } from '@/data/portfolio-catalog';
 
 const k = 'text-purple-400';
 const p = 'text-sky-300';
@@ -24,11 +25,11 @@ export function CodeCard() {
           </div>
           <div className="flex items-center gap-2">
             <Image
-              src="/me.jpeg"
-              alt="Md. Fahim Muhtashim"
+              src={DEVELOPER_PROFILE.avatar}
+              alt={DEVELOPER_PROFILE.name}
               width={24}
               height={24}
-              className="h-6 w-6 rounded-full border border-line-hover object-cover"
+              className="h-6 w-6 rounded-full border border-line-hover object-cover object-top"
             />
             <span className="font-mono text-[11px] text-ink-muted">AIUB · CSE</span>
           </div>

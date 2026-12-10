@@ -1,8 +1,10 @@
 'use client';
 
+import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Box, Github } from 'lucide-react';
 import { useViewMode } from '@/components/layout/ViewModeProvider';
+import { DEVELOPER_PROFILE } from '@/data/portfolio-catalog';
 import { CodeCard } from '@/features/hero/CodeCard';
 import { ParticleField } from '@/features/hero/ParticleField';
 
@@ -72,10 +74,26 @@ export function Hero({ availability, githubUrl }: HeroProps) {
 
       <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-16 px-4 py-20 sm:px-6 lg:grid-cols-2 lg:px-8 lg:py-28">
         <div className="text-center lg:text-left">
-          <span className="inline-flex items-center gap-2 rounded-full border border-line-subtle bg-elevated/70 px-3 py-1 text-xs text-ink-muted">
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-            {availability}
-          </span>
+          <div className="flex flex-col items-center gap-3.5 sm:flex-row sm:justify-center lg:justify-start">
+            <Image
+              src={DEVELOPER_PROFILE.avatar}
+              alt={DEVELOPER_PROFILE.name}
+              width={72}
+              height={72}
+              priority
+              sizes="72px"
+              className="h-16 w-16 shrink-0 rounded-2xl border border-line-hover object-cover object-top shadow-lg shadow-black/40 sm:h-[72px] sm:w-[72px]"
+            />
+            <div className="flex flex-col items-center gap-1.5 sm:items-start">
+              <span className="inline-flex items-center gap-2 rounded-full border border-line-subtle bg-elevated/70 px-3 py-1 text-xs text-ink-muted">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                {availability}
+              </span>
+              <span className="font-mono text-xs text-ink-muted">
+                {DEVELOPER_PROFILE.name} · {DEVELOPER_PROFILE.role}
+              </span>
+            </div>
+          </div>
 
           <h1 className="mt-6 text-4xl font-bold tracking-tight text-ink-primary sm:text-5xl sm:leading-tight">
             Hi, I&apos;m Fahim.
