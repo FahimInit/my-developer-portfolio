@@ -70,7 +70,7 @@ const envSchema = z.object({
   NEXT_PUBLIC_LINKEDIN_URL: z
     .string()
     .url()
-    .default('https://www.linkedin.com/in/md-fahim-muhtashim-427684285'),
+    .default('https://www.linkedin.com/in/md-fahim-muhtashim/'),
   NEXT_PUBLIC_GITHUB_URL: z
     .string()
     .url()
