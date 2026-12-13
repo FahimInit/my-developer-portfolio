@@ -18,11 +18,10 @@ function sanitizeSiteUrl(raw?: string): string {
 const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   NEXT_PUBLIC_SITE_URL: z.string().url().default(PRODUCTION_SITE_URL),
-  // TODO: Replace default with your real contact email or set NEXT_PUBLIC_CONTACT_EMAIL in Vercel.
   NEXT_PUBLIC_CONTACT_EMAIL: z
     .string()
     .email()
-    .default('your.email@example.com'),
+    .default('fahimmuhtashim9@gmail.com'),
   NEXT_PUBLIC_LINKEDIN_URL: z
     .string()
     .url()
