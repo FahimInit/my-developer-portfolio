@@ -19,9 +19,9 @@ const jetbrainsMono = JetBrains_Mono({
 
 const siteUrl = env.NEXT_PUBLIC_SITE_URL.replace(/\/+$/, '');
 const siteTitle =
-  'Fahim | Fast, Mobile-Friendly Websites for Australian Trades Businesses';
+  'Md. Fahim Muhtashim | Full-Stack Developer (Next.js, React, Node.js)';
 const siteDescription =
-  'Fast, mobile-friendly websites built for Australian trades businesses — plumbers, electricians, builders, and local tradies. Quick mobile load times, local SEO fundamentals, and clear quote forms.';
+  'Full-stack software developer based in Bangladesh building web applications with Next.js, React, TypeScript, and Node.js.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

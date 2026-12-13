@@ -38,7 +38,7 @@ export const DEVELOPER_PROFILE: DeveloperProfile = {
   role: 'Full-Stack Web Developer',
   degree: 'BSc. in Computer Science & Engineering',
   university: 'AIUB',
-  bio: 'Full-stack Next.js, React, and Node.js developer partnering with small web agencies and growing businesses in the UK, US, Canada, and Australia.',
+  bio: 'Full-stack software developer based in Bangladesh building web applications with Next.js, React, TypeScript, and Node.js.',
   avatar: '/images/fahim-portrait.jpeg',
 };
 
@@ -47,24 +47,24 @@ export const DEVELOPER_PROFILE: DeveloperProfile = {
 export const PROJECTS: ProjectSpec[] = [
   {
     id: 'brightline-plumbing',
-    sku: 'SKU-05',
+    sku: 'Demo',
     aisleId: 'aisle-2',
     shelfLabel: 'Brightline Plumbing',
-    title: 'Brightline Plumbing — Brisbane Trade Site',
+    title: 'Brightline Plumbing — Demo Website',
     category: 'React UI',
-    tags: ['Cloudflare Pages', 'Mobile-First UI', 'Local SEO', 'Tap-to-Call', 'Quote Flow'],
+    tags: ['Cloudflare Pages', 'Responsive UI', 'Multi-Page Routing', 'Quote Flow'],
     shortDesc:
-      'Demo Australian plumbing website built for Brisbane homeowners on mobile — featuring tap-to-call CTAs, 6 service cards, 50+ suburb coverage, and an online quote flow.',
+      'Demo project with a fictional business and sample licence details, showcasing responsive layout, suburb area tabs, and a quote request flow.',
     problemSolved:
-      'Demonstrates how a fast, mobile-first trade website puts emergency phone numbers, QBCC licence trust cues, and a short quote form front and centre so urgent local searches turn into booked calls.',
+      'Built as a standalone demo project with a fictional business and sample licence details to demonstrate fast mobile-first UI and clean multi-page routing.',
     architecture:
-      'Lightweight static multi-page build deployed on Cloudflare Pages with zero heavy assets, sticky mobile quick-action bar, suburb zone tabs, and dedicated /services, /service-areas, /reviews, and /quote routes.',
+      'Lightweight static multi-page build deployed on Cloudflare Pages with sticky mobile quick-action bar, suburb zone tabs, and dedicated /services, /service-areas, /reviews, and /quote routes.',
     liveUrl: 'https://brightline-plumbing-brisbane.pages.dev/',
     previewImage: '/images/brightline-mobile.png',
   },
   {
     id: 'artist-portfolio',
-    sku: 'SKU-01',
+    sku: 'Project 01',
     aisleId: 'aisle-2',
     shelfLabel: 'Artist Monograph',
     title: '2D Illustration & Artist Portfolio',
@@ -78,10 +78,11 @@ export const PROJECTS: ProjectSpec[] = [
       'Next.js App Router with TypeScript, Tailwind CSS layout tokens, and hardware-accelerated Framer Motion transitions.',
     githubUrl: 'https://github.com/FahimInit/Artist_Portfolio',
     liveUrl: 'https://artist-portfolio-bice-gamma.vercel.app/',
+    previewImage: '/previews/artist-portfolio.png',
   },
   {
     id: 'learnsphere-lms',
-    sku: 'SKU-02',
+    sku: 'Project 02',
     aisleId: 'aisle-2',
     shelfLabel: 'LearnSphere LMS',
     title: 'LearnSphere LMS',
@@ -99,7 +100,7 @@ export const PROJECTS: ProjectSpec[] = [
   },
   {
     id: 'inventory-order-manager',
-    sku: 'SKU-03',
+    sku: 'Project 03',
     aisleId: 'aisle-1',
     shelfLabel: 'Inventory SaaS',
     title: 'Inventory & Order Management',
@@ -117,7 +118,7 @@ export const PROJECTS: ProjectSpec[] = [
   },
   {
     id: 'multi-tenant-saas',
-    sku: 'SKU-04',
+    sku: 'Project 04',
     aisleId: 'aisle-1',
     shelfLabel: 'MultiTenantSaaS',
     title: 'MultiTenantSaaS',

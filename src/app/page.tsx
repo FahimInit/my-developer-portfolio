@@ -1,9 +1,7 @@
 import { PortfolioShell } from '@/components/layout/PortfolioShell';
-import { BenefitsSection } from '@/features/portfolio/BenefitsSection';
 import { ContactSection } from '@/features/portfolio/ContactSection';
-import { FaqSection } from '@/features/portfolio/FaqSection';
+import { FreelanceStrip } from '@/features/portfolio/FreelanceStrip';
 import { HeroSection } from '@/features/portfolio/HeroSection';
-import { PricingSection } from '@/features/portfolio/PricingSection';
 import { ProcessAboutSection } from '@/features/portfolio/ProcessAboutSection';
 import { WorkSection } from '@/features/portfolio/WorkSection';
 import { env } from '@/lib/env';
@@ -13,14 +11,12 @@ export default function HomePage() {
     <>
       <HeroSection />
       <WorkSection />
-      <PricingSection />
       <ProcessAboutSection
         contactEmail={env.NEXT_PUBLIC_CONTACT_EMAIL}
         linkedinUrl={env.NEXT_PUBLIC_LINKEDIN_URL}
         githubUrl={env.NEXT_PUBLIC_GITHUB_URL}
       />
-      <BenefitsSection />
-      <FaqSection />
+      <FreelanceStrip agencyUrl={env.NEXT_PUBLIC_AGENCY_URL} />
       <ContactSection
         contactEmail={env.NEXT_PUBLIC_CONTACT_EMAIL}
         linkedinUrl={env.NEXT_PUBLIC_LINKEDIN_URL}

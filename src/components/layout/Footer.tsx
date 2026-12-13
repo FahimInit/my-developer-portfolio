@@ -10,11 +10,8 @@ interface FooterProps {
 }
 
 const FOOTER_LINKS = [
-  { href: '#work', label: 'Work' },
-  { href: '#services', label: 'Services' },
-  { href: '#process', label: 'Process' },
+  { href: '#work', label: 'Projects' },
   { href: '#about', label: 'About' },
-  { href: '#faq', label: 'FAQ' },
   { href: '#contact', label: 'Contact' },
 ];
 
@@ -67,7 +64,7 @@ export function Footer({ contactEmail, linkedinUrl, githubUrl }: FooterProps) {
           </a>
           <a
             href={`mailto:${contactEmail}?subject=${encodeURIComponent(
-              'Free website check'
+              'Hello from your portfolio'
             )}`}
             aria-label={`Email ${contactEmail}`}
             className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/[0.08] bg-[#0a0f1c] text-ink-muted transition-all duration-200 hover:-translate-y-0.5 hover:scale-110 hover:border-[#3b82f6]/50 hover:text-ink-primary hover:shadow-[0_0_16px_rgba(37,99,235,0.35)]"

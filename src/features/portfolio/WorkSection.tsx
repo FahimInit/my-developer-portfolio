@@ -3,10 +3,10 @@ import { ArrowUpRight, Check, Gauge, Github } from 'lucide-react';
 import { PROJECTS } from '@/data/portfolio-catalog';
 
 const DEMO_NOTES = [
-  'Tap-to-call buttons pinned in header, hero & sticky mobile bar',
-  'Dedicated quote flow & 6 service cards built for 4G mobile',
-  '50+ Brisbane suburbs across 5 metro zones for local search',
-  'QBCC licence, $20M public liability & fixed pricing upfront',
+  'Demo UI built for a fictional Brisbane plumbing business with sample licence details',
+  'Responsive mobile layout with tap-to-call CTA and sticky quick-action bar',
+  'Interactive 5-region Brisbane suburb coverage selector and service catalogue',
+  'Dedicated /services, /service-areas, /reviews, and /quote routes on Cloudflare Pages',
 ];
 
 const BRIGHTLINE_URL = 'https://brightline-plumbing-brisbane.pages.dev/';
@@ -34,12 +34,12 @@ export function WorkSection() {
             Recent Projects
           </h2>
           <p className="text-sm text-ink-muted sm:text-[0.95rem]">
-            A live Australian trades demo site paired with four production web applications built
+            Five live web projects — four full-stack applications and a responsive demo site built
             with Next.js, React, and TypeScript.
           </p>
         </div>
 
-        {/* Brightline Plumbing Compact Spotlight Card */}
+        {/* Brightline Plumbing Demo Project Spotlight Card */}
         <article
           id="demo"
           className="card-hover-lift group scroll-mt-28 overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0a0f1c]"
@@ -50,17 +50,18 @@ export function WorkSection() {
                 href={BRIGHTLINE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Open live Brightline Plumbing Brisbane mobile demo"
+                aria-label="Open live Brightline Plumbing demo website"
                 className="group block w-full max-w-[196px] rounded-[24px] border border-[#3b82f6]/35 bg-[#04060b] p-2 shadow-[0_20px_50px_rgba(0,0,0,0.6)] transition-colors hover:border-[#3b82f6]/70"
               >
                 <div className="mx-auto mb-2 h-1 w-8 rounded-full bg-white/15" />
                 <div className="relative aspect-[390/844] overflow-hidden rounded-[16px] border border-white/[0.08] bg-darker">
                   <Image
                     src="/images/brightline-mobile.png"
-                    alt="Brightline Plumbing Brisbane mobile homepage"
-                    fill
+                    alt="Brightline Plumbing demo project mobile preview"
+                    width={196}
+                    height={424}
                     sizes="196px"
-                    className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.04]"
+                    className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.04]"
                   />
                 </div>
               </a>
@@ -70,7 +71,7 @@ export function WorkSection() {
               <div>
                 <div className="mb-3 flex flex-wrap items-center gap-2">
                   <span className="inline-block rounded-full bg-[#3b82f6]/15 px-3 py-1 text-xs font-medium text-[#60a5fa]">
-                    Latest · Trade Demo
+                    Demo Project · Fictional Business
                   </span>
                   <span className="font-mono text-xs text-ink-muted">
                     brightline-plumbing-brisbane.pages.dev
@@ -78,11 +79,11 @@ export function WorkSection() {
                 </div>
 
                 <h3 className="text-xl font-bold text-ink-primary sm:text-2xl">
-                  Brightline Plumbing — Brisbane Trade Site
+                  Brightline Plumbing — Demo Website
                 </h3>
                 <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">
-                  Built for urgent homeowner calls on mobile — proving QBCC licensing, upfront
-                  fixed pricing, and Brisbane service coverage within seconds.
+                  Demo project with a fictional business and sample licence details, built to
+                  showcase mobile-first layout, service area tabs, and structured quote flows.
                 </p>
 
                 <ul className="mt-5 space-y-2 border-t border-white/[0.08] pt-5">
@@ -125,10 +126,7 @@ export function WorkSection() {
         {/* 2x2 Illuminated Stage Project Cards */}
         <div className="mt-7 grid grid-cols-1 gap-7 md:grid-cols-2">
           {otherProjects.map((project) => {
-            const fallbackShot = project.liveUrl
-              ? `https://s0.wp.com/mshots/v1/${encodeURIComponent(project.liveUrl)}?w=1200&h=750`
-              : null;
-            const imgSrc = project.previewImage ?? fallbackShot;
+            const imgSrc = project.previewImage;
             const hostname = getHostname(project.liveUrl);
 
             return (
@@ -156,11 +154,11 @@ export function WorkSection() {
                       {imgSrc && (
                         <Image
                           src={imgSrc}
-                          alt={`${project.title} live preview`}
-                          fill
+                          alt={`${project.title} preview`}
+                          width={560}
+                          height={350}
                           sizes="(max-width: 768px) 100vw, 520px"
-                          unoptimized={!project.previewImage}
-                          className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.04]"
+                          className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.04]"
                         />
                       )}
                     </div>

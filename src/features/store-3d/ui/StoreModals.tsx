@@ -47,10 +47,7 @@ function ProjectInspectBody({ projectId }: { projectId: string }) {
   const project = PROJECTS.find((p) => p.id === projectId);
   if (!project) return null;
 
-  const fallbackScreenshot = project.liveUrl
-    ? `https://s0.wp.com/mshots/v1/${encodeURIComponent(project.liveUrl)}?w=1200&h=750`
-    : null;
-  const imgSrc = project.previewImage ?? fallbackScreenshot;
+  const imgSrc = project.previewImage;
 
   return (
     <div className="space-y-5">
@@ -61,7 +58,6 @@ function ProjectInspectBody({ projectId }: { projectId: string }) {
             alt={`${project.title} preview`}
             fill
             sizes="(max-width: 768px) 100vw, 640px"
-            unoptimized={!project.previewImage}
             className="object-cover object-top"
           />
         </div>

@@ -5,10 +5,8 @@ import { Menu, X } from 'lucide-react';
 
 const NAV_LINKS = [
   { href: '#work', label: 'Projects' },
-  { href: '#services', label: 'Services' },
-  { href: '#process', label: 'Process' },
   { href: '#about', label: 'About' },
-  { href: '#faq', label: 'FAQ' },
+  { href: '#contact', label: 'Contact' },
 ];
 
 export function Navbar() {
@@ -31,7 +29,7 @@ export function Navbar() {
           <span className="hidden sm:inline">Fahim Muhtashim</span>
         </a>
 
-        <nav aria-label="Main" className="hidden items-center gap-6 md:flex">
+        <nav aria-label="Main" className="hidden items-center gap-7 md:flex">
           {NAV_LINKS.map((link) => (
             <a
               key={link.href}
@@ -46,10 +44,9 @@ export function Navbar() {
         <div className="flex shrink-0 items-center gap-2">
           <a
             href="#contact"
-            className="btn-blue-primary inline-flex items-center justify-center whitespace-nowrap rounded-full px-3.5 py-2 text-xs font-medium text-white sm:px-5 sm:text-sm"
+            className="btn-blue-primary inline-flex items-center justify-center whitespace-nowrap rounded-full px-4 py-2 text-xs font-medium text-white sm:px-5 sm:text-sm"
           >
-            <span className="sm:hidden">Free Check</span>
-            <span className="hidden sm:inline">Book a Call</span>
+            Contact
           </a>
 
           <button
@@ -77,13 +74,6 @@ export function Navbar() {
                 {link.label}
               </a>
             ))}
-            <a
-              href="#contact"
-              onClick={() => setOpen(false)}
-              className="rounded-xl px-3.5 py-2.5 text-sm font-medium text-[#60a5fa] transition hover:bg-white/5"
-            >
-              Contact
-            </a>
           </nav>
         </div>
       )}

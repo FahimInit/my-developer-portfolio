@@ -6,9 +6,9 @@ export const OG_IMAGE_SIZE = {
 };
 
 export const OG_IMAGE_ALT =
-  'Fahim — Fast, Mobile-Friendly Websites for Australian Trades Businesses';
+  'Md. Fahim Muhtashim — Full-Stack Developer (Next.js, React, Node.js)';
 
-const STACK_PILLS = ['Mobile-First', 'Fast Load Times', 'Local SEO', 'Next.js', 'Quote Forms'];
+const STACK_PILLS = ['Next.js', 'React', 'TypeScript', 'Node.js', 'PostgreSQL'];
 
 export function renderPortfolioOgImage(): ImageResponse {
   return new ImageResponse(
@@ -21,9 +21,9 @@ export function renderPortfolioOgImage(): ImageResponse {
           flexDirection: 'column',
           justifyContent: 'space-between',
           padding: '56px 64px',
-          backgroundColor: '#090A0F',
+          backgroundColor: '#04060b',
           backgroundImage:
-            'radial-gradient(circle at 85% 18%, rgba(0, 240, 255, 0.16), transparent 48%), radial-gradient(circle at 12% 88%, rgba(59, 130, 246, 0.16), transparent 45%)',
+            'radial-gradient(circle at 82% 20%, rgba(37, 99, 235, 0.28), transparent 48%), radial-gradient(circle at 14% 86%, rgba(59, 130, 246, 0.18), transparent 45%)',
           color: '#F8FAFC',
           fontFamily: 'sans-serif',
         }}
@@ -42,7 +42,7 @@ export function renderPortfolioOgImage(): ImageResponse {
                 width: '12px',
                 height: '12px',
                 borderRadius: '9999px',
-                backgroundColor: '#00F0FF',
+                backgroundColor: '#3B82F6',
               }}
             />
             <span
@@ -64,12 +64,12 @@ export function renderPortfolioOgImage(): ImageResponse {
               padding: '10px 18px',
               borderRadius: '9999px',
               border: '1px solid rgba(255, 255, 255, 0.12)',
-              backgroundColor: 'rgba(18, 21, 30, 0.9)',
+              backgroundColor: 'rgba(10, 15, 28, 0.9)',
               fontSize: '18px',
               color: '#94A3B8',
             }}
           >
-            Australian Trades Businesses
+            Software Engineering Portfolio
           </div>
         </div>
 
@@ -80,16 +80,16 @@ export function renderPortfolioOgImage(): ImageResponse {
               fontWeight: 600,
               letterSpacing: '0.12em',
               textTransform: 'uppercase',
-              color: '#00F0FF',
+              color: '#60A5FA',
             }}
           >
-            Fast, Mobile-Friendly Websites
+            Full-Stack Developer
           </span>
 
           <h1
             style={{
               margin: 0,
-              fontSize: '54px',
+              fontSize: '56px',
               fontWeight: 700,
               lineHeight: 1.15,
               letterSpacing: '-0.03em',
@@ -97,7 +97,7 @@ export function renderPortfolioOgImage(): ImageResponse {
               maxWidth: '980px',
             }}
           >
-            Fast, Mobile-Friendly Websites for Australian Trades Businesses
+            Md. Fahim Muhtashim
           </h1>
 
           <p
@@ -109,8 +109,7 @@ export function renderPortfolioOgImage(): ImageResponse {
               maxWidth: '900px',
             }}
           >
-            Built for plumbers, electricians, builders, and local tradies who want more calls
-            and fast, reliable pages on mobile.
+            Building reliable web applications with Next.js, React, TypeScript, and Node.js.
           </p>
         </div>
 
@@ -131,8 +130,8 @@ export function renderPortfolioOgImage(): ImageResponse {
                 style={{
                   padding: '8px 16px',
                   borderRadius: '10px',
-                  backgroundColor: '#12151E',
-                  border: '1px solid #1E293B',
+                  backgroundColor: '#0A0F1C',
+                  border: '1px solid rgba(59, 130, 246, 0.28)',
                   fontSize: '18px',
                   color: '#E2E8F0',
                 }}
@@ -142,7 +141,7 @@ export function renderPortfolioOgImage(): ImageResponse {
             ))}
           </div>
 
-          <span style={{ fontSize: '20px', color: '#00F0FF', fontWeight: 600 }}>
+          <span style={{ fontSize: '20px', color: '#60A5FA', fontWeight: 600 }}>
             fahim-portfolio-19.vercel.app
           </span>
         </div>

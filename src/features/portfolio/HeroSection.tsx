@@ -4,26 +4,26 @@ import { HeroTypingText } from '@/features/portfolio/HeroTypingText';
 
 const HERO_BADGES = [
   {
-    value: `${PROJECTS.length} Live Apps`,
-    label: 'In Production',
+    value: `${PROJECTS.length} Live Projects`,
+    label: 'Deployed Online',
     posClass: 'sm:left-0 sm:top-6',
     accent: false,
   },
   {
-    value: 'AUD $1,490',
-    label: 'Fixed Starting',
+    value: 'Full-Stack',
+    label: 'Next.js · Node · SQL',
     posClass: 'sm:right-0 sm:top-2',
     accent: true,
   },
   {
-    value: '1 Business Day',
-    label: 'Direct Support',
+    value: 'TypeScript',
+    label: 'Strict End-to-End',
     posClass: 'sm:bottom-8 sm:left-2',
     accent: false,
   },
   {
-    value: 'Mobile-First',
-    label: 'Fast 4G Speed',
+    value: 'BSc CSE',
+    label: 'AIUB · 2023–Present',
     posClass: 'sm:bottom-4 sm:right-2',
     accent: false,
   },
@@ -85,10 +85,11 @@ export function HeroSection() {
               <Image
                 src={DEVELOPER_PROFILE.avatar}
                 alt={DEVELOPER_PROFILE.name}
-                fill
+                width={320}
+                height={380}
                 priority
                 sizes="(max-width: 640px) 290px, 320px"
-                className="object-cover object-top brightness-[0.94] contrast-[1.06]"
+                className="h-full w-full object-cover object-top brightness-[0.94] contrast-[1.06]"
               />
             </div>
 

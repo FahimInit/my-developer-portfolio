@@ -100,14 +100,6 @@ function renderDemo(type: DemoType) {
   }
 }
 
-function getScreenshotSources(liveUrl: string): string[] {
-  const encoded = encodeURIComponent(liveUrl);
-  return [
-    `https://s0.wp.com/mshots/v1/${encoded}?w=1200&h=750`,
-    `https://api.microlink.io/?url=${encoded}&screenshot=true&meta=false&embed=screenshot.url`,
-  ];
-}
-
 function getHostname(url?: string): string | null {
   if (!url) return null;
   try {
@@ -126,14 +118,7 @@ function ProjectPreview({
 }) {
   const style = PREVIEW[project.id] ?? FALLBACK_PREVIEW;
   const Icon = style.icon;
-  const sources = [
-    ...(project.previewImage ? [project.previewImage] : []),
-    ...(project.liveUrl ? getScreenshotSources(project.liveUrl) : []),
-  ];
-  const [sourceIdx, setSourceIdx] = useState(0);
-  const [loaded, setLoaded] = useState(Boolean(project.previewImage));
-
-  const activeSrc = sources[sourceIdx];
+  const activeSrc = project.previewImage;
   const hostname = getHostname(project.liveUrl);
 
   return (
@@ -165,34 +150,17 @@ function ProjectPreview({
         {/* Live website homepage preview */}
         <div className="relative flex-1 overflow-hidden bg-canvas">
           {activeSrc ? (
-            <>
-              <Image
-                src={activeSrc}
-                alt={`${project.title} live homepage preview`}
-                fill
-                sizes={
-                  featured
-                    ? '(max-width: 768px) 100vw, 1100px'
-                    : '(max-width: 768px) 100vw, 540px'
-                }
-                unoptimized={!project.previewImage || sourceIdx > 0}
-                onLoad={() => setLoaded(true)}
-                onError={() => {
-                  setLoaded(false);
-                  setSourceIdx((prev) => prev + 1);
-                }}
-                className={cn(
-                  'object-cover object-top transition-all duration-500 group-hover:scale-[1.03]',
-                  loaded ? 'opacity-100' : 'opacity-0'
-                )}
-              />
-              {!loaded && (
-                <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-ink-muted">
-                  <Icon className={cn('h-7 w-7 opacity-80', style.iconColor)} />
-                  <span className="font-mono text-[11px]">Loading live preview…</span>
-                </div>
-              )}
-            </>
+            <Image
+              src={activeSrc}
+              alt={`${project.title} preview`}
+              fill
+              sizes={
+                featured
+                  ? '(max-width: 768px) 100vw, 1100px'
+                  : '(max-width: 768px) 100vw, 540px'
+              }
+              className="object-cover object-top transition-all duration-500 group-hover:scale-[1.03]"
+            />
           ) : (
             <div className="flex h-full flex-col items-center justify-center gap-2.5 p-4 text-center">
               <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/5">
