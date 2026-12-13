@@ -15,6 +15,32 @@ function sanitizeSiteUrl(raw?: string): string {
   }
 }
 
+function sanitizeFormspreeEndpoint(raw?: string): string | undefined {
+  const trimmed = raw?.trim();
+  if (!trimmed || trimmed.includes('your_form_id')) {
+    return undefined;
+  }
+
+  if (/^[a-zA-Z0-9]{6,24}$/.test(trimmed)) {
+    return `https://formspree.io/f/${trimmed}`;
+  }
+
+  try {
+    const parsed = new URL(trimmed);
+    if (
+      parsed.protocol === 'https:' &&
+      parsed.hostname === 'formspree.io' &&
+      parsed.pathname.startsWith('/f/') &&
+      parsed.pathname.length > 3
+    ) {
+      return `https://formspree.io${parsed.pathname}`;
+    }
+    return undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
   NEXT_PUBLIC_SITE_URL: z.string().url().default(PRODUCTION_SITE_URL),
@@ -34,6 +60,7 @@ const envSchema = z.object({
     .string()
     .min(1)
     .default('Available for white-label & client builds'),
+  FORMSPREE_ENDPOINT: z.string().url().optional(),
   RATE_LIMIT_RPM: z.coerce.number().int().min(5).max(120).default(15),
 });
 
@@ -48,6 +75,9 @@ const parsed = envSchema.safeParse({
   NEXT_PUBLIC_GITHUB_URL: process.env.NEXT_PUBLIC_GITHUB_URL || undefined,
   NEXT_PUBLIC_AVAILABILITY_STATUS:
     process.env.NEXT_PUBLIC_AVAILABILITY_STATUS || undefined,
+  FORMSPREE_ENDPOINT: sanitizeFormspreeEndpoint(
+    process.env.FORMSPREE_ENDPOINT ?? process.env.NEXT_PUBLIC_FORMSPREE_ENDPOINT
+  ),
   RATE_LIMIT_RPM: process.env.RATE_LIMIT_RPM || undefined,
 });
 

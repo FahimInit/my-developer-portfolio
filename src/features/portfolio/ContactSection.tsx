@@ -24,6 +24,7 @@ export function ContactSection({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [submittedSummary, setSubmittedSummary] = useState<string | null>(null);
+  const [delivered, setDelivered] = useState(false);
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -62,6 +63,7 @@ export function ContactSection({
 
       const data = (await response.json()) as {
         ok?: boolean;
+        delivered?: boolean;
         error?: string;
         summaryText?: string;
       };
@@ -71,6 +73,7 @@ export function ContactSection({
         return;
       }
 
+      setDelivered(Boolean(data.delivered));
       setSubmittedSummary(
         data.summaryText ??
           `Name: ${name}\nBusiness: ${business}\nContact: ${contact}\n\n${message}`
@@ -149,38 +152,63 @@ export function ContactSection({
             <div className="rounded-2xl border border-white/[0.1] bg-[#04060b]/85 p-6 backdrop-blur-md sm:p-7 lg:col-span-7">
               {submittedSummary ? (
                 <div className="space-y-4">
-                  <div className="flex items-center gap-2.5 text-[#60a5fa]">
+                  <div
+                    className={`flex items-center gap-2.5 ${
+                      delivered ? 'text-[#4ade80]' : 'text-[#60a5fa]'
+                    }`}
+                  >
                     <CheckCircle2 className="h-5 w-5" />
                     <h3 className="text-lg font-bold text-ink-primary">
-                      Details formatted cleanly
+                      {delivered ? 'Message sent' : 'Details ready to send'}
                     </h3>
                   </div>
                   <p className="text-sm text-ink-muted">
-                    Send your prepared message below in your email app (TODO: automated inbox
-                    forwarding pending).
+                    {delivered
+                      ? "Thanks — your details were sent straight to my inbox. I'll reply within 1 business day."
+                      : 'Click below to send your prepared message in your email app.'}
                   </p>
                   <pre className="overflow-x-auto whitespace-pre-wrap rounded-xl border border-white/[0.08] bg-[#0a0f1c] p-4 font-mono text-xs text-ink-primary">
                     {submittedSummary}
                   </pre>
                   <div className="flex flex-wrap gap-3">
-                    <a
-                      href={`mailto:${contactEmail}?subject=${encodeURIComponent(
-                        `Website check — ${business || name}`
-                      )}&body=${encodeURIComponent(submittedSummary)}`}
-                      className="btn-blue-primary inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-white"
-                    >
-                      <Mail className="h-4 w-4" />
-                      <span>Send in Email App</span>
-                    </a>
-                    <Button
-                      variant="secondary"
-                      onClick={() => {
-                        setSubmittedSummary(null);
-                        setMessage('');
-                      }}
-                    >
-                      Edit details
-                    </Button>
+                    {delivered ? (
+                      <Button
+                        variant="secondary"
+                        onClick={() => {
+                          setName('');
+                          setBusiness('');
+                          setContact('');
+                          setWebsiteUrl('');
+                          setMessage('');
+                          setSubmittedSummary(null);
+                          setDelivered(false);
+                        }}
+                      >
+                        Send another message
+                      </Button>
+                    ) : (
+                      <>
+                        <a
+                          href={`mailto:${contactEmail}?subject=${encodeURIComponent(
+                            `Website check — ${business || name}`
+                          )}&body=${encodeURIComponent(submittedSummary)}`}
+                          className="btn-blue-primary inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-white"
+                        >
+                          <Mail className="h-4 w-4" />
+                          <span>Send in Email App</span>
+                        </a>
+                        <Button
+                          variant="secondary"
+                          onClick={() => {
+                            setSubmittedSummary(null);
+                            setDelivered(false);
+                            setMessage('');
+                          }}
+                        >
+                          Edit details
+                        </Button>
+                      </>
+                    )}
                   </div>
                 </div>
               ) : (

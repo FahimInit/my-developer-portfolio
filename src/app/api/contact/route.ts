@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
+import { env } from '@/lib/env';
 import {
   checkRateLimit,
   getClientIdentifier,
@@ -80,7 +81,6 @@ export async function POST(request: Request) {
     message: sanitizeText(parsed.data.message, 800),
   };
 
-  // TODO: Connect transactional email delivery (e.g. Resend / Postmark) using server-side env vars.
   const summaryText = [
     `Enquiry #${clean.id}`,
     `Name: ${clean.name}`,
@@ -92,9 +92,66 @@ export async function POST(request: Request) {
     clean.message,
   ].join('\n');
 
+  if (env.FORMSPREE_ENDPOINT) {
+    const formspreePayload: Record<string, string> = {
+      enquiryId: clean.id,
+      name: clean.name,
+      business: clean.business,
+      contact: clean.contact,
+      websiteUrl: clean.websiteUrl,
+      message: clean.message,
+      _subject: `Website check — ${clean.business}`,
+    };
+
+    if (z.string().email().safeParse(clean.contact).success) {
+      formspreePayload._replyto = clean.contact;
+    }
+
+    try {
+      const forwardResponse = await fetch(env.FORMSPREE_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify(formspreePayload),
+        signal: AbortSignal.timeout(8000),
+      });
+
+      if (!forwardResponse.ok) {
+        return NextResponse.json(
+          {
+            error:
+              'Could not deliver your message right now. Please try again or email directly.',
+          },
+          { status: 502, headers: rateHeaders }
+        );
+      }
+
+      return NextResponse.json(
+        {
+          ok: true,
+          delivered: true,
+          id: clean.id,
+          summaryText,
+        },
+        { status: 200, headers: rateHeaders }
+      );
+    } catch {
+      return NextResponse.json(
+        {
+          error:
+            'Could not deliver your message right now. Please try again or email directly.',
+        },
+        { status: 502, headers: rateHeaders }
+      );
+    }
+  }
+
   return NextResponse.json(
     {
       ok: true,
+      delivered: false,
       id: clean.id,
       summaryText,
     },
