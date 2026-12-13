@@ -83,205 +83,207 @@ export function ContactSection({
   };
 
   return (
-    <section id="contact" className="scroll-mt-20 bg-canvas py-16 sm:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-          <div className="space-y-5 lg:col-span-5">
-            <p className="font-mono text-xs uppercase tracking-wider text-accent-primary">
-              Contact
-            </p>
-            <h2 className="text-2xl font-bold tracking-tight text-ink-primary sm:text-3xl">
-              Get a free 5-minute website check
-            </h2>
-            <p className="text-sm leading-relaxed text-ink-muted sm:text-base">
-              Send your current website or trade details. I reply within 1 business day with
-              straightforward notes and a fixed quote — zero pushy sales calls.
-            </p>
+    <section id="contact" className="scroll-mt-24 py-20 sm:py-24">
+      <div className="mx-auto max-w-[1120px] px-6">
+        <div className="cta-radial-box rounded-[24px] border border-[#3b82f6]/30 p-7 sm:p-12 lg:p-14">
+          <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
+            <div className="space-y-6 lg:col-span-5">
+              <h2 className="max-w-[560px] text-[clamp(1.8rem,4vw,2.75rem)] font-bold leading-[1.18] tracking-tight text-ink-primary">
+                Your website, built to <span className="text-[#3b82f6]">convert</span>.
+              </h2>
 
-            <a
-              href={`mailto:${contactEmail}?subject=${encodeURIComponent(
-                'Free website check'
-              )}`}
-              className="inline-flex items-center gap-2.5 rounded-lg border border-line-subtle bg-elevated px-4 py-3 text-sm font-medium text-ink-primary transition-colors hover:border-line-hover"
-            >
-              <Mail className="h-4 w-4 text-accent-primary" />
-              <span className="break-all">{contactEmail}</span>
-            </a>
+              <p className="max-w-[460px] text-sm leading-relaxed text-ink-muted sm:text-base">
+                Send your current site, trade, or app idea. I reply within 1 business day with
+                straightforward notes and a fixed quote — zero pushy sales calls.
+              </p>
 
-            <div className="flex items-center gap-2 text-xs text-ink-muted">
-              <Clock className="h-4 w-4 text-accent-primary" />
-              <span>Replies within 1 business day</span>
-            </div>
-
-            <div className="flex items-center gap-4 pt-2 text-xs text-ink-muted">
-              <a
-                href={linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 transition-colors hover:text-ink-primary"
-              >
-                <Linkedin className="h-4 w-4 text-accent-primary" />
-                <span>LinkedIn</span>
-              </a>
-              <a
-                href={githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 transition-colors hover:text-ink-primary"
-              >
-                <Github className="h-4 w-4 text-accent-primary" />
-                <span>GitHub</span>
-              </a>
-            </div>
-          </div>
-
-          <div className="rounded-xl border border-line-subtle bg-elevated p-6 sm:p-8 lg:col-span-7">
-            {submittedSummary ? (
-              <div className="space-y-4">
-                <div className="flex items-center gap-2.5 text-accent-primary">
-                  <CheckCircle2 className="h-5 w-5" />
-                  <h3 className="text-lg font-bold text-ink-primary">
-                    Details formatted cleanly
-                  </h3>
-                </div>
-                <p className="text-sm text-ink-muted">
-                  Send your prepared message below in your email app (TODO: automated inbox
-                  forwarding pending).
-                </p>
-                <pre className="overflow-x-auto whitespace-pre-wrap rounded-lg border border-line-subtle bg-darker p-4 font-mono text-xs text-ink-primary">
-                  {submittedSummary}
-                </pre>
-                <div className="flex flex-wrap gap-3">
-                  <a
-                    href={`mailto:${contactEmail}?subject=${encodeURIComponent(
-                      `Website check — ${business || name}`
-                    )}&body=${encodeURIComponent(submittedSummary)}`}
-                    className="inline-flex items-center gap-2 rounded-lg bg-accent-primary px-5 py-2.5 text-sm font-semibold text-darker transition-colors hover:bg-accent-secondary"
-                  >
-                    <Mail className="h-4 w-4" />
-                    Send in Email App
-                  </a>
-                  <Button
-                    variant="secondary"
-                    onClick={() => {
-                      setSubmittedSummary(null);
-                      setMessage('');
-                    }}
-                  >
-                    Edit details
-                  </Button>
-                </div>
+              <div className="flex flex-wrap gap-3">
+                <a
+                  href={`mailto:${contactEmail}?subject=${encodeURIComponent(
+                    'Free website check'
+                  )}`}
+                  className="btn-blue-primary inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium text-white"
+                >
+                  <Mail className="h-4 w-4" />
+                  <span>Book a Free Website Check</span>
+                </a>
               </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                  <div className="space-y-1.5">
-                    <label
-                      htmlFor="c-name"
-                      className="block text-xs font-medium text-ink-primary"
-                    >
-                      Your name
-                    </label>
-                    <input
-                      id="c-name"
-                      type="text"
-                      required
-                      maxLength={80}
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      placeholder="e.g. Mark Thompson"
-                      className="w-full rounded-lg border border-line-subtle bg-canvas px-3.5 py-2.5 text-sm text-ink-primary placeholder:text-white/35 focus:border-accent-primary focus:outline-none"
-                    />
+
+              <div className="flex items-center gap-2 text-xs text-ink-muted">
+                <Clock className="h-4 w-4 text-[#3b82f6]" />
+                <span>Direct email replies within 1 business day ({contactEmail})</span>
+              </div>
+
+              <div className="flex items-center gap-5 pt-1 text-xs text-ink-muted">
+                <a
+                  href={linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 transition-colors hover:text-ink-primary"
+                >
+                  <Linkedin className="h-4 w-4 text-[#3b82f6]" />
+                  <span>LinkedIn</span>
+                </a>
+                <a
+                  href={githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 transition-colors hover:text-ink-primary"
+                >
+                  <Github className="h-4 w-4 text-[#3b82f6]" />
+                  <span>GitHub</span>
+                </a>
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-line-subtle bg-[#05070c]/85 p-6 backdrop-blur-sm sm:p-7 lg:col-span-7">
+              {submittedSummary ? (
+                <div className="space-y-4">
+                  <div className="flex items-center gap-2.5 text-[#3b82f6]">
+                    <CheckCircle2 className="h-5 w-5" />
+                    <h3 className="text-lg font-bold text-ink-primary">
+                      Details formatted cleanly
+                    </h3>
                   </div>
-
-                  <div className="space-y-1.5">
-                    <label
-                      htmlFor="c-business"
-                      className="block text-xs font-medium text-ink-primary"
-                    >
-                      Business &amp; trade
-                    </label>
-                    <input
-                      id="c-business"
-                      type="text"
-                      required
-                      maxLength={120}
-                      value={business}
-                      onChange={(e) => setBusiness(e.target.value)}
-                      placeholder="e.g. Thompson Plumbing, Brisbane"
-                      className="w-full rounded-lg border border-line-subtle bg-canvas px-3.5 py-2.5 text-sm text-ink-primary placeholder:text-white/35 focus:border-accent-primary focus:outline-none"
-                    />
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <label
-                      htmlFor="c-reply"
-                      className="block text-xs font-medium text-ink-primary"
-                    >
-                      Email or mobile
-                    </label>
-                    <input
-                      id="c-reply"
-                      type="text"
-                      required
-                      maxLength={120}
-                      value={contact}
-                      onChange={(e) => setContact(e.target.value)}
-                      placeholder="Best email or phone"
-                      className="w-full rounded-lg border border-line-subtle bg-canvas px-3.5 py-2.5 text-sm text-ink-primary placeholder:text-white/35 focus:border-accent-primary focus:outline-none"
-                    />
-                  </div>
-
-                  <div className="space-y-1.5">
-                    <label
-                      htmlFor="c-url"
-                      className="block text-xs font-medium text-ink-primary"
-                    >
-                      Current website (optional)
-                    </label>
-                    <input
-                      id="c-url"
-                      type="text"
-                      maxLength={200}
-                      value={websiteUrl}
-                      onChange={(e) => setWebsiteUrl(e.target.value)}
-                      placeholder="e.g. thompsonplumbing.com.au"
-                      className="w-full rounded-lg border border-line-subtle bg-canvas px-3.5 py-2.5 text-sm text-ink-primary placeholder:text-white/35 focus:border-accent-primary focus:outline-none"
-                    />
-                  </div>
-                </div>
-
-                <div className="space-y-1.5">
-                  <label
-                    htmlFor="c-message"
-                    className="block text-xs font-medium text-ink-primary"
-                  >
-                    How can I help?
-                  </label>
-                  <textarea
-                    id="c-message"
-                    rows={4}
-                    required
-                    maxLength={800}
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    placeholder="New site, quote form upgrade, custom app, or speed fix..."
-                    className="w-full rounded-lg border border-line-subtle bg-canvas px-3.5 py-2.5 text-sm text-ink-primary placeholder:text-white/35 focus:border-accent-primary focus:outline-none"
-                  />
-                </div>
-
-                {error && (
-                  <p role="alert" className="text-sm font-medium text-rose-400">
-                    {error}
+                  <p className="text-sm text-ink-muted">
+                    Send your prepared message below in your email app (TODO: automated inbox
+                    forwarding pending).
                   </p>
-                )}
+                  <pre className="overflow-x-auto whitespace-pre-wrap rounded-xl border border-line-subtle bg-elevated p-4 font-mono text-xs text-ink-primary">
+                    {submittedSummary}
+                  </pre>
+                  <div className="flex flex-wrap gap-3">
+                    <a
+                      href={`mailto:${contactEmail}?subject=${encodeURIComponent(
+                        `Website check — ${business || name}`
+                      )}&body=${encodeURIComponent(submittedSummary)}`}
+                      className="btn-blue-primary inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-white"
+                    >
+                      <Mail className="h-4 w-4" />
+                      Send in Email App
+                    </a>
+                    <Button
+                      variant="secondary"
+                      onClick={() => {
+                        setSubmittedSummary(null);
+                        setMessage('');
+                      }}
+                    >
+                      Edit details
+                    </Button>
+                  </div>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} className="space-y-4">
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div className="space-y-1.5">
+                      <label
+                        htmlFor="c-name"
+                        className="block text-xs font-medium text-ink-primary"
+                      >
+                        Your name
+                      </label>
+                      <input
+                        id="c-name"
+                        type="text"
+                        required
+                        maxLength={80}
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        placeholder="e.g. Mark Thompson"
+                        className="w-full rounded-xl border border-line-subtle bg-elevated px-3.5 py-2.5 text-sm text-ink-primary placeholder:text-white/35 focus:border-[#3b82f6] focus:outline-none"
+                      />
+                    </div>
 
-                <Button type="submit" size="lg" isLoading={isSubmitting}>
-                  <Send className="h-4 w-4" />
-                  Send message
-                </Button>
-              </form>
-            )}
+                    <div className="space-y-1.5">
+                      <label
+                        htmlFor="c-business"
+                        className="block text-xs font-medium text-ink-primary"
+                      >
+                        Business &amp; trade
+                      </label>
+                      <input
+                        id="c-business"
+                        type="text"
+                        required
+                        maxLength={120}
+                        value={business}
+                        onChange={(e) => setBusiness(e.target.value)}
+                        placeholder="e.g. Thompson Plumbing, Brisbane"
+                        className="w-full rounded-xl border border-line-subtle bg-elevated px-3.5 py-2.5 text-sm text-ink-primary placeholder:text-white/35 focus:border-[#3b82f6] focus:outline-none"
+                      />
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label
+                        htmlFor="c-reply"
+                        className="block text-xs font-medium text-ink-primary"
+                      >
+                        Email or mobile
+                      </label>
+                      <input
+                        id="c-reply"
+                        type="text"
+                        required
+                        maxLength={120}
+                        value={contact}
+                        onChange={(e) => setContact(e.target.value)}
+                        placeholder="Best email or phone"
+                        className="w-full rounded-xl border border-line-subtle bg-elevated px-3.5 py-2.5 text-sm text-ink-primary placeholder:text-white/35 focus:border-[#3b82f6] focus:outline-none"
+                      />
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label
+                        htmlFor="c-url"
+                        className="block text-xs font-medium text-ink-primary"
+                      >
+                        Current website (optional)
+                      </label>
+                      <input
+                        id="c-url"
+                        type="text"
+                        maxLength={200}
+                        value={websiteUrl}
+                        onChange={(e) => setWebsiteUrl(e.target.value)}
+                        placeholder="e.g. thompsonplumbing.com.au"
+                        className="w-full rounded-xl border border-line-subtle bg-elevated px-3.5 py-2.5 text-sm text-ink-primary placeholder:text-white/35 focus:border-[#3b82f6] focus:outline-none"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label
+                      htmlFor="c-message"
+                      className="block text-xs font-medium text-ink-primary"
+                    >
+                      How can I help?
+                    </label>
+                    <textarea
+                      id="c-message"
+                      rows={4}
+                      required
+                      maxLength={800}
+                      value={message}
+                      onChange={(e) => setMessage(e.target.value)}
+                      placeholder="New site, quote form upgrade, custom app, or speed fix..."
+                      className="w-full rounded-xl border border-line-subtle bg-elevated px-3.5 py-2.5 text-sm text-ink-primary placeholder:text-white/35 focus:border-[#3b82f6] focus:outline-none"
+                    />
+                  </div>
+
+                  {error && (
+                    <p role="alert" className="text-sm font-medium text-rose-400">
+                      {error}
+                    </p>
+                  )}
+
+                  <Button type="submit" size="lg" isLoading={isSubmitting}>
+                    <Send className="h-4 w-4" />
+                    Send message
+                  </Button>
+                </form>
+              )}
+            </div>
           </div>
         </div>
       </div>

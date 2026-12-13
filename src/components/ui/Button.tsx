@@ -12,20 +12,19 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variantClasses: Record<ButtonVariant, string> = {
-  primary:
-    'bg-accent-primary text-darker font-semibold hover:bg-accent-secondary border border-transparent',
+  primary: 'btn-blue-primary text-white font-medium border border-transparent',
   secondary:
-    'bg-elevated text-ink-primary font-medium border border-line-subtle hover:border-white/25',
+    'btn-glass-secondary font-medium',
   outline:
-    'bg-transparent text-ink-primary font-medium border border-line-subtle hover:border-accent-primary',
+    'bg-transparent text-ink-primary font-medium border border-line-subtle hover:border-[#3b82f6]/50',
   ghost:
     'bg-transparent text-ink-muted hover:text-ink-primary hover:bg-white/5 border border-transparent',
 };
 
 const sizeClasses: Record<ButtonSize, string> = {
-  sm: 'px-3.5 py-2 text-xs rounded-lg gap-1.5',
-  md: 'px-4 py-2.5 text-sm rounded-lg gap-2',
-  lg: 'px-5 py-3 text-sm rounded-lg gap-2',
+  sm: 'px-4 py-2 text-xs rounded-full gap-1.5',
+  md: 'px-5 py-2.5 text-sm rounded-full gap-2',
+  lg: 'px-6 py-3 text-sm rounded-full gap-2',
 };
 
 export function Button({

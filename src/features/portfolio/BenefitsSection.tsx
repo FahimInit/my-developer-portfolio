@@ -1,94 +1,61 @@
-import {
-  FileCheck2,
-  MapPin,
-  PhoneCall,
-  ShieldCheck,
-  Smartphone,
-  Wrench,
-} from 'lucide-react';
-
-const BENEFITS = [
+const DIRECT_BENEFITS = [
   {
     code: '01',
-    title: 'Tap-to-call & mobile quotes',
+    title: 'Built for Mobile Callers',
+    subtitle: 'Tap-to-call & 4G speed',
     description:
-      'Phone buttons and short quote forms placed where local customers look first.',
-    icon: PhoneCall,
+      'Phone buttons, short quote forms, and clean local suburb pages placed right where mobile customers look first — without heavy template bloat.',
   },
   {
     code: '02',
-    title: 'Fast load times on 4G',
+    title: 'Fixed Quotes & Ownership',
+    subtitle: 'AUD pricing upfront',
     description:
-      'Clean pages engineered without template bloat so mobile visitors do not bounce.',
-    icon: Smartphone,
+      'You know the fixed project price before work begins, and your business owns its domain name, hosting setup, and source code 100%.',
   },
   {
     code: '03',
-    title: 'Local Google structure',
+    title: 'Direct Developer Support',
+    subtitle: '1 business day replies',
     description:
-      'Dedicated headings for each service and suburb so local search intent matches.',
-    icon: MapPin,
-  },
-  {
-    code: '04',
-    title: 'Real licences & trust upfront',
-    description:
-      'Room for your team photos, trade licence number, insurance, and customer reviews.',
-    icon: ShieldCheck,
-  },
-  {
-    code: '05',
-    title: 'Fixed quotes, full ownership',
-    description:
-      'You know the total price before work starts, and you own your domain and code 100%.',
-    icon: FileCheck2,
-  },
-  {
-    code: '06',
-    title: 'Sorted while you are on the tools',
-    description:
-      'Send your services, suburbs, and photos by email — no jargon or long meetings.',
-    icon: Wrench,
+      'Work directly with the engineer writing the code — no agency markups, no ticket queues, and straightforward answers even if quick fixes beat a rebuild.',
   },
 ];
 
 export function BenefitsSection() {
   return (
-    <section id="benefits" className="border-b border-line-subtle bg-canvas py-16 sm:py-24">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <p className="font-mono text-xs uppercase tracking-wider text-accent-primary">
-              What You Get
-            </p>
-            <h2 className="mt-2.5 text-2xl font-bold tracking-tight text-ink-primary sm:text-3xl">
-              Built for phone callers, engineered without bloat
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
-              Everything a trade website needs to bring in local enquiries — zero agency
-              padding.
-            </p>
-          </div>
+    <section id="benefits" className="scroll-mt-24 py-20 sm:py-24">
+      <div className="mx-auto max-w-[1120px] px-6">
+        <div className="mx-auto mb-14 max-w-[600px] text-center">
+          <h2 className="mb-3 text-3xl font-bold tracking-[-0.02em] text-ink-primary sm:text-[2.25rem]">
+            Why Work Directly With Me
+          </h2>
+          <p className="text-sm text-ink-muted sm:text-[0.95rem]">
+            Practical engineering focused on phone enquiries, clean code, and predictable pricing.
+          </p>
+        </div>
 
-          <div className="grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-line-subtle bg-line-subtle sm:grid-cols-2 lg:col-span-8">
-            {BENEFITS.map((item) => {
-              const Icon = item.icon;
-              return (
-                <div key={item.code} className="bg-canvas p-6">
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs text-accent-primary">{item.code}</span>
-                    <Icon className="h-4 w-4 text-ink-muted" />
-                  </div>
-                  <h3 className="mt-4 text-base font-semibold text-ink-primary">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-ink-muted">
-                    {item.description}
-                  </p>
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+          {DIRECT_BENEFITS.map((item) => (
+            <div
+              key={item.code}
+              className="flex flex-col justify-between gap-5 rounded-2xl border border-line-subtle bg-elevated p-6"
+            >
+              <p className="text-sm leading-relaxed text-ink-muted">{item.description}</p>
+
+              <div className="flex items-center gap-3">
+                <div className="flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-full bg-accent-primary text-xs font-bold text-white">
+                  {item.code}
                 </div>
-              );
-            })}
-          </div>
+                <div>
+                  <strong className="block text-sm font-semibold text-ink-primary">
+                    {item.title}
+                  </strong>
+                  <span className="text-xs text-ink-muted">{item.subtitle}</span>
+                </div>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>

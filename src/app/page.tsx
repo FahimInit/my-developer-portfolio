@@ -13,9 +13,9 @@ export default function HomePage() {
     <>
       <HeroSection />
       <WorkSection />
-      <BenefitsSection />
       <PricingSection />
       <ProcessAboutSection />
+      <BenefitsSection />
       <FaqSection />
       <ContactSection
         contactEmail={env.NEXT_PUBLIC_CONTACT_EMAIL}

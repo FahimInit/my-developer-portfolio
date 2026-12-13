@@ -1,18 +1,12 @@
 import Image from 'next/image';
-import {
-  ArrowUpRight,
-  Check,
-  ExternalLink,
-  Gauge,
-  Github,
-} from 'lucide-react';
+import { ArrowUpRight, Check, Gauge, Github } from 'lucide-react';
 import { PROJECTS } from '@/data/portfolio-catalog';
 
 const DEMO_NOTES = [
-  'Tap-to-call buttons pinned in the header, hero & sticky mobile bar for urgent calls',
-  'Dedicated quote request flow & 6 clear service cards built for thumbs on 4G',
-  '50+ Brisbane suburbs across 5 metro zones structured for local Google searches',
-  'QBCC licence, $20M public liability & upfront fixed-pricing cues above the fold',
+  'Tap-to-call buttons pinned in header, hero & sticky mobile bar',
+  'Dedicated quote flow & 6 service cards built for 4G mobile',
+  '50+ Brisbane suburbs across 5 metro zones for local search',
+  'QBCC licence, $20M public liability & fixed pricing upfront',
 ];
 
 const BRIGHTLINE_URL = 'https://brightline-plumbing-brisbane.pages.dev/';
@@ -33,137 +27,103 @@ export function WorkSection() {
   const otherProjects = PROJECTS.filter((p) => p.id !== 'brightline-plumbing');
 
   return (
-    <section
-      id="work"
-      className="scroll-mt-20 border-b border-line-subtle bg-darker py-16 sm:py-24"
-    >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl">
-          <p className="font-mono text-xs uppercase tracking-wider text-accent-primary">
-            Selected Work
-          </p>
-          <h2 className="mt-2.5 text-2xl font-bold tracking-tight text-ink-primary sm:text-3xl">
-            Demo tradie site &amp; shipped web applications
+    <section id="work" className="scroll-mt-24 py-20 sm:py-24">
+      <div className="mx-auto max-w-[1120px] px-6">
+        <div className="mx-auto mb-14 max-w-[600px] text-center">
+          <h2 className="mb-3 text-3xl font-bold tracking-[-0.02em] text-ink-primary sm:text-[2.25rem]">
+            Featured Projects
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
-            How a local Australian trades website is structured alongside four live software
-            products already running in production.
+          <p className="text-sm text-ink-muted sm:text-[0.95rem]">
+            A live Australian trades demo site alongside four production web applications built with
+            Next.js, React, and TypeScript.
           </p>
         </div>
 
-        {/* Brightline Plumbing Tradie Concept Showcase */}
-        <div
+        {/* Brightline Plumbing Featured Spotlight Card */}
+        <article
           id="demo"
-          className="mt-10 scroll-mt-24 rounded-2xl border border-line-subtle bg-canvas p-6 sm:p-8"
+          className="scroll-mt-28 overflow-hidden rounded-2xl border border-line-subtle bg-elevated transition-all duration-200 hover:-translate-y-1 hover:border-line-hover"
         >
-          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-            <div className="flex justify-center lg:col-span-5">
+          <div className="grid grid-cols-1 lg:grid-cols-12">
+            <div className="project-thumb-glow flex items-center justify-center border-b border-line-subtle p-6 sm:p-8 lg:col-span-5 lg:border-b-0 lg:border-r">
               <a
                 href={BRIGHTLINE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Open live Brightline Plumbing Brisbane mobile demo"
-                className="group/phone block w-full max-w-[248px] rounded-[28px] border border-line-subtle bg-elevated p-3 transition-colors hover:border-[#c9f31d]/45"
+                className="group block w-full max-w-[204px] rounded-[26px] border border-[#3b82f6]/30 bg-[#05070c]/90 p-2.5 shadow-2xl transition-colors hover:border-[#3b82f6]/60"
               >
-                <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-white/15" />
-                <div className="relative aspect-[390/844] overflow-hidden rounded-2xl border border-line-subtle bg-darker">
+                <div className="mx-auto mb-2.5 h-1 w-9 rounded-full bg-white/15" />
+                <div className="relative aspect-[390/844] overflow-hidden rounded-[18px] border border-line-subtle bg-darker">
                   <Image
                     src="/images/brightline-mobile.png"
                     alt="Brightline Plumbing Brisbane mobile homepage"
                     fill
-                    sizes="240px"
-                    className="object-cover object-top transition-transform duration-300 group-hover/phone:scale-[1.02]"
+                    sizes="200px"
+                    className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
                   />
                 </div>
               </a>
             </div>
 
-            <div className="space-y-6 lg:col-span-7">
+            <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-7">
               <div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-mono text-xs uppercase tracking-wider text-accent-primary">
-                    Demo Case Study · Brisbane Plumbing
+                <div className="mb-3 flex flex-wrap items-center gap-2">
+                  <span className="inline-block rounded-full bg-[#3b82f6]/15 px-3 py-1 text-xs font-medium text-[#3b82f6]">
+                    Latest · Trade Demo
                   </span>
-                  <span className="rounded bg-accent-primary px-2 py-0.5 font-mono text-[11px] font-semibold text-darker">
-                    Latest
+                  <span className="font-mono text-xs text-ink-muted">
+                    brightline-plumbing-brisbane.pages.dev
                   </span>
                 </div>
-                <h3 className="mt-2 text-xl font-bold text-ink-primary sm:text-2xl">
-                  Brightline Plumbing — Designed for urgent local calls
+
+                <h3 className="text-xl font-bold text-ink-primary sm:text-2xl">
+                  Brightline Plumbing — Brisbane Trade Site
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-muted sm:text-base">
-                  When a homeowner searches for a plumber on mobile, they call the first clean
-                  site that loads quickly, proves they are licensed, and puts the phone button
-                  front and centre.
+                <p className="mt-2.5 text-sm leading-relaxed text-ink-muted sm:text-[0.95rem]">
+                  Designed for urgent homeowner calls on mobile — proving QBCC licensing, upfront
+                  fixed pricing, and Brisbane service coverage within seconds.
                 </p>
-                <div className="mt-4">
-                  <a
-                    href={BRIGHTLINE_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-lg bg-accent-primary px-4 py-2 text-xs font-semibold text-darker transition-colors hover:bg-accent-secondary"
-                  >
-                    <span>Open Live Demo</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
-                </div>
+
+                <ul className="mt-5 space-y-2.5 border-t border-line-subtle pt-5">
+                  {DEMO_NOTES.map((note) => (
+                    <li
+                      key={note}
+                      className="flex items-start gap-2.5 text-sm text-ink-primary"
+                    >
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#3b82f6]" />
+                      <span>{note}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
-              <ul className="space-y-2.5 border-t border-line-subtle pt-5">
-                {DEMO_NOTES.map((note) => (
-                  <li
-                    key={note}
-                    className="flex items-start gap-2.5 text-sm text-ink-primary"
-                  >
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-accent-primary" />
-                    <span>{note}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="grid grid-cols-1 gap-3 border-t border-line-subtle pt-5 sm:grid-cols-2">
-                <a
-                  href={BRIGHTLINE_PAGESPEED_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group/card rounded-lg border border-line-subtle bg-elevated p-3.5 transition-colors hover:border-line-hover"
-                >
-                  <div className="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wide text-accent-primary">
-                    <span className="flex items-center gap-2">
-                      <Gauge className="h-3.5 w-3.5" />
-                      Mobile Speed Audit
-                    </span>
-                    <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover/card:translate-x-0.5 group-hover/card:-translate-y-0.5" />
-                  </div>
-                  <p className="mt-1.5 text-xs text-ink-primary">
-                    Run live Google PageSpeed Mobile check
-                  </p>
-                </a>
-
+              <div className="mt-7 flex flex-wrap gap-3 border-t border-line-subtle pt-5">
                 <a
                   href={BRIGHTLINE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group/card rounded-lg border border-line-subtle bg-elevated p-3.5 transition-colors hover:border-line-hover"
+                  className="btn-blue-primary inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-xs font-medium text-white sm:text-sm"
                 >
-                  <div className="flex items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wide text-accent-primary">
-                    <span className="flex items-center gap-2">
-                      <ExternalLink className="h-3.5 w-3.5" />
-                      Live Demo URL
-                    </span>
-                    <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover/card:translate-x-0.5 group-hover/card:-translate-y-0.5" />
-                  </div>
-                  <p className="mt-1.5 truncate font-mono text-xs text-ink-primary">
-                    brightline-plumbing-brisbane.pages.dev
-                  </p>
+                  <span>Open Live Demo</span>
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+                <a
+                  href={BRIGHTLINE_PAGESPEED_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-glass-secondary inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-xs font-medium text-ink-primary sm:text-sm"
+                >
+                  <Gauge className="h-4 w-4 text-[#3b82f6]" />
+                  <span>PageSpeed Mobile Check</span>
                 </a>
               </div>
             </div>
           </div>
-        </div>
+        </article>
 
-        {/* 4 Other Shipped Portfolio Projects */}
-        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
+        {/* 2x2 Shipped Portfolio Projects Grid */}
+        <div className="mt-7 grid grid-cols-1 gap-7 md:grid-cols-2">
           {otherProjects.map((project) => {
             const fallbackShot = project.liveUrl
               ? `https://s0.wp.com/mshots/v1/${encodeURIComponent(project.liveUrl)}?w=1200&h=750`
@@ -174,27 +134,25 @@ export function WorkSection() {
             return (
               <article
                 key={project.id}
-                className="group flex flex-col overflow-hidden rounded-xl border border-line-subtle bg-canvas transition-colors hover:border-line-hover"
+                className="group flex flex-col overflow-hidden rounded-2xl border border-line-subtle bg-elevated transition-all duration-200 hover:-translate-y-1 hover:border-line-hover"
               >
-                <div className="border-b border-line-subtle bg-elevated p-2">
-                  <div className="relative h-48 w-full overflow-hidden rounded-lg border border-line-subtle bg-darker sm:h-52">
+                <div className="project-thumb-glow h-60 border-b border-line-subtle p-5">
+                  <div className="relative h-full w-full overflow-hidden rounded-[10px] border border-[#3b82f6]/25 bg-[#05070c]">
                     {imgSrc && (
                       <Image
                         src={imgSrc}
                         alt={`${project.title} live preview`}
                         fill
-                        sizes="(max-width: 768px) 100vw, 540px"
+                        sizes="(max-width: 768px) 100vw, 520px"
                         unoptimized={!project.previewImage}
-                        className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+                        className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
                       />
                     )}
-                    <div className="absolute left-2.5 top-2.5 flex items-center gap-1.5">
-                      <span className="rounded border border-white/20 bg-darker px-2 py-0.5 font-mono text-[11px] font-medium text-ink-primary shadow-sm">
-                        {project.sku}
-                      </span>
-                    </div>
+                    <span className="absolute left-2.5 top-2.5 rounded-full border border-white/15 bg-[#05070c]/90 px-2.5 py-0.5 font-mono text-[11px] font-medium text-ink-primary">
+                      {project.sku}
+                    </span>
                     {hostname && (
-                      <span className="absolute bottom-2.5 right-2.5 rounded border border-white/20 bg-darker px-2 py-0.5 font-mono text-[11px] text-ink-primary shadow-sm">
+                      <span className="absolute bottom-2.5 right-2.5 rounded-full border border-white/15 bg-[#05070c]/90 px-2.5 py-0.5 font-mono text-[11px] text-ink-muted">
                         {hostname}
                       </span>
                     )}
@@ -202,19 +160,23 @@ export function WorkSection() {
                 </div>
 
                 <div className="flex flex-1 flex-col p-6">
-                  <p className="font-mono text-xs text-ink-muted">{project.category}</p>
-                  <h3 className="mt-1.5 text-lg font-bold text-ink-primary">
-                    {project.title}
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-ink-muted">
-                    {project.shortDesc}
-                  </p>
+                  <div>
+                    <span className="mb-3 inline-block rounded-full bg-[#3b82f6]/15 px-2.5 py-1 text-xs font-medium text-[#3b82f6]">
+                      {project.category}
+                    </span>
+                    <h3 className="mb-2 text-xl font-semibold text-ink-primary">
+                      {project.title}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-ink-muted">
+                      {project.shortDesc}
+                    </p>
+                  </div>
 
                   <div className="mt-4 flex flex-wrap gap-1.5">
                     {project.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded border border-line-subtle bg-elevated px-2 py-0.5 font-mono text-[11px] text-ink-muted"
+                        className="rounded-lg border border-line-subtle bg-surfaceLight px-2.5 py-0.5 font-mono text-[11px] text-ink-muted"
                       >
                         {tag}
                       </span>
@@ -227,10 +189,10 @@ export function WorkSection() {
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink-primary transition-colors hover:text-accent-primary"
+                        className="inline-flex items-center gap-1.5 text-sm font-medium text-[#3b82f6] transition-colors hover:text-ink-primary"
                       >
                         <span>Live Demo</span>
-                        <ArrowUpRight className="h-4 w-4 text-accent-primary" />
+                        <ArrowUpRight className="h-4 w-4" />
                       </a>
                     ) : (
                       <span />
