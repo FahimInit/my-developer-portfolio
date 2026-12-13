@@ -23,11 +23,10 @@ const envSchema = z.object({
     .string()
     .email()
     .default('your.email@example.com'),
-  // TODO: Replace default with your real LinkedIn URL or set NEXT_PUBLIC_LINKEDIN_URL in Vercel.
   NEXT_PUBLIC_LINKEDIN_URL: z
     .string()
     .url()
-    .default('https://www.linkedin.com/in/your-profile'),
+    .default('https://www.linkedin.com/in/md-fahim-muhtashim-427684285'),
   NEXT_PUBLIC_GITHUB_URL: z
     .string()
     .url()
