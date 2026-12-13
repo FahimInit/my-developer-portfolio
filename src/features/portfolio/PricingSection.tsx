@@ -220,12 +220,14 @@ export function PricingSection() {
             return (
               <div
                 key={plan.name}
-                className={`service-card-bg flex flex-col rounded-2xl border p-6 sm:p-7 ${
+                className={`card-hover-lift group service-card-bg flex flex-col rounded-2xl border p-6 sm:p-7 ${
                   plan.featured ? 'border-[#3b82f6]/45' : 'border-white/[0.08]'
                 }`}
               >
                 <div className="mb-6 flex h-[126px] items-center justify-center rounded-xl border border-[#3b82f6]/20 bg-[#040814]/80">
-                  <Wireframe />
+                  <div className="transition-transform duration-300 group-hover:scale-[1.06]">
+                    <Wireframe />
+                  </div>
                 </div>
 
                 <div className="flex items-start justify-between gap-2">
@@ -271,9 +273,12 @@ export function PricingSection() {
           })}
         </div>
 
-        <div className="mt-10 grid grid-cols-2 divide-white/[0.06] rounded-2xl border border-white/[0.08] bg-[#0a0f1c] px-4 py-8 text-center md:grid-cols-4 md:divide-x">
+        <div className="mt-10 grid grid-cols-2 divide-white/[0.06] overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0a0f1c] text-center md:grid-cols-4 md:divide-x">
           {STATS.map((stat) => (
-            <div key={stat.label} className="px-4 py-2">
+            <div
+              key={stat.label}
+              className="px-4 py-8 transition-colors duration-200 hover:bg-white/[0.03]"
+            >
               <strong className="mb-1 block text-2xl font-bold tracking-tight text-white sm:text-[2.1rem]">
                 {stat.value}
               </strong>

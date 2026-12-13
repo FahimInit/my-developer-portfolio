@@ -39,7 +39,7 @@ export function FaqSection() {
             <details
               key={item.q}
               open={idx === 0}
-              className="rounded-xl border border-white/[0.08] bg-[#0a1224] px-6 py-[18px] transition-colors"
+              className="rounded-xl border border-white/[0.08] bg-[#0a1224] px-6 py-[18px] transition-all duration-200 hover:scale-[1.008] hover:border-[#3b82f6]/35 hover:bg-[#0d1830]"
             >
               <summary className="flex cursor-pointer items-center justify-between text-sm font-medium text-ink-primary sm:text-[0.98rem]">
                 <span>{item.q}</span>

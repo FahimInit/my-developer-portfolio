@@ -69,7 +69,7 @@ export function BenefitsSection() {
           {TOP_ROW_HIGHLIGHTS.map((item) => (
             <div
               key={item.code}
-              className={`flex flex-col justify-between gap-6 rounded-2xl border p-6 ${item.spanClass} ${
+              className={`card-hover-lift group flex flex-col justify-between gap-6 rounded-2xl border p-6 ${item.spanClass} ${
                 item.featured
                   ? 'highlight-center-glow border-[#3b82f6]/35'
                   : 'border-white/[0.08] bg-[#0a0f1c]'
@@ -78,7 +78,7 @@ export function BenefitsSection() {
               <p className="text-sm leading-relaxed text-ink-muted">{item.description}</p>
 
               <div className="flex items-center gap-3">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#3b82f6]/40 bg-[#172554] text-xs font-bold text-[#60a5fa]">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#3b82f6]/40 bg-[#172554] text-xs font-bold text-[#60a5fa] transition-all duration-200 group-hover:scale-105 group-hover:border-[#3b82f6]/70">
                   {item.code}
                 </div>
                 <div>
@@ -96,12 +96,12 @@ export function BenefitsSection() {
           {BOTTOM_ROW_HIGHLIGHTS.map((item) => (
             <div
               key={item.code}
-              className="flex flex-col justify-between gap-6 rounded-2xl border border-white/[0.08] bg-[#0a0f1c] p-6"
+              className="card-hover-lift group flex flex-col justify-between gap-6 rounded-2xl border border-white/[0.08] bg-[#0a0f1c] p-6"
             >
               <p className="text-sm leading-relaxed text-ink-muted">{item.description}</p>
 
               <div className="flex items-center gap-3">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/[0.1] bg-[#10182b] text-xs font-bold text-[#60a5fa]">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/[0.1] bg-[#10182b] text-xs font-bold text-[#60a5fa] transition-all duration-200 group-hover:scale-105 group-hover:border-[#3b82f6]/70">
                   {item.code}
                 </div>
                 <div>

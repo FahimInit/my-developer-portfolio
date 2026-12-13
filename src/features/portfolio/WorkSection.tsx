@@ -42,7 +42,7 @@ export function WorkSection() {
         {/* Brightline Plumbing Compact Spotlight Card */}
         <article
           id="demo"
-          className="scroll-mt-28 overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0a0f1c] transition-all duration-200 hover:-translate-y-1 hover:border-[#3b82f6]/40"
+          className="card-hover-lift group scroll-mt-28 overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0a0f1c]"
         >
           <div className="grid grid-cols-1 lg:grid-cols-12">
             <div className="project-stage-glow flex items-center justify-center border-b border-white/[0.08] p-6 sm:p-7 lg:col-span-5 lg:border-b-0 lg:border-r">
@@ -60,7 +60,7 @@ export function WorkSection() {
                     alt="Brightline Plumbing Brisbane mobile homepage"
                     fill
                     sizes="196px"
-                    className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+                    className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.04]"
                   />
                 </div>
               </a>
@@ -103,10 +103,10 @@ export function WorkSection() {
                   href={BRIGHTLINE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-blue-primary inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-xs font-medium text-white sm:text-sm"
+                  className="btn-blue-primary group/link inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-xs font-medium text-white sm:text-sm"
                 >
                   <span>Open Live Demo</span>
-                  <ArrowUpRight className="h-4 w-4" />
+                  <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" />
                 </a>
                 <a
                   href={BRIGHTLINE_PAGESPEED_URL}
@@ -134,7 +134,7 @@ export function WorkSection() {
             return (
               <article
                 key={project.id}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0a0f1c] transition-all duration-200 hover:-translate-y-1 hover:border-[#3b82f6]/40"
+                className="card-hover-lift group flex flex-col overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0a0f1c]"
               >
                 <div className="project-stage-glow h-60 border-b border-white/[0.08] px-5 pt-5">
                   <div className="relative h-full w-full overflow-hidden rounded-t-xl border border-b-0 border-[#3b82f6]/30 bg-[#04060b] shadow-[0_0_30px_rgba(37,99,235,0.18)]">
@@ -160,7 +160,7 @@ export function WorkSection() {
                           fill
                           sizes="(max-width: 768px) 100vw, 520px"
                           unoptimized={!project.previewImage}
-                          className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
+                          className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.04]"
                         />
                       )}
                     </div>
@@ -186,10 +186,10 @@ export function WorkSection() {
                         href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-sm font-medium text-[#60a5fa] transition-colors hover:text-white"
+                        className="group/link inline-flex items-center gap-1.5 text-sm font-medium text-[#60a5fa] transition-colors hover:text-white"
                       >
                         <span>Live Demo</span>
-                        <ArrowUpRight className="h-4 w-4" />
+                        <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" />
                       </a>
                     ) : (
                       <span />

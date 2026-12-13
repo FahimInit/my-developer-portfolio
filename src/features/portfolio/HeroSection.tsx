@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { DEVELOPER_PROFILE, PROJECTS } from '@/data/portfolio-catalog';
+import { HeroTypingText } from '@/features/portfolio/HeroTypingText';
 
 const HERO_BADGES = [
   {
@@ -50,9 +51,7 @@ export function HeroSection() {
           <div>
             <h1 className="text-[clamp(2.15rem,4.5vw,3.35rem)] font-medium leading-[1.12] tracking-[-0.03em] text-ink-primary/90">
               Hi, I&apos;m Fahim, building{' '}
-              <span className="block font-extrabold italic text-white">
-                Digital Experiences.
-              </span>
+              <HeroTypingText />
             </h1>
 
             <p className="mb-8 mt-5 max-w-[440px] text-sm leading-relaxed text-ink-muted sm:text-[0.98rem]">
@@ -97,7 +96,7 @@ export function HeroSection() {
               {HERO_BADGES.map((badge) => (
                 <div
                   key={badge.value}
-                  className={`rounded-xl border px-3.5 py-2.5 text-left text-xs shadow-[0_12px_28px_rgba(0,0,0,0.45)] backdrop-blur-md sm:absolute sm:z-20 ${
+                  className={`badge-hover-pop rounded-xl border px-3.5 py-2.5 text-left text-xs shadow-[0_12px_28px_rgba(0,0,0,0.45)] backdrop-blur-md sm:absolute sm:z-20 ${
                     badge.accent
                       ? 'border-[#3b82f6]/35 bg-[#0e1b3d]/80'
                       : 'border-white/[0.1] bg-[#0a0f1c]/82'
@@ -121,7 +120,12 @@ export function HeroSection() {
           </p>
           <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-4 text-sm font-bold tracking-[0.08em] text-ink-primary/65 sm:text-base">
             {CORE_PLATFORMS.map((item) => (
-              <span key={item}>{item}</span>
+              <span
+                key={item}
+                className="cursor-default transition-all duration-200 hover:-translate-y-0.5 hover:text-white"
+              >
+                {item}
+              </span>
             ))}
           </div>
         </div>

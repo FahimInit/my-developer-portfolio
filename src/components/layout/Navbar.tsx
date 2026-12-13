@@ -36,7 +36,7 @@ export function Navbar() {
             <a
               key={link.href}
               href={link.href}
-              className="text-sm text-ink-muted transition-colors hover:text-ink-primary"
+              className="nav-link-underline text-sm text-ink-muted transition-colors hover:text-ink-primary"
             >
               {link.label}
             </a>

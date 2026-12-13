@@ -59,9 +59,9 @@ export function ProcessAboutSection({
             {PROCESS_STEPS.map((item) => (
               <div
                 key={item.step}
-                className="process-card-bg relative overflow-hidden rounded-2xl border border-white/[0.08] p-7"
+                className="card-hover-lift group process-card-bg relative overflow-hidden rounded-2xl border border-white/[0.08] p-7"
               >
-                <div className="-ml-2 -mt-2 mb-7 select-none text-[5.25rem] font-extrabold leading-[0.82] tracking-tighter text-[#2563eb]/90 sm:text-[6rem]">
+                <div className="-ml-2 -mt-2 mb-7 select-none text-[5.25rem] font-extrabold leading-[0.82] tracking-tighter text-[#2563eb]/90 transition-colors duration-300 group-hover:text-[#3b82f6] sm:text-[6rem]">
                   {item.step}
                 </div>
                 <h3 className="mb-2 text-lg font-semibold text-ink-primary">{item.title}</h3>
@@ -70,7 +70,7 @@ export function ProcessAboutSection({
             ))}
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/[0.08] bg-[#0a0f1c] px-6 py-4 sm:px-7">
+          <div className="card-hover-lift flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/[0.08] bg-[#0a0f1c] px-6 py-4 sm:px-7">
             <strong className="text-sm font-medium text-ink-primary sm:text-[0.95rem]">
               Have a specific timeline, trade site, or custom web app in mind?
             </strong>
@@ -97,7 +97,7 @@ export function ProcessAboutSection({
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-[0.88fr_1.32fr]">
             {/* Left Lit Portrait Profile Card */}
-            <div className="flex flex-col items-center justify-between overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0a0f1c] p-7 text-center">
+            <div className="card-hover-lift flex flex-col items-center justify-between overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0a0f1c] p-7 text-center">
               <div className="relative mb-3 flex h-[250px] w-full items-center justify-center">
                 <div
                   aria-hidden="true"
@@ -131,7 +131,7 @@ export function ProcessAboutSection({
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.1] bg-[#10182b] text-ink-muted transition hover:border-[#3b82f6]/50 hover:text-white"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.1] bg-[#10182b] text-ink-muted transition-all duration-200 hover:-translate-y-0.5 hover:scale-110 hover:border-[#3b82f6]/60 hover:text-white hover:shadow-[0_0_16px_rgba(37,99,235,0.35)]"
                 >
                   <Linkedin className="h-4 w-4" />
                 </a>
@@ -140,7 +140,7 @@ export function ProcessAboutSection({
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.1] bg-[#10182b] text-ink-muted transition hover:border-[#3b82f6]/50 hover:text-white"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.1] bg-[#10182b] text-ink-muted transition-all duration-200 hover:-translate-y-0.5 hover:scale-110 hover:border-[#3b82f6]/60 hover:text-white hover:shadow-[0_0_16px_rgba(37,99,235,0.35)]"
                 >
                   <Github className="h-4 w-4" />
                 </a>
@@ -149,7 +149,7 @@ export function ProcessAboutSection({
                     'Free website check'
                   )}`}
                   aria-label={`Email ${contactEmail}`}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.1] bg-[#10182b] text-ink-muted transition hover:border-[#3b82f6]/50 hover:text-white"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/[0.1] bg-[#10182b] text-ink-muted transition-all duration-200 hover:-translate-y-0.5 hover:scale-110 hover:border-[#3b82f6]/60 hover:text-white hover:shadow-[0_0_16px_rgba(37,99,235,0.35)]"
                 >
                   <Mail className="h-4 w-4" />
                 </a>
@@ -165,7 +165,7 @@ export function ProcessAboutSection({
 
             {/* Right Bento Stack */}
             <div className="flex flex-col gap-5">
-              <div className="rounded-2xl border border-white/[0.08] bg-[#0a0f1c] p-7">
+              <div className="card-hover-lift rounded-2xl border border-white/[0.08] bg-[#0a0f1c] p-7">
                 <h3 className="mb-3 text-lg font-semibold text-ink-primary">
                   Hi, I&apos;m Fahim.
                 </h3>
@@ -181,7 +181,7 @@ export function ProcessAboutSection({
                 </p>
               </div>
 
-              <div className="flex flex-col justify-between gap-4 rounded-2xl border border-white/[0.08] bg-[#0a0f1c] px-7 py-5 sm:flex-row sm:items-center">
+              <div className="card-hover-lift flex flex-col justify-between gap-4 rounded-2xl border border-white/[0.08] bg-[#0a0f1c] px-7 py-5 sm:flex-row sm:items-center">
                 <strong className="shrink-0 text-sm font-semibold text-ink-primary sm:text-base">
                   My Core Stack
                 </strong>
@@ -190,7 +190,7 @@ export function ProcessAboutSection({
                     <div
                       key={tile.label}
                       title={tile.label}
-                      className="inline-flex items-center gap-1.5 rounded-xl border border-white/[0.08] bg-[#10182b] px-2.5 py-1.5"
+                      className="badge-hover-pop inline-flex items-center gap-1.5 rounded-xl border border-white/[0.08] bg-[#10182b] px-2.5 py-1.5"
                     >
                       <span className={`font-mono text-[11px] font-bold ${tile.color}`}>
                         {tile.abbr}
@@ -201,7 +201,7 @@ export function ProcessAboutSection({
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-white/[0.08] bg-[#0a0f1c] p-7">
+              <div className="card-hover-lift rounded-2xl border border-white/[0.08] bg-[#0a0f1c] p-7">
                 <h3 className="mb-3 text-lg font-semibold text-ink-primary">
                   Education &amp; Background
                 </h3>
