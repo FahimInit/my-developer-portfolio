@@ -1,6 +1,6 @@
 'use client';
 
-import { Box, Mail } from 'lucide-react';
+import { Box, Github, Linkedin, Mail } from 'lucide-react';
 import { useViewMode } from '@/components/layout/ViewModeProvider';
 
 interface FooterProps {
@@ -15,24 +15,25 @@ const FOOTER_LINKS = [
   { href: '#process', label: 'Process' },
   { href: '#about', label: 'About' },
   { href: '#faq', label: 'FAQ' },
+  { href: '#contact', label: 'Contact' },
 ];
 
 export function Footer({ contactEmail, linkedinUrl, githubUrl }: FooterProps) {
   const { setViewMode, webglSupported } = useViewMode();
 
   return (
-    <footer className="border-t border-line-subtle bg-canvas pb-9 pt-16 text-center">
+    <footer className="border-t border-white/[0.08] bg-canvas pb-9 pt-16 text-center">
       <div className="mx-auto max-w-[1120px] px-6">
         <div
           aria-hidden="true"
-          className="footer-wordmark-gradient mb-8 select-none text-[clamp(2.2rem,9.5vw,6.75rem)] font-extrabold leading-none tracking-[0.04em]"
+          className="footer-wordmark-gradient mb-7 select-none whitespace-nowrap text-[clamp(1.65rem,7.2vw,6.15rem)] font-extrabold leading-none tracking-[0.04em]"
         >
           FAHIM MUHTASHIM
         </div>
 
         <nav
           aria-label="Footer"
-          className="mb-8 flex flex-wrap items-center justify-center gap-x-7 gap-y-3 text-sm text-ink-muted"
+          className="mb-6 flex flex-wrap items-center justify-center gap-x-7 gap-y-2.5 text-sm text-ink-muted"
         >
           {FOOTER_LINKS.map((link) => (
             <a
@@ -43,49 +44,51 @@ export function Footer({ contactEmail, linkedinUrl, githubUrl }: FooterProps) {
               {link.label}
             </a>
           ))}
+        </nav>
+
+        <div className="mb-9 flex items-center justify-center gap-3">
           <a
             href={linkedinUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="transition-colors hover:text-ink-primary"
+            aria-label="LinkedIn"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/[0.08] bg-[#0a0f1c] text-ink-muted transition hover:border-[#3b82f6]/40 hover:text-ink-primary"
           >
-            LinkedIn
+            <Linkedin className="h-4 w-4" />
           </a>
           <a
             href={githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="transition-colors hover:text-ink-primary"
+            aria-label="GitHub"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/[0.08] bg-[#0a0f1c] text-ink-muted transition hover:border-[#3b82f6]/40 hover:text-ink-primary"
           >
-            GitHub
+            <Github className="h-4 w-4" />
           </a>
-        </nav>
+          <a
+            href={`mailto:${contactEmail}?subject=${encodeURIComponent(
+              'Free website check'
+            )}`}
+            aria-label={`Email ${contactEmail}`}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/[0.08] bg-[#0a0f1c] text-ink-muted transition hover:border-[#3b82f6]/40 hover:text-ink-primary"
+          >
+            <Mail className="h-4 w-4" />
+          </a>
+        </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line-subtle pt-6 text-xs text-ink-muted">
+        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.08] pt-6 text-xs text-ink-muted">
           <span>© {new Date().getFullYear()} Fahim Muhtashim. All rights reserved.</span>
 
-          <div className="flex flex-wrap items-center gap-4">
-            <a
-              href={`mailto:${contactEmail}?subject=${encodeURIComponent(
-                'Free website check'
-              )}`}
-              className="inline-flex items-center gap-1.5 text-ink-muted transition-colors hover:text-ink-primary"
+          {webglSupported && (
+            <button
+              type="button"
+              onClick={() => setViewMode('3d')}
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/[0.08] bg-[#0a0f1c] px-3.5 py-1.5 text-xs font-medium text-ink-muted transition-colors hover:border-[#3b82f6]/40 hover:text-ink-primary"
             >
-              <Mail className="h-3.5 w-3.5 text-[#3b82f6]" />
-              <span>{contactEmail}</span>
-            </a>
-
-            {webglSupported && (
-              <button
-                type="button"
-                onClick={() => setViewMode('3d')}
-                className="inline-flex items-center gap-1.5 rounded-full border border-line-subtle bg-elevated px-3.5 py-1.5 text-xs font-medium text-ink-muted transition-colors hover:border-[#3b82f6]/40 hover:text-ink-primary"
-              >
-                <Box className="h-3.5 w-3.5 text-[#3b82f6]" />
-                Explore 3D view
-              </button>
-            )}
-          </div>
+              <Box className="h-3.5 w-3.5 text-[#3b82f6]" />
+              Explore 3D view
+            </button>
+          )}
         </div>
       </div>
     </footer>

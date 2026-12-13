@@ -3,21 +3,21 @@
 @tailwind utilities;
 
 :root {
-  --bg-primary: #05070c;
-  --bg-secondary: #0b101d;
-  --bg-surface-light: #111829;
-  --bg-darker: #03050a;
+  --bg-primary: #04060b;
+  --bg-secondary: #0a0f1c;
+  --bg-surface-light: #10182b;
+  --bg-darker: #020408;
   --accent-primary: #2563eb;
   --accent-secondary: #3b82f6;
-  --accent-glow: rgba(37, 99, 235, 0.22);
+  --accent-glow: rgba(37, 99, 235, 0.24);
   --text-heading: #f8fafc;
   --text-body: #94a3b8;
   --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-hover: rgba(59, 130, 246, 0.3);
+  --border-hover: rgba(59, 130, 246, 0.35);
 
   /* Semantic aliases for shared UI & optional 3D modals */
   --bg-elevated: var(--bg-secondary);
-  --bg-glass: rgba(11, 16, 29, 0.78);
+  --bg-glass: rgba(10, 15, 28, 0.8);
   --text-primary: var(--text-heading);
   --text-muted: var(--text-body);
   --border-glass: var(--border-subtle);
@@ -37,7 +37,7 @@
   }
 
   ::selection {
-    background-color: rgba(59, 130, 246, 0.32);
+    background-color: rgba(59, 130, 246, 0.35);
     color: #ffffff;
   }
 }
@@ -45,13 +45,13 @@
 .btn-blue-primary {
   background: linear-gradient(135deg, #3b82f6, #2563eb);
   color: #ffffff;
-  box-shadow: 0 0 20px rgba(37, 99, 235, 0.4);
+  box-shadow: 0 0 22px rgba(37, 99, 235, 0.42);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .btn-blue-primary:hover {
   transform: translateY(-1px);
-  box-shadow: 0 0 28px rgba(59, 130, 246, 0.6);
+  box-shadow: 0 0 30px rgba(59, 130, 246, 0.62);
 }
 
 .btn-glass-secondary {
@@ -65,36 +65,75 @@
   background: rgba(255, 255, 255, 0.1);
 }
 
-.hero-blue-glow {
-  background: radial-gradient(circle, rgba(37, 99, 235, 0.45) 0%, rgba(5, 7, 12, 0) 70%);
+.hero-ambient-spotlight {
+  background: radial-gradient(
+    circle at 74% 38%,
+    rgba(29, 78, 216, 0.42) 0%,
+    rgba(37, 99, 235, 0.14) 34%,
+    rgba(4, 6, 11, 0) 68%
+  );
 }
 
-.project-thumb-glow {
-  background: radial-gradient(circle at top, rgba(37, 99, 235, 0.35), #070b14 70%);
+.hero-blue-glow {
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.48) 0%, rgba(4, 6, 11, 0) 70%);
+}
+
+.portrait-blend-mask {
+  mask-image: radial-gradient(
+    ellipse 52% 62% at 50% 44%,
+    #000 32%,
+    rgba(0, 0, 0, 0.72) 52%,
+    rgba(0, 0, 0, 0.16) 70%,
+    transparent 84%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 52% 62% at 50% 44%,
+    #000 32%,
+    rgba(0, 0, 0, 0.72) 52%,
+    rgba(0, 0, 0, 0.16) 70%,
+    transparent 84%
+  );
+}
+
+.project-stage-glow {
+  background: radial-gradient(
+    ellipse 85% 60% at 50% 100%,
+    rgba(37, 99, 235, 0.48),
+    rgba(7, 11, 20, 0.92) 72%
+  );
 }
 
 .service-card-bg {
-  background: linear-gradient(180deg, rgba(37, 99, 235, 0.1) 0%, #0b101d 45%);
+  background: linear-gradient(
+    180deg,
+    rgba(29, 78, 216, 0.28) 0%,
+    rgba(10, 15, 28, 0.96) 52%,
+    #080c16 100%
+  );
 }
 
 .process-card-bg {
-  background: linear-gradient(180deg, rgba(37, 99, 235, 0.14) 0%, #0b101d 50%);
+  background: linear-gradient(180deg, rgba(29, 78, 216, 0.42) 0%, #090e1a 56%);
 }
 
-.cta-radial-box {
-  background: radial-gradient(circle at bottom right, rgba(37, 99, 235, 0.55), #0b101d 65%);
+.highlight-center-glow {
+  background: radial-gradient(ellipse 85% 65% at 50% 105%, rgba(37, 99, 235, 0.34), #0a0f1c 70%);
+}
+
+.cta-beams-box {
+  background: linear-gradient(135deg, #090e1c 0%, #0c1736 62%, #17347a 100%);
 }
 
 .footer-wordmark-gradient {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.15));
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.14));
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .template-faq details[open] {
-  border-color: rgba(59, 130, 246, 0.3);
-  background: linear-gradient(180deg, rgba(37, 99, 235, 0.08), #0b101d);
+  border-color: rgba(59, 130, 246, 0.35);
+  background: linear-gradient(180deg, rgba(37, 99, 235, 0.12), #0a1224);
 }
 
 .template-faq summary {
@@ -107,15 +146,15 @@
 
 .template-faq summary::after {
   content: '+';
-  font-size: 1.3rem;
+  font-size: 1.25rem;
   line-height: 1;
-  color: #3b82f6;
+  color: #60a5fa;
   margin-left: 1rem;
   flex-shrink: 0;
 }
 
 .template-faq details[open] summary::after {
-  content: '−';
+  content: '×';
 }
 
 .custom-scrollbar::-webkit-scrollbar {

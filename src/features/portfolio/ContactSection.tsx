@@ -85,16 +85,26 @@ export function ContactSection({
   return (
     <section id="contact" className="scroll-mt-24 py-20 sm:py-24">
       <div className="mx-auto max-w-[1120px] px-6">
-        <div className="cta-radial-box rounded-[24px] border border-[#3b82f6]/30 p-7 sm:p-12 lg:p-14">
-          <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
+        <div className="cta-beams-box relative overflow-hidden rounded-[24px] border border-[#3b82f6]/35 p-7 sm:p-12 lg:p-14">
+          {/* Translucent diagonal architectural beams matching template CTA backdrop */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-12 -top-20 h-[440px] w-[190px] rotate-[24deg] bg-gradient-to-b from-[#3b82f6]/20 via-[#2563eb]/10 to-transparent"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-24 right-24 h-[440px] w-[150px] rotate-[24deg] bg-gradient-to-t from-[#60a5fa]/15 via-[#2563eb]/10 to-transparent"
+          />
+
+          <div className="relative z-10 grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
             <div className="space-y-6 lg:col-span-5">
-              <h2 className="max-w-[560px] text-[clamp(1.8rem,4vw,2.75rem)] font-bold leading-[1.18] tracking-tight text-ink-primary">
-                Your website, built to <span className="text-[#3b82f6]">convert</span>.
+              <h2 className="max-w-[520px] text-[clamp(1.85rem,4vw,2.75rem)] font-bold leading-[1.18] tracking-tight text-white">
+                Your website, built to <span className="text-[#60a5fa]">convert</span>.
               </h2>
 
-              <p className="max-w-[460px] text-sm leading-relaxed text-ink-muted sm:text-base">
+              <p className="max-w-[440px] text-sm leading-relaxed text-ink-muted sm:text-base">
                 Send your current site, trade, or app idea. I reply within 1 business day with
-                straightforward notes and a fixed quote — zero pushy sales calls.
+                clear feedback and a fixed AUD quote — zero pushy sales calls.
               </p>
 
               <div className="flex flex-wrap gap-3">
@@ -110,8 +120,8 @@ export function ContactSection({
               </div>
 
               <div className="flex items-center gap-2 text-xs text-ink-muted">
-                <Clock className="h-4 w-4 text-[#3b82f6]" />
-                <span>Direct email replies within 1 business day ({contactEmail})</span>
+                <Clock className="h-4 w-4 text-[#60a5fa]" />
+                <span>Replies within 1 business day ({contactEmail})</span>
               </div>
 
               <div className="flex items-center gap-5 pt-1 text-xs text-ink-muted">
@@ -119,27 +129,27 @@ export function ContactSection({
                   href={linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 transition-colors hover:text-ink-primary"
+                  className="inline-flex items-center gap-1.5 transition-colors hover:text-white"
                 >
-                  <Linkedin className="h-4 w-4 text-[#3b82f6]" />
+                  <Linkedin className="h-4 w-4 text-[#60a5fa]" />
                   <span>LinkedIn</span>
                 </a>
                 <a
                   href={githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 transition-colors hover:text-ink-primary"
+                  className="inline-flex items-center gap-1.5 transition-colors hover:text-white"
                 >
-                  <Github className="h-4 w-4 text-[#3b82f6]" />
+                  <Github className="h-4 w-4 text-[#60a5fa]" />
                   <span>GitHub</span>
                 </a>
               </div>
             </div>
 
-            <div className="rounded-2xl border border-line-subtle bg-[#05070c]/85 p-6 backdrop-blur-sm sm:p-7 lg:col-span-7">
+            <div className="rounded-2xl border border-white/[0.1] bg-[#04060b]/85 p-6 backdrop-blur-md sm:p-7 lg:col-span-7">
               {submittedSummary ? (
                 <div className="space-y-4">
-                  <div className="flex items-center gap-2.5 text-[#3b82f6]">
+                  <div className="flex items-center gap-2.5 text-[#60a5fa]">
                     <CheckCircle2 className="h-5 w-5" />
                     <h3 className="text-lg font-bold text-ink-primary">
                       Details formatted cleanly
@@ -149,7 +159,7 @@ export function ContactSection({
                     Send your prepared message below in your email app (TODO: automated inbox
                     forwarding pending).
                   </p>
-                  <pre className="overflow-x-auto whitespace-pre-wrap rounded-xl border border-line-subtle bg-elevated p-4 font-mono text-xs text-ink-primary">
+                  <pre className="overflow-x-auto whitespace-pre-wrap rounded-xl border border-white/[0.08] bg-[#0a0f1c] p-4 font-mono text-xs text-ink-primary">
                     {submittedSummary}
                   </pre>
                   <div className="flex flex-wrap gap-3">
@@ -160,7 +170,7 @@ export function ContactSection({
                       className="btn-blue-primary inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium text-white"
                     >
                       <Mail className="h-4 w-4" />
-                      Send in Email App
+                      <span>Send in Email App</span>
                     </a>
                     <Button
                       variant="secondary"
@@ -191,7 +201,7 @@ export function ContactSection({
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="e.g. Mark Thompson"
-                        className="w-full rounded-xl border border-line-subtle bg-elevated px-3.5 py-2.5 text-sm text-ink-primary placeholder:text-white/35 focus:border-[#3b82f6] focus:outline-none"
+                        className="w-full rounded-xl border border-white/[0.08] bg-[#0a0f1c] px-3.5 py-2.5 text-sm text-ink-primary placeholder:text-white/35 focus:border-[#3b82f6] focus:outline-none"
                       />
                     </div>
 
@@ -210,7 +220,7 @@ export function ContactSection({
                         value={business}
                         onChange={(e) => setBusiness(e.target.value)}
                         placeholder="e.g. Thompson Plumbing, Brisbane"
-                        className="w-full rounded-xl border border-line-subtle bg-elevated px-3.5 py-2.5 text-sm text-ink-primary placeholder:text-white/35 focus:border-[#3b82f6] focus:outline-none"
+                        className="w-full rounded-xl border border-white/[0.08] bg-[#0a0f1c] px-3.5 py-2.5 text-sm text-ink-primary placeholder:text-white/35 focus:border-[#3b82f6] focus:outline-none"
                       />
                     </div>
 
@@ -229,7 +239,7 @@ export function ContactSection({
                         value={contact}
                         onChange={(e) => setContact(e.target.value)}
                         placeholder="Best email or phone"
-                        className="w-full rounded-xl border border-line-subtle bg-elevated px-3.5 py-2.5 text-sm text-ink-primary placeholder:text-white/35 focus:border-[#3b82f6] focus:outline-none"
+                        className="w-full rounded-xl border border-white/[0.08] bg-[#0a0f1c] px-3.5 py-2.5 text-sm text-ink-primary placeholder:text-white/35 focus:border-[#3b82f6] focus:outline-none"
                       />
                     </div>
 
@@ -247,7 +257,7 @@ export function ContactSection({
                         value={websiteUrl}
                         onChange={(e) => setWebsiteUrl(e.target.value)}
                         placeholder="e.g. thompsonplumbing.com.au"
-                        className="w-full rounded-xl border border-line-subtle bg-elevated px-3.5 py-2.5 text-sm text-ink-primary placeholder:text-white/35 focus:border-[#3b82f6] focus:outline-none"
+                        className="w-full rounded-xl border border-white/[0.08] bg-[#0a0f1c] px-3.5 py-2.5 text-sm text-ink-primary placeholder:text-white/35 focus:border-[#3b82f6] focus:outline-none"
                       />
                     </div>
                   </div>
@@ -267,7 +277,7 @@ export function ContactSection({
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="New site, quote form upgrade, custom app, or speed fix..."
-                      className="w-full rounded-xl border border-line-subtle bg-elevated px-3.5 py-2.5 text-sm text-ink-primary placeholder:text-white/35 focus:border-[#3b82f6] focus:outline-none"
+                      className="w-full rounded-xl border border-white/[0.08] bg-[#0a0f1c] px-3.5 py-2.5 text-sm text-ink-primary placeholder:text-white/35 focus:border-[#3b82f6] focus:outline-none"
                     />
                   </div>
 

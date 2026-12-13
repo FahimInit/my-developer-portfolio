@@ -14,7 +14,11 @@ export default function HomePage() {
       <HeroSection />
       <WorkSection />
       <PricingSection />
-      <ProcessAboutSection />
+      <ProcessAboutSection
+        contactEmail={env.NEXT_PUBLIC_CONTACT_EMAIL}
+        linkedinUrl={env.NEXT_PUBLIC_LINKEDIN_URL}
+        githubUrl={env.NEXT_PUBLIC_GITHUB_URL}
+      />
       <BenefitsSection />
       <FaqSection />
       <ContactSection
