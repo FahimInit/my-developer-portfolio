@@ -66,7 +66,7 @@ const envSchema = z.object({
   NEXT_PUBLIC_CONTACT_EMAIL: z
     .string()
     .email()
-    .default('fahimmuhtashim9@gmail.com'),
+    .default('fahimmuhtashim19@gmail.com'),
   NEXT_PUBLIC_LINKEDIN_URL: z
     .string()
     .url()
