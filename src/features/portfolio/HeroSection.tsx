@@ -1,11 +1,17 @@
 import Image from 'next/image';
+import { Download } from 'lucide-react';
 import { DEVELOPER_PROFILE, PROJECTS } from '@/data/portfolio-catalog';
 import { HeroTypingText } from '@/features/portfolio/HeroTypingText';
 
+// Brightline Plumbing is a demo for a fictional business, so it is counted separately.
+const DEMO_PROJECT_IDS = new Set(['brightline-plumbing']);
+const LIVE_APP_COUNT = PROJECTS.filter((p) => p.liveUrl && !DEMO_PROJECT_IDS.has(p.id)).length;
+const DEMO_SITE_COUNT = PROJECTS.filter((p) => p.liveUrl && DEMO_PROJECT_IDS.has(p.id)).length;
+
 const HERO_BADGES = [
   {
-    value: `${PROJECTS.length} Live Projects`,
-    label: 'Deployed Online',
+    value: `${LIVE_APP_COUNT} Live Apps`,
+    label: `+ ${DEMO_SITE_COUNT} demo site · deployed`,
     posClass: 'sm:left-0 sm:top-6',
     accent: false,
   },
@@ -50,13 +56,14 @@ export function HeroSection() {
         <div className="relative z-10 mx-auto grid max-w-[1120px] grid-cols-1 items-center gap-12 px-6 lg:grid-cols-[1.08fr_0.92fr]">
           <div>
             <h1 className="text-[clamp(2.15rem,4.5vw,3.35rem)] font-medium leading-[1.12] tracking-[-0.03em] text-ink-primary/90">
-              Hi, I&apos;m Fahim, building{' '}
+              Hi, I&apos;m Fahim, a <span className="whitespace-nowrap">full-stack</span> developer
+              building{' '}
               <HeroTypingText />
             </h1>
 
-            <p className="mb-8 mt-5 max-w-[440px] text-sm leading-relaxed text-ink-muted sm:text-[0.98rem]">
-              I build fast Australian trades websites that turn Google searches into booked calls,
-              alongside production Next.js and Node.js applications.
+            <p className="mb-8 mt-5 max-w-[460px] text-sm leading-relaxed text-ink-muted sm:text-[0.98rem]">
+              I build fast, maintainable web products with Next.js, React, TypeScript and Node.js,
+              from business websites to multi-tenant SaaS dashboards.
             </p>
 
             <div className="flex flex-wrap gap-3.5">
@@ -71,6 +78,14 @@ export function HeroSection() {
                 className="btn-glass-secondary inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-medium text-ink-primary"
               >
                 View Work
+              </a>
+              <a
+                href="/cv.pdf"
+                download
+                className="btn-glass-secondary inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium text-ink-primary"
+              >
+                <Download aria-hidden="true" className="h-4 w-4 text-[#60a5fa]" />
+                Download CV
               </a>
             </div>
           </div>

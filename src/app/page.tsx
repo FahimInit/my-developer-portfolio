@@ -3,6 +3,7 @@ import { ContactSection } from '@/features/portfolio/ContactSection';
 import { FreelanceStrip } from '@/features/portfolio/FreelanceStrip';
 import { HeroSection } from '@/features/portfolio/HeroSection';
 import { ProcessAboutSection } from '@/features/portfolio/ProcessAboutSection';
+import { HowIWorkSection, ServicesSection } from '@/features/portfolio/ServicesSection';
 import { WorkSection } from '@/features/portfolio/WorkSection';
 import { env } from '@/lib/env';
 
@@ -11,6 +12,8 @@ export default function HomePage() {
     <>
       <HeroSection />
       <WorkSection />
+      <ServicesSection />
+      <HowIWorkSection />
       <ProcessAboutSection
         contactEmail={env.NEXT_PUBLIC_CONTACT_EMAIL}
         linkedinUrl={env.NEXT_PUBLIC_LINKEDIN_URL}

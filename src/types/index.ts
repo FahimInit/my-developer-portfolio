@@ -6,6 +6,7 @@ export type DemoType = 'ecommerce' | 'visualizer' | 'analytics';
 
 export type ProjectCategory =
   | 'Full-Stack Next.js'
+  | 'Full-Stack MERN'
   | 'React UI'
   | 'Node.js & Python';
 
@@ -20,6 +21,8 @@ export interface ProjectSpec {
   category: ProjectCategory;
   tags: string[];
   shortDesc: string;
+  /** One concrete feature line shown on the project card. */
+  feature?: string;
   problemSolved?: string;
   architecture?: string;
   codeSnippet?: string;

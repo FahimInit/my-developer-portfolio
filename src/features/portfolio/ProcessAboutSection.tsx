@@ -58,7 +58,7 @@ export function ProcessAboutSection({
             </div>
 
             <span className="mb-3 inline-flex items-center rounded-full border border-[#4ade80]/20 bg-[#4ade80]/10 px-3 py-1 text-[11px] font-medium text-[#4ade80]">
-              ● Open to developer roles
+              ● Open to developer roles &amp; freelance projects
             </span>
 
             <h3 className="text-base font-bold uppercase tracking-[0.06em] text-ink-primary sm:text-lg">
@@ -123,6 +123,13 @@ export function ProcessAboutSection({
               <p className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-[0.95rem]">
                 I care about clean modular architecture, strict TypeScript contracts, fast mobile
                 rendering, and shipping maintainable codebases ready for production teams.
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-[0.95rem]">
+                I also work with C#/.NET (ASP.NET Core, EF Core) and use AI-assisted workflows in my
+                day-to-day development.
+              </p>
+              <p className="mt-3 text-sm leading-relaxed text-ink-muted sm:text-[0.95rem]">
+                My BSc thesis direction is computer vision: weather-aware object detection.
               </p>
             </div>
 

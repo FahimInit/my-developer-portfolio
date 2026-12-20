@@ -46,21 +46,23 @@ export function ContactSection({
               </h2>
 
               <p className="text-sm leading-relaxed text-ink-muted sm:text-base">
-                Open to full-stack engineering roles working with Next.js, React, TypeScript, and
-                Node.js. Reach out directly by email, LinkedIn, or GitHub.
+                Hiring a full-stack developer, or need a website, store or dashboard built? Email me
+                with a short brief or role details and I&apos;ll get back to you.
               </p>
 
               <p className="inline-flex items-center gap-2 text-xs text-ink-muted">
                 <MapPin className="h-3.5 w-3.5 text-[#60a5fa]" />
-                <span>Based in Bangladesh · Available for remote engineering teams</span>
+                <span>Based in Dhaka, Bangladesh · Available for remote roles and client projects</span>
               </p>
             </div>
 
+            {/* TODO(fahim): add a WhatsApp link or short contact form here once a number or a
+                live form backend (e.g. FORMSPREE_ENDPOINT) is provided. No dead form until then. */}
             <div className="flex w-full flex-col gap-3 sm:w-auto">
               <div className="flex flex-wrap gap-3">
                 <a
                   href={`mailto:${contactEmail}?subject=${encodeURIComponent(
-                    'Software Developer Opportunity'
+                    'Hello from your portfolio'
                   )}`}
                   className="btn-blue-primary inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium text-white"
                 >

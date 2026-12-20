@@ -69,7 +69,9 @@ export const PROJECTS: ProjectSpec[] = [
     shelfLabel: 'Artist Monograph',
     title: '2D Illustration & Artist Portfolio',
     category: 'React UI',
-    tags: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Vercel'],
+    tags: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Framer Motion', 'Playwright'],
+    feature:
+      'Interactive art-book homepage, work gallery with lightbox, before/after process slider and a commission enquiry form.',
     shortDesc:
       'Interactive 2D illustration monograph and commercial artist portfolio with smooth gallery transitions and commission showcase.',
     problemSolved:
@@ -86,14 +88,16 @@ export const PROJECTS: ProjectSpec[] = [
     aisleId: 'aisle-2',
     shelfLabel: 'LearnSphere LMS',
     title: 'LearnSphere LMS',
-    category: 'Full-Stack Next.js',
-    tags: ['React', 'TypeScript', 'Express', 'MongoDB', 'Docker'],
+    category: 'Full-Stack MERN',
+    tags: ['React', 'TypeScript', 'Vite', 'Node.js', 'Express', 'MongoDB', 'Socket.IO', 'Docker'],
+    feature:
+      'Student, instructor and admin roles with auto-graded quizzes, real-time Socket.IO notifications and verifiable completion certificates.',
     shortDesc:
       'Learning management platform for creating courses, managing student enrollments, and tracking lessons in one place.',
     problemSolved:
       'Gave instructors and learners a clean, self-hosted course platform with role-based dashboards and containerized deployment.',
     architecture:
-      'TypeScript React frontend backed by an Express & MongoDB REST API, packaged with Docker and automated CI checks.',
+      'TypeScript React (Vite) frontend backed by an Express & MongoDB REST API with Socket.IO, packaged with Docker and GitHub Actions CI.',
     githubUrl: 'https://github.com/FahimInit/learnsphere-lms',
     liveUrl: 'https://learnsphere-lms-three.vercel.app',
     previewImage: '/previews/learnsphere-lms.png',
@@ -105,7 +109,9 @@ export const PROJECTS: ProjectSpec[] = [
     shelfLabel: 'Inventory SaaS',
     title: 'Inventory & Order Management',
     category: 'Full-Stack Next.js',
-    tags: ['Next.js 15', 'TypeScript', 'ASP.NET Core', 'PostgreSQL', 'Tailwind CSS'],
+    tags: ['Next.js 15', 'TypeScript', 'Tailwind CSS', 'ASP.NET Core', 'EF Core', 'PostgreSQL', 'Docker'],
+    feature:
+      'Stock reservations use row-level locking to prevent overselling, and every stock change is written to an append-only movement ledger.',
     shortDesc:
       'Multi-tenant SaaS app for tracking product stock, managing incoming orders, and monitoring fulfillment status from one dashboard.',
     problemSolved:
@@ -123,7 +129,9 @@ export const PROJECTS: ProjectSpec[] = [
     shelfLabel: 'MultiTenantSaaS',
     title: 'MultiTenantSaaS',
     category: 'Full-Stack Next.js',
-    tags: ['Next.js', 'TypeScript', 'ASP.NET Core', 'RBAC', 'Tailwind CSS'],
+    tags: ['Next.js 15', 'TypeScript', 'Tailwind CSS', 'ASP.NET Core', 'EF Core', 'PostgreSQL', 'Redis'],
+    feature:
+      'Tenant-isolated workspaces with custom RBAC roles, email invitations, plan-based seat quotas and audit logs.',
     shortDesc:
       'A team workspace app where every organization gets its own isolated space, with roles and permissions for its members.',
     problemSolved:
@@ -217,16 +225,20 @@ export const CASE_STUDIES: CaseStudySpec[] = [
 
 export const PROCESS_STEPS: ProcessStep[] = [
   {
-    title: 'Talk',
-    text: 'We go over what you need and agree on scope and price.',
+    title: 'Brief & scope',
+    text: 'We talk through what you need and agree a written scope of pages and features.',
   },
   {
-    title: 'Build',
-    text: 'You get a preview link early, plus regular updates as I go.',
+    title: 'Fixed-price quote',
+    text: 'You get one fixed price for that scope. Work starts after a 50% upfront payment.',
   },
   {
-    title: 'Launch',
-    text: 'I deploy it, hand over the code, and stick around for fixes.',
+    title: 'Build with a live preview',
+    text: 'You get a live preview link early, so you can review progress and give feedback as it is built.',
+  },
+  {
+    title: 'Handover',
+    text: 'I deploy the project and hand over the code, accounts and access.',
   },
 ];
 

@@ -10,6 +10,7 @@ const DEMO_NOTES = [
 ];
 
 const BRIGHTLINE_URL = 'https://brightline-plumbing-brisbane.pages.dev/';
+const BRIGHTLINE = PROJECTS.find((p) => p.id === 'brightline-plumbing');
 const BRIGHTLINE_PAGESPEED_URL = `https://pagespeed.web.dev/analysis?url=${encodeURIComponent(
   BRIGHTLINE_URL
 )}`;
@@ -34,8 +35,8 @@ export function WorkSection() {
             Recent Projects
           </h2>
           <p className="text-sm text-ink-muted sm:text-[0.95rem]">
-            Five live web projects — four full-stack applications and a responsive demo site built
-            with Next.js, React, and TypeScript.
+            Four live full-stack applications and one demo website for a fictional business, each
+            with a live link and source where available.
           </p>
         </div>
 
@@ -97,6 +98,19 @@ export function WorkSection() {
                     </li>
                   ))}
                 </ul>
+
+                {BRIGHTLINE && BRIGHTLINE.tags.length > 0 && (
+                  <ul aria-label="Highlights" className="mt-5 flex flex-wrap gap-1.5">
+                    {BRIGHTLINE.tags.map((tag) => (
+                      <li
+                        key={tag}
+                        className="rounded-md border border-white/[0.06] bg-white/[0.04] px-2 py-0.5 text-[11px] text-ink-muted"
+                      >
+                        {tag}
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
 
               <div className="mt-7 flex flex-wrap gap-3 border-t border-white/[0.08] pt-5">
@@ -166,7 +180,7 @@ export function WorkSection() {
                 </div>
 
                 <div className="flex flex-1 flex-col p-6">
-                  <div>
+                  <div className="mb-5">
                     <span className="mb-3 inline-block rounded-full bg-[#3b82f6]/15 px-2.5 py-0.5 text-[11px] font-medium text-[#60a5fa]">
                       {project.category}
                     </span>
@@ -176,9 +190,30 @@ export function WorkSection() {
                     <p className="line-clamp-2 text-sm leading-relaxed text-ink-muted">
                       {project.shortDesc}
                     </p>
+
+                    {project.feature && (
+                      <p className="mt-3 flex items-start gap-2 text-sm leading-relaxed text-ink-primary/90">
+                        <Check
+                          aria-hidden="true"
+                          className="mt-0.5 h-4 w-4 shrink-0 text-[#3b82f6]"
+                        />
+                        <span>{project.feature}</span>
+                      </p>
+                    )}
+
+                    <ul aria-label="Tech stack" className="mt-4 flex flex-wrap gap-1.5">
+                      {project.tags.map((tag) => (
+                        <li
+                          key={tag}
+                          className="rounded-md border border-white/[0.06] bg-white/[0.04] px-2 py-0.5 text-[11px] text-ink-muted"
+                        >
+                          {tag}
+                        </li>
+                      ))}
+                    </ul>
                   </div>
 
-                  <div className="mt-5 flex items-center justify-between gap-3 border-t border-white/[0.08] pt-4">
+                  <div className="mt-auto flex items-center justify-between gap-3 border-t border-white/[0.08] pt-4">
                     {project.liveUrl ? (
                       <a
                         href={project.liveUrl}
